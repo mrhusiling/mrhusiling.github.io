@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raymond Hu | Python PDF Extraction, Web Scraping &amp; Excel Automation</title>
+  <meta name="description" content="Interactive portfolio of Raymond Hu (github.com/mrhusiling): Python automation engineer turning messy PDFs, public websites, and broken Excel/CSV files into clean, structured spreadsheets.">
+  <meta property="og:title" content="Raymond Hu | Data Extraction &amp; Spreadsheet Automation">
+  <meta property="og:description" content="Test 3 live interactive data pipelines, explore delivered case studies, calculate ROI, and request a free 20-row sample preview.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="header-inner" id="header-inner">
+      <a class="site-logo" href="#top" aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Data Automation</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#cases" data-nav-link>Case Studies</a></li>
+          <li><a href="#demo-pdf" data-nav-link>PDF Studio</a></li>
+          <li><a href="#demo-scraper" data-nav-link>Scraper IDE</a></li>
+          <li><a href="#demo-excel" data-nav-link>Excel Lab</a></li>
+          <li><a href="#estimator" data-nav-link>ROI Calculator</a></li>
+          <li><a href="#packages" data-nav-link>Packages</a></li>
+          <li class="menu-cta-item">
+            <button type="button" class="btn btn-primary btn-sm" data-open-sample-modal>
+              Free 20-Row Sample
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            PYTHON AUTOMATION ENGINEER • WRITTEN ASYNC WORKFLOW
+          </p>
+          <h1>
+            Messy PDFs, Web Data &amp; Broken Spreadsheets—<span class="hero-accent">Cleaned Into Excel Fast.</span>
+          </h1>
+          <p class="hero-lead">
+            I replace repetitive copy-paste work with deterministic Python pipelines. Explore real case studies, test <strong>3 interactive extraction studios</strong> below, or inspect the open-source starter repos on my GitHub before requesting a free 20-row sample.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#demo-pdf" class="btn btn-primary">
+              Try Live Interactive Studios
+              <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v9.586l3.293-3.293a1 1 0 111.414 1.414l-5 5a1 1 0 01-1.414 0l-5-5a1 1 0 111.414-1.414L9 13.586V4a1 1 0 011-1z" clip-rule="evenodd"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-sample-modal>
+              Free 20-Row Sample
+            </button>
+            <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">
+              GitHub Profile ↗
+            </a>
+          </div>
+
+          <ul class="trust-list">
+            <li><span class="trust-check" aria-hidden="true">✓</span><span>Free 20-row sample preview on your real data before ordering</span></li>
+            <li><span class="trust-check" aria-hidden="true">✓</span><span>Written chat + screen walkthroughs (zero timezone call friction)</span></li>
+            <li><span class="trust-check" aria-hidden="true">✓</span><span>Clean .xlsx / .csv / .json + optional documented Python script</span></li>
+          </ul>
+        </div>
+
+        <aside class="hero-switcher" aria-label="Interactive console directory">
+          <p class="switcher-kicker">3 LIVE INTERACTIVE WORKBENCHES</p>
+          <ol class="console-cards">
+            <li>
+              <a href="#demo-pdf" class="console-card console-card--pdf">
+                <span class="console-badge">01 • DOCUMENT AUDIT WORKBENCH</span>
+                <span class="console-title">PDF Extraction Studio</span>
+                <span class="console-desc">Switch between visual document bounding boxes, raw text, custom paste, or local .txt upload.</span>
+                <span class="console-action">Open PDF Studio →</span>
+              </a>
+            </li>
+            <li>
+              <a href="#demo-scraper" class="console-card console-card--scraper">
+                <span class="console-badge">02 • LIVE TELEMETRY IDE</span>
+                <span class="console-title">Web Scraping Console</span>
+                <span class="console-desc">Inspect live DOM card extraction, customize columns, stream worker logs, and copy Playwright code.</span>
+                <span class="console-action">Launch Scraper IDE →</span>
+              </a>
+            </li>
+            <li>
+              <a href="#demo-excel" class="console-card console-card--excel">
+                <span class="console-badge">03 • SPREADSHEET DIFF LAB</span>
+                <span class="console-title">Excel Cleaning &amp; Merge Lab</span>
+                <span class="console-desc">Upload a local CSV or toggle Pandas rules live—see instant diffs &amp; generated Python code.</span>
+                <span class="console-action">Open Excel Diff Lab →</span>
+              </a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROOF & TECH STACK STRIP -->
+    <section class="proof-strip" aria-label="Key delivery metrics and stack">
+      <div class="container proof-grid">
+        <dl class="proof-stats">
+          <div class="proof-stat">
+            <dt>Rows Processed</dt>
+            <dd>500,000+</dd>
+          </div>
+          <div class="proof-stat">
+            <dt>Schema Accuracy</dt>
+            <dd>99.4%</dd>
+          </div>
+          <div class="proof-stat">
+            <dt>Sample Turnaround</dt>
+            <dd>&lt; 24 hrs</dd>
+          </div>
+          <div class="proof-stat">
+            <dt>Calls Required</dt>
+            <dd>0 (Async)</dd>
+          </div>
+        </dl>
+        <div class="stack-pills" aria-label="Core Python stack">
+          <span>Python 3.12</span>
+          <span>pdfplumber</span>
+          <span>PyMuPDF</span>
+          <span>Playwright</span>
+          <span>BeautifulSoup4</span>
+          <span>pandas</span>
+          <span>openpyxl</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES (Filterable Cards) -->
+    <section class="section cases-section" id="cases">
+      <div class="container">
+        <div class="cases-top reveal-item">
+          <div class="section-head">
+            <p class="section-kicker">PROVEN BUSINESS OUTCOMES</p>
+            <h2>Delivered Automation Case Studies</h2>
+            <p class="section-sub">Real workflow patterns structured as Problem → Architecture → Measurable Result. Filter by service type or jump straight into the matching interactive workbench.</p>
+          </div>
+          <div class="case-filters" role="group" aria-label="Filter case studies by category">
+            <button type="button" class="filter-pill is-active" data-case-filter="all" aria-pressed="true">All (4)</button>
+            <button type="button" class="filter-pill" data-case-filter="pdf" aria-pressed="false">PDF Extraction</button>
+            <button type="button" class="filter-pill" data-case-filter="scraping" aria-pressed="false">Web Scraping</button>
+            <button type="button" class="filter-pill" data-case-filter="excel" aria-pressed="false">Excel Cleaning</button>
+          </div>
+        </div>
+
+        <div class="cases-grid" id="cases-grid">
+          <article class="case-card reveal-item" data-case-cat="pdf">
+            <header class="case-head">
+              <span class="case-badge case-badge--pdf">PDF EXTRACTION</span>
+              <h3>420 Monthly Supplier Invoices → Reconciled Accounting Sheet</h3>
+            </header>
+            <div class="case-body">
+              <dl class="case-pso">
+                <div><dt>Challenge</dt><dd>5 vendor templates with multi-page line items and inconsistent MM/DD vs DD-MM dates.</dd></div>
+                <div><dt>Architecture</dt><dd>Python <code>pdfplumber</code> layout anchors + regex fallback + subtotal cross-check validation.</dd></div>
+                <div><dt>Result</dt><dd><strong>18 hrs/week saved</strong>; 100% of tax &amp; total mismatches flagged automatically.</dd></div>
+              </dl>
+            </div>
+            <footer class="case-footer">
+              <a href="#demo-pdf" class="case-link" data-jump-preset="pdf:invoices">Load in PDF Studio →</a>
+              <a href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer" class="case-repo">GitHub Repo ↗</a>
+            </footer>
+          </article>
+
+          <article class="case-card reveal-item" data-case-cat="scraping">
+            <header class="case-head">
+              <span class="case-badge case-badge--web">WEB SCRAPING</span>
+              <h3>4,860 B2B Contractor Directory Listings Across 120 Pages</h3>
+            </header>
+            <div class="case-body">
+              <dl class="case-pso">
+                <div><dt>Challenge</dt><dd>Client-rendered directory pagination with nested detail URLs and duplicate branch listings.</dd></div>
+                <div><dt>Architecture</dt><dd>Headless <code>Playwright</code> + exponential-backoff retries + domain-level deduplication.</dd></div>
+                <div><dt>Result</dt><dd><strong>4,746 verified rows</strong> delivered in clean <code>.xlsx</code>; 114 duplicates auto-stripped.</dd></div>
+              </dl>
+            </div>
+            <footer class="case-footer">
+              <a href="#demo-scraper" class="case-link" data-jump-preset="scraper:contractors">Load in Scraper IDE →</a>
+              <a href="https://github.com/mrhusiling/public-web-scraper-starter" target="_blank" rel="noopener noreferrer" class="case-repo">GitHub Repo ↗</a>
+            </footer>
+          </article>
+
+          <article class="case-card reveal-item" data-case-cat="excel">
+            <header class="case-head">
+              <span class="case-badge case-badge--xls">EXCEL AUTOMATION</span>
+              <h3>36 Regional Sales CSV/XLSX Exports → 1 Unified Master Workbook</h3>
+            </header>
+            <div class="case-body">
+              <dl class="case-pso">
+                <div><dt>Challenge</dt><dd>Excel froze merging 180k rows with mixed currencies (<code>USD 850</code> vs <code>$1,200</code>) and broken encoding.</dd></div>
+                <div><dt>Architecture</dt><dd><code>pandas</code> schema pipeline + UTF-8 BOM fix + ISO date parser + <code>openpyxl</code> styling.</dd></div>
+                <div><dt>Result</dt><dd>Runtime cut from <strong>4 hrs manual to 12 seconds</strong>; zero formula errors.</dd></div>
+              </dl>
+            </div>
+            <footer class="case-footer">
+              <a href="#demo-excel" class="case-link" data-jump-preset="excel:sales">Load in Excel Lab →</a>
+              <a href="https://github.com/mrhusiling/excel-csv-merge-cleaner" target="_blank" rel="noopener noreferrer" class="case-repo">GitHub Repo ↗</a>
+            </footer>
+          </article>
+
+          <article class="case-card reveal-item" data-case-cat="pdf">
+            <header class="case-head">
+              <span class="case-badge case-badge--pdf">PDF + JSON API</span>
+              <h3>Customs Manifest &amp; Air Waybill PDFs → Validated Logistics Feed</h3>
+            </header>
+            <div class="case-body">
+              <dl class="case-pso">
+                <div><dt>Challenge</dt><dd>Freight brokers manually re-typed BOL numbers, HS codes, and declared values from PDFs.</dd></div>
+                <div><dt>Architecture</dt><dd>Python batch parser exporting both formatted <code>.csv</code> and strict JSON schema with alerts.</dd></div>
+                <div><dt>Result</dt><dd><strong>99.4% extraction accuracy</strong> and instant detection of missing HS codes.</dd></div>
+              </dl>
+            </div>
+            <footer class="case-footer">
+              <a href="#demo-pdf" class="case-link" data-jump-preset="pdf:logistics">Load Manifest Demo →</a>
+              <a href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer" class="case-repo">GitHub Repo ↗</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEMO 1: PDF EXTRACTION STUDIO (Editorial Paper & Emerald)
+         ========================================================= -->
+    <section class="section demo-section demo-pdf-theme" id="demo-pdf">
+      <div class="container">
+        <header class="demo-header reveal-item">
+          <div>
+            <span class="demo-tag demo-tag--pdf">INTERACTIVE STUDIO 01 • DOCUMENT AUDIT WORKBENCH</span>
+            <h2>PDF-to-Excel Extraction Workbench</h2>
+            <p>Inspect the stylized document with extracted bounding boxes, switch to raw text, paste custom text, or load a local <code>.txt</code> file right in your browser.</p>
+          </div>
+          <div class="demo-meta-pill">
+            <span>Repo: <a href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer"><code>pdf-to-excel-extractor</code> ↗</a></span>
+            <span>Privacy: Entities Masked (<code>**</code>)</span>
+          </div>
+        </header>
+
+        <div class="pdf-workbench">
+          <!-- Control Ribbon -->
+          <div class="pdf-toolbar" role="group" aria-label="PDF extraction controls">
+            <div class="control-group">
+              <label for="pdf-preset-select" class="control-label">Document Source</label>
+              <select id="pdf-preset-select" class="pdf-select">
+                <option value="invoices">Vendor Invoices (Batch #0841–0845)</option>
+                <option value="bank">Q4 Bank &amp; Expense Statement</option>
+                <option value="logistics">Freight &amp; Customs Manifest</option>
+                <option value="custom">Paste Custom Raw PDF Text…</option>
+              </select>
+            </div>
+
+            <div class="pdf-rule-pills">
+              <label class="rule-check">
+                <input type="checkbox" id="pdf-rule-iso" checked>
+                <span>Normalize ISO Dates</span>
+              </label>
+              <label class="rule-check">
+                <input type="checkbox" id="pdf-rule-currency" checked>
+                <span>Parse Numeric Currency</span>
+              </label>
+              <label class="rule-check">
+                <input type="checkbox" id="pdf-rule-flag" checked>
+                <span>Flag Missing Fields</span>
+              </label>
+            </div>
+
+            <div class="pdf-action-btns">
+              <label class="btn-pdf-ghost file-upload-btn" for="pdf-file-input">
+                Load .TXT
+                <input type="file" id="pdf-file-input" accept=".txt,.log,.csv" class="visually-hidden">
+              </label>
+              <button type="button" class="btn-pdf-run" id="pdf-run-btn">Run Extraction</button>
+              <button type="button" class="btn-pdf-ghost" id="pdf-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Pipeline Progress Stepper -->
+          <div class="pdf-stepper" aria-live="polite" id="pdf-stepper">
+            <div class="step-chip is-done" data-pdf-step="1">1. Layout Tokenize</div>
+            <div class="step-chip is-done" data-pdf-step="2">2. Anchor &amp; Regex Match</div>
+            <div class="step-chip is-done" data-pdf-step="3">3. Schema Validation</div>
+            <span class="pdf-status-text" id="pdf-status-text">Ready — 5 records extracted</span>
+          </div>
+
+          <!-- Split Pane: Visual/Raw PDF Left, Structured Output Right -->
+          <div class="pdf-split">
+            <div class="pdf-paper-pane">
+              <div class="pane-head">
+                <div class="pane-view-toggle" role="group" aria-label="PDF source view mode">
+                  <button type="button" class="mini-toggle is-active" id="pdf-view-visual" aria-pressed="true">Document View</button>
+                  <button type="button" class="mini-toggle" id="pdf-view-raw" aria-pressed="false">Raw Text Stream</button>
+                </div>
+                <span class="pane-badge" id="pdf-page-badge">5 Pages • Unstructured</span>
+              </div>
+
+              <!-- Visual Document Sheet -->
+              <div class="pdf-visual-sheet" id="pdf-visual-sheet" tabindex="0" role="region" aria-label="Visual PDF document preview with extracted field highlights"></div>
+
+              <!-- Raw Stream -->
+              <div class="pdf-raw-display" id="pdf-raw-display" tabindex="0" role="region" aria-label="Raw PDF text preview" hidden></div>
+
+              <!-- Custom Paste -->
+              <div class="pdf-custom-wrap" id="pdf-custom-wrap" hidden>
+                <label for="pdf-custom-input" class="visually-hidden">Paste raw PDF text to parse</label>
+                <textarea id="pdf-custom-input" class="pdf-textarea" rows="10" spellcheck="false" placeholder="Paste lines like:&#10;INV #2026-0901 | Ho***** Re**** -- 12/08/2026 | Total: $1,420.50&#10;INV #2026-0902 | At*** Fr***** -- 2026-12-09 | Total: $890.00"></textarea>
+                <p class="custom-hint">Tip: Include invoice/ref IDs (e.g. <code>#2026-0901</code>), dates, vendor names, and <code>$amounts</code> on each line or block.</p>
+              </div>
+            </div>
+
+            <div class="pdf-output-pane">
+              <!-- Reconciliation Bar -->
+              <dl class="pdf-reconcile-bar" aria-label="PDF extraction reconciliation summary">
+                <div><dt>Records</dt><dd id="pdf-sum-count">5</dd></div>
+                <div><dt>Total Reconciled</dt><dd id="pdf-sum-total" class="reconcile-accent">$5,287.85</dd></div>
+                <div><dt>Flagged</dt><dd id="pdf-sum-flagged" class="reconcile-warn">1</dd></div>
+              </dl>
+
+              <div class="output-header">
+                <div class="tabs-bar" focusgroup="tablist nomemory" aria-label="PDF output format">
+                  <button type="button" id="pdf-tab-table" class="tab-btn" aria-selected="true" focusgroupstart>Clean Table</button>
+                  <button type="button" id="pdf-tab-json" class="tab-btn">JSON</button>
+                  <button type="button" id="pdf-tab-csv" class="tab-btn">CSV</button>
+                </div>
+                <div class="export-actions">
+                  <button type="button" class="btn-export" id="pdf-copy-btn">Copy</button>
+                  <button type="button" class="btn-export btn-export--accent" id="pdf-download-btn">Download .CSV</button>
+                </div>
+              </div>
+
+              <div class="tab-panels-grid">
+                <div role="tabpanel" aria-labelledby="pdf-tab-table" tabindex="0">
+                  <div class="panel-inner">
+                    <div tabindex="0" role="region" aria-labelledby="pdf-table-caption" class="table-wrapper">
+                      <table id="pdf-table" class="data-table data-table--pdf">
+                        <caption id="pdf-table-caption">Extracted PDF Records (Click column headers to sort)</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-type="string"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Ref ID<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="string"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Counterparty<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="string"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Date<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="number"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Amount<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="string">Audit Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="pdf-tbody"></tbody>
+                      </table>
+                    </div>
+                    <div id="pdf-table-status" class="visually-hidden" role="status"></div>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="pdf-tab-json" hidden="until-found">
+                  <div class="panel-inner">
+                    <pre class="code-box" role="region" aria-label="Extracted JSON output" tabindex="0"><code id="pdf-json-code"></code></pre>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="pdf-tab-csv" hidden="until-found">
+                  <div class="panel-inner">
+                    <pre class="code-box" role="region" aria-label="Extracted CSV output" tabindex="0"><code id="pdf-csv-code"></code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEMO 2: WEB SCRAPING CONSOLE (Dark Hacker / Telemetry IDE)
+         ========================================================= -->
+    <section class="section demo-section demo-scraper-theme" id="demo-scraper">
+      <div class="container">
+        <header class="demo-header demo-header--dark reveal-item">
+          <div>
+            <span class="demo-tag demo-tag--scraper">INTERACTIVE STUDIO 02 • LIVE TELEMETRY IDE</span>
+            <h2>Public Web Scraping &amp; Pagination Console</h2>
+            <p>Choose which fields to extract, toggle between worker logs and the live target HTML DOM inspector, and export structured results or Playwright code.</p>
+          </div>
+          <div class="demo-meta-pill demo-meta-pill--dark">
+            <span>Repo: <a href="https://github.com/mrhusiling/public-web-scraper-starter" target="_blank" rel="noopener noreferrer"><code>public-web-scraper-starter</code> ↗</a></span>
+            <span>Public Pages Only</span>
+          </div>
+        </header>
+
+        <div class="ide-shell">
+          <!-- IDE Window Chrome -->
+          <div class="ide-titlebar">
+            <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="ide-url-bar" aria-label="Simulated target URL">
+              <span class="http-badge" id="scraper-http-badge">200 OK</span>
+              <code id="scraper-url-text">https://directory.example.com/contractors?page=1</code>
+            </div>
+            <div class="ide-telemetry">
+              <span class="tele-chip">Latency: <strong>138ms</strong></span>
+              <span class="tele-chip">Rows: <strong id="scraper-row-count">0</strong></span>
+              <span class="tele-chip">Dupes Dropped: <strong id="scraper-dupe-count">0</strong></span>
+            </div>
+          </div>
+
+          <!-- IDE Controls -->
+          <div class="ide-controls">
+            <div class="ide-control-field">
+              <label for="scraper-preset-select">Public Site Preset</label>
+              <select id="scraper-preset-select" class="ide-select">
+                <option value="contractors">US B2B Contractor Directory</option>
+                <option value="ecommerce">SaaS &amp; Hardware Catalog</option>
+                <option value="jobs">Remote Engineering Job Board</option>
+              </select>
+            </div>
+
+            <div class="ide-control-field">
+              <label for="scraper-depth-select">Crawl Batch</label>
+              <select id="scraper-depth-select" class="ide-select">
+                <option value="8">Pages 1–2 (8 items)</option>
+                <option value="14" selected>Pages 1–4 (14 items)</option>
+                <option value="20">Full 20-Row Sample</option>
+              </select>
+            </div>
+
+            <div class="ide-toggles">
+              <label class="ide-check">
+                <input type="checkbox" id="scraper-opt-detail" checked>
+                <span>Follow Detail URLs</span>
+              </label>
+              <label class="ide-check">
+                <input type="checkbox" id="scraper-opt-dedupe" checked>
+                <span>Deduplicate Domains</span>
+              </label>
+            </div>
+
+            <div class="ide-run-wrap">
+              <button type="button" class="btn-ide-run" id="scraper-run-btn">▶ Run Live Scrape</button>
+              <button type="button" class="btn-ide-ghost" id="scraper-instant-btn">Instant Load</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Field Schema Picker -->
+          <div class="ide-schema-bar" id="scraper-schema-bar" role="group" aria-label="Select columns to scrape"></div>
+
+          <!-- IDE Main Grid: Logs/DOM + Output Tabs -->
+          <div class="ide-workspace">
+            <div class="ide-terminal-pane">
+              <div class="ide-pane-head">
+                <div class="pane-view-toggle pane-view-toggle--dark" role="group" aria-label="Left pane mode">
+                  <button type="button" class="mini-toggle mini-toggle--dark is-active" id="scraper-mode-log" aria-pressed="true">Worker Log</button>
+                  <button type="button" class="mini-toggle mini-toggle--dark" id="scraper-mode-dom" aria-pressed="false">Target DOM Cards</button>
+                </div>
+                <span class="ide-live-state" id="scraper-live-state">IDLE</span>
+              </div>
+              <pre class="ide-terminal" id="scraper-terminal" role="region" aria-label="Scraper execution logs" tabindex="0"><code id="scraper-log-code"></code></pre>
+              <div class="ide-dom-preview" id="scraper-dom-preview" role="region" aria-label="Simulated target HTML cards" tabindex="0" hidden></div>
+            </div>
+
+            <div class="ide-output-pane">
+              <div class="output-header output-header--dark">
+                <div class="tabs-bar tabs-bar--dark" focusgroup="tablist nomemory" aria-label="Scraper output format">
+                  <button type="button" id="scraper-tab-table" class="tab-btn" aria-selected="true" focusgroupstart>Structured Grid</button>
+                  <button type="button" id="scraper-tab-json" class="tab-btn">JSON Stream</button>
+                  <button type="button" id="scraper-tab-python" class="tab-btn">Playwright Script</button>
+                </div>
+                <div class="export-actions">
+                  <button type="button" class="btn-export btn-export--dark" id="scraper-copy-btn">Copy</button>
+                  <button type="button" class="btn-export btn-export--cyan" id="scraper-download-btn">Export .CSV</button>
+                </div>
+              </div>
+
+              <div class="tab-panels-grid">
+                <div role="tabpanel" aria-labelledby="scraper-tab-table" tabindex="0">
+                  <div class="panel-inner panel-inner--dark">
+                    <div tabindex="0" role="region" aria-labelledby="scraper-table-caption" class="table-wrapper table-wrapper--dark">
+                      <table id="scraper-table" class="data-table data-table--dark">
+                        <caption id="scraper-table-caption">Scraped Public Directory Output</caption>
+                        <thead id="scraper-thead"></thead>
+                        <tbody id="scraper-tbody"></tbody>
+                      </table>
+                    </div>
+                    <div id="scraper-table-status" class="visually-hidden" role="status"></div>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="scraper-tab-json" hidden="until-found">
+                  <div class="panel-inner panel-inner--dark">
+                    <pre class="code-box code-box--dark" role="region" aria-label="Scraped JSON stream" tabindex="0"><code id="scraper-json-code"></code></pre>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="scraper-tab-python" hidden="until-found">
+                  <div class="panel-inner panel-inner--dark">
+                    <pre class="code-box code-box--dark" role="region" aria-label="Reusable Python Playwright script" tabindex="0"><code id="scraper-python-code"></code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEMO 3: EXCEL CLEANING LAB (Warm Financial / Diff Studio)
+         ========================================================= -->
+    <section class="section demo-section demo-excel-theme" id="demo-excel">
+      <div class="container">
+        <header class="demo-header reveal-item">
+          <div>
+            <span class="demo-tag demo-tag--excel">INTERACTIVE STUDIO 03 • SPREADSHEET DIFF LAB</span>
+            <h2>Excel / CSV Cleaning &amp; Merge Automation Lab</h2>
+            <p>Toggle Pandas cleaning rules on or off—or upload your own messy <code>.csv</code> file directly in your browser—and inspect the live diff, cleaned table, and auto-generated Python script.</p>
+          </div>
+          <div class="demo-meta-pill demo-meta-pill--excel">
+            <span>Repo: <a href="https://github.com/mrhusiling/excel-csv-merge-cleaner" target="_blank" rel="noopener noreferrer"><code>excel-csv-merge-cleaner</code> ↗</a></span>
+            <span>Style: Ledger Diff</span>
+          </div>
+        </header>
+
+        <div class="excel-lab">
+          <!-- Formula Bar -->
+          <div class="excel-formula-bar">
+            <span class="fx-badge" aria-hidden="true">fx</span>
+            <code class="fx-expression" id="excel-fx-text">df.pipe(trim_names).pipe(to_iso_date).pipe(parse_usd).drop_duplicates(subset=["email", "date"])</code>
+          </div>
+
+          <!-- Rule Toggles + Dataset Switcher + CSV Upload -->
+          <div class="excel-controls">
+            <div class="excel-dataset-row">
+              <div class="control-group">
+                <label for="excel-dataset-select" class="control-label">Messy Input Bundle</label>
+                <select id="excel-dataset-select" class="excel-select">
+                  <option value="sales">Merged Q1 Sales (Jan–Mar CSVs • 12 raw rows)</option>
+                  <option value="crm">Multi-Source CRM Leads (10 raw rows)</option>
+                </select>
+              </div>
+              <div class="excel-actions">
+                <label class="btn-excel-ghost file-upload-btn" for="excel-csv-upload">
+                  Upload Local .CSV
+                  <input type="file" id="excel-csv-upload" accept=".csv" class="visually-hidden">
+                </label>
+                <button type="button" class="btn-excel-toggle" id="excel-select-all-btn">Enable All Rules</button>
+                <button type="button" class="btn-excel-ghost" id="excel-clear-rules-btn">Raw Uncleaned</button>
+                <button type="button" class="btn-export btn-export--excel" id="excel-download-btn">Download Cleaned .CSV</button>
+              </div>
+            </div>
+
+            <fieldset class="excel-pipeline-rules">
+              <legend class="rules-legend">Active Pandas Transformation Rules (Toggle Live)</legend>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="trimCase" checked>
+                <span>Trim Whitespace &amp; Title-Case</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="isoDate" checked>
+                <span>Fix Dates → ISO YYYY-MM-DD</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="currency" checked>
+                <span>Normalize Currency → USD</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="dedupe" checked>
+                <span>Deduplicate Records</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="dropEmpty" checked>
+                <span>Drop Empty / Corrupt Rows</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- Live Audit KPI Strip -->
+          <dl class="excel-metrics" aria-label="Cleaning audit summary">
+            <div class="metric-tile">
+              <dt>Input Rows</dt>
+              <dd id="metric-in">12</dd>
+            </div>
+            <div class="metric-tile">
+              <dt>Duplicates Removed</dt>
+              <dd id="metric-dupes" class="metric-warn">0</dd>
+            </div>
+            <div class="metric-tile">
+              <dt>Dates Standardized</dt>
+              <dd id="metric-dates" class="metric-good">0</dd>
+            </div>
+            <div class="metric-tile">
+              <dt>Currencies Fixed</dt>
+              <dd id="metric-currency" class="metric-good">0</dd>
+            </div>
+            <div class="metric-tile metric-tile--final">
+              <dt>Clean Rows Ready</dt>
+              <dd id="metric-out">0</dd>
+            </div>
+          </dl>
+
+          <!-- Tabbed Comparison Views (including Generated Python Script!) -->
+          <div class="excel-views">
+            <div class="output-header output-header--excel">
+              <div class="tabs-bar tabs-bar--excel" focusgroup="tablist nomemory" aria-label="Excel inspection view">
+                <button type="button" id="excel-tab-diff" class="tab-btn" aria-selected="true" focusgroupstart>Before / After Diff</button>
+                <button type="button" id="excel-tab-clean" class="tab-btn">Clean Output Table</button>
+                <button type="button" id="excel-tab-raw" class="tab-btn">Raw Messy Input</button>
+                <button type="button" id="excel-tab-python" class="tab-btn">Generated Python (Pandas)</button>
+              </div>
+              <div class="export-actions">
+                <button type="button" class="btn-export" id="excel-copy-py-btn">Copy Python</button>
+              </div>
+            </div>
+
+            <div class="tab-panels-grid">
+              <div role="tabpanel" aria-labelledby="excel-tab-diff" tabindex="0">
+                <div class="panel-inner panel-inner--excel">
+                  <div class="diff-grid" id="excel-diff-grid"></div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="excel-tab-clean" hidden="until-found">
+                <div class="panel-inner panel-inner--excel">
+                  <div tabindex="0" role="region" aria-labelledby="excel-clean-caption" class="table-wrapper">
+                    <table id="excel-clean-table" class="data-table data-table--excel">
+                      <caption id="excel-clean-caption">Cleaned &amp; Standardized Spreadsheet Output</caption>
+                      <thead id="excel-clean-thead"></thead>
+                      <tbody id="excel-clean-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div id="excel-table-status" class="visually-hidden" role="status"></div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="excel-tab-raw" hidden="until-found">
+                <div class="panel-inner panel-inner--excel">
+                  <div tabindex="0" role="region" aria-labelledby="excel-raw-caption" class="table-wrapper">
+                    <table id="excel-raw-table" class="data-table data-table--raw">
+                      <caption id="excel-raw-caption">Original Uncleaned Source Rows</caption>
+                      <thead id="excel-raw-thead"></thead>
+                      <tbody id="excel-raw-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="excel-tab-python" hidden="until-found">
+                <div class="panel-inner panel-inner--excel">
+                  <pre class="code-box code-box--dark" role="region" aria-label="Auto-generated Pandas Python script" tabindex="0"><code id="excel-python-code"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ROI & SCOPE ESTIMATOR -->
+    <section class="section estimator-section" id="estimator">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <p class="section-kicker">AUTOMATION ROI CALCULATOR</p>
+          <h2>Estimate Hours Saved &amp; Recommended Scope</h2>
+          <p class="section-sub">Adjust your monthly volume and manual handling time to see how fast a Python pipeline pays for itself—then send that exact scope for a free 20-row test.</p>
+        </div>
+
+        <div class="estimator-grid reveal-item">
+          <form class="estimator-controls" id="estimator-form" aria-labelledby="estimator-heading">
+            <h3 id="estimator-heading" class="visually-hidden">Automation scope sliders</h3>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="roi-items">PDFs / Web Pages / Files per Month</label>
+                <output for="roi-items" id="roi-items-val">250 items</output>
+              </div>
+              <input type="range" id="roi-items" name="items" min="20" max="2000" step="10" value="250">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="roi-mins">Manual Copy-Paste Minutes per Item</label>
+                <output for="roi-mins" id="roi-mins-val">6 min</output>
+              </div>
+              <input type="range" id="roi-mins" name="mins" min="2" max="25" step="1" value="6">
+            </div>
+
+            <fieldset class="choice-cards-fieldset">
+              <legend>Preferred Delivery Mode</legend>
+              <label class="choice-card">
+                <input type="radio" name="deliveryMode" value="One-Time Clean Data" checked>
+                <span class="choice-title">One-Time Clean Data</span>
+                <span class="choice-meta">Formatted .xlsx / .csv</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="deliveryMode" value="Data + Reusable Python Script">
+                <span class="choice-title">Data + Python Script</span>
+                <span class="choice-meta">Re-run locally anytime</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="deliveryMode" value="Scheduled Automated Pipeline">
+                <span class="choice-title">Automated Pipeline</span>
+                <span class="choice-meta">Multi-source + validation alerts</span>
+              </label>
+            </fieldset>
+          </form>
+
+          <aside class="estimator-result" aria-label="Estimated ROI summary">
+            <p class="result-kicker">ESTIMATED IMPACT</p>
+            <div class="result-big">
+              <span id="roi-hours-month">25.0</span>
+              <span class="result-unit">hrs saved / month</span>
+            </div>
+            <dl class="result-breakdown">
+              <div><dt>Annual Reclaimed</dt><dd id="roi-hours-year">300 hrs/yr</dd></div>
+              <div><dt>Python Run Time</dt><dd id="roi-runtime">~18 sec</dd></div>
+              <div><dt>Recommended Tier</dt><dd id="roi-tier">Standard Script</dd></div>
+            </dl>
+            <button type="button" class="btn btn-primary roi-cta" id="roi-apply-btn">
+              Pre-Fill Free 20-Row Sample Brief →
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTIZED SERVICE PACKAGES & ENGINEERING RELIABILITY -->
+    <section class="section packages-section" id="packages">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <p class="section-kicker">CLEAR DELIVERABLES &amp; RELIABILITY</p>
+          <h2>Three Productized Ways to Work Together</h2>
+          <p class="section-sub">Every engagement starts with a free 20-row sample preview on your real files or public URL—no guesswork before paying.</p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="package-card reveal-item">
+            <header>
+              <span class="pkg-tag">STARTER</span>
+              <h3>Clean Data Delivery</h3>
+              <p class="pkg-sub">Ideal for one-off PDF extractions, directory exports, or urgent CSV cleanups.</p>
+            </header>
+            <ul class="pkg-list">
+              <li>Up to 1,000 clean rows or 50 PDFs</li>
+              <li>Deduplication, ISO dates &amp; UTF-8 BOM fix</li>
+              <li>Formatted <code>.xlsx</code> + <code>.csv</code> output</li>
+              <li>Free 20-row sample preview first</li>
+            </ul>
+            <footer>
+              <button type="button" class="btn btn-secondary pkg-btn" data-open-sample-modal data-prefill-service="PDF Extraction to Excel / CSV">Request Starter Sample</button>
+            </footer>
+          </article>
+
+          <article class="package-card package-card--featured reveal-item">
+            <header>
+              <span class="pkg-tag pkg-tag--featured">MOST POPULAR</span>
+              <h3>Clean Data + Reusable Python Script</h3>
+              <p class="pkg-sub">For recurring weekly/monthly workflows you want to re-run yourself with one command.</p>
+            </header>
+            <ul class="pkg-list">
+              <li>Full clean dataset + commented Python source</li>
+              <li><code>requirements.txt</code> &amp; step-by-step README</li>
+              <li>Schema validation &amp; missing-field flags</li>
+              <li>Written + screen walkthrough handoff</li>
+            </ul>
+            <footer>
+              <button type="button" class="btn btn-primary pkg-btn" data-open-sample-modal data-prefill-service="Excel / CSV Cleaning & Merge">Request Standard Sample</button>
+            </footer>
+          </article>
+
+          <article class="package-card reveal-item">
+            <header>
+              <span class="pkg-tag">AUTOMATION PRO</span>
+              <h3>Multi-Source Pipeline &amp; Sync</h3>
+              <p class="pkg-sub">Combine dynamic Playwright scraping, PDF parsing, and multi-file merges into one pipeline.</p>
+            </header>
+            <ul class="pkg-list">
+              <li>Multi-page JS scraping + detail enrichment</li>
+              <li>Auto-retry, rate limiting &amp; JSON/SQLite export</li>
+              <li>Custom audit summary &amp; error logging</li>
+              <li>Architecture documented on GitHub</li>
+            </ul>
+            <footer>
+              <button type="button" class="btn btn-secondary pkg-btn" data-open-sample-modal data-prefill-service="Public Web Scraping">Discuss Pro Pipeline</button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Engineering Resilience Matrix -->
+        <div class="resilience-box reveal-item">
+          <h3>How I Prevent Silent Data Bugs</h3>
+          <div class="resilience-grid">
+            <div>
+              <h4>Encoding &amp; Excel Safety</h4>
+              <p>Exports use <code>utf-8-sig</code> (BOM) and typed numeric columns so Excel never corrupts special characters or turns IDs into scientific notation.</p>
+            </div>
+            <div>
+              <h4>Audit Flags, Not Silent Drops</h4>
+              <p>Missing tax IDs, unparseable dates, or subtotal mismatches are isolated into a review flag column rather than silently discarded.</p>
+            </div>
+            <div>
+              <h4>Polite &amp; Public Scraping Only</h4>
+              <p>Strictly public, non-gated pages with configurable rate limits and retries—never bypassing login walls, paywalls, or CAPTCHAs.</p>
+            </div>
+            <div>
+              <h4>NDA-Grade Data Redaction</h4>
+              <p>All demo entities, emails, and account numbers are masked with <code>**</code> by default—your real files and URLs are never published as public samples.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal-item">
+          <p class="section-kicker">COMMON QUESTIONS</p>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list" aria-label="Frequently asked questions">
+          <details name="faq-group" open>
+            <summary>Can I see a sample on my actual data before placing an order?</summary>
+            <div class="faq-body">
+              <p>Yes. Send 1–2 representative PDFs, spreadsheets, or a public URL with your target columns, and I will return a free 20-row preview so you can verify accuracy first.</p>
+            </div>
+          </details>
+          <details name="faq-group">
+            <summary>Can I also inspect your Python code style on GitHub?</summary>
+            <div class="faq-body">
+              <p>Yes—my public showcase repositories at <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling</a> include runnable Python starters for PDF extraction, public web scraping, and Pandas CSV merging.</p>
+            </div>
+          </details>
+          <details name="faq-group">
+            <summary>Do you only scrape public data?</summary>
+            <div class="faq-body">
+              <p>Yes—strictly public, non-gated web pages, directories, and catalogs. I do not bypass login walls, paywalls, or anti-bot CAPTCHAs.</p>
+            </div>
+          </details>
+          <details name="faq-group">
+            <summary>Do we need to get on a video call?</summary>
+            <div class="faq-body">
+              <p>No calls needed. Everything is handled cleanly via written chat, structured specs, sample files, and short screen walkthroughs when helpful—making US/EU/APAC coordination effortless.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Raymond Hu • Python Data Engineering &amp; Automation</p>
+        <p class="footer-note">GitHub: <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling</a> • PDF Extraction • Public Web Scraping • Excel Cleaning</p>
+      </div>
+      <div class="footer-links">
+        <a href="#cases">Case Studies</a>
+        <a href="#demo-pdf">PDF Studio</a>
+        <a href="#demo-scraper">Scraper IDE</a>
+        <a href="#demo-excel">Excel Lab</a>
+        <button type="button" class="footer-cta" data-open-sample-modal>Request Free Sample</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR FREE 20-ROW SAMPLE REQUEST -->
+  <dialog id="sample-dialog" class="sample-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-kicker">FREE 20-ROW PREVIEW</p>
+          <h2 id="dialog-title">Build Your Sample Request Brief</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="Close dialog">✕</button>
+        </form>
+      </div>
+
+      <form id="brief-form" class="brief-form">
+        <div class="form-row">
+          <label for="brief-service">Pipeline Needed</label>
+          <select id="brief-service" name="service" required>
+            <option value="PDF Extraction to Excel / CSV">PDF Extraction to Excel / CSV</option>
+            <option value="Public Web Scraping">Public Web Scraping</option>
+            <option value="Excel / CSV Cleaning & Merge">Excel / CSV Cleaning &amp; Merge</option>
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="brief-format">Preferred Output</label>
+            <select id="brief-format" name="format">
+              <option value="Formatted Excel (.xlsx)">Formatted Excel (.xlsx)</option>
+              <option value="UTF-8 CSV">UTF-8 CSV</option>
+              <option value="JSON + Reusable Python Script">JSON + Reusable Python Script</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="brief-volume">Estimated Volume</label>
+            <input id="brief-volume" name="volume" type="text" value="50 PDFs / ~2,000 rows" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="brief-columns">Target Columns &amp; Source Notes</label>
+          <textarea id="brief-columns" name="columns" rows="3">Invoice #, Vendor, ISO Date, Subtotal, Total Amount (plus deduplication)</textarea>
+        </div>
+
+        <div class="brief-preview-wrap">
+          <label for="brief-output">Ready-to-Send Message (Paste into Fiverr / Upwork / Email)</label>
+          <textarea id="brief-output" rows="6" readonly></textarea>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-primary" id="brief-copy-btn">Copy Brief to Clipboard</button>
+          <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub ↗</a>
+          <button type="button" class="btn btn-secondary" id="brief-close-btn">Done</button>
+        </div>
+        <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
