@@ -466,13 +466,188 @@ def render_post_html(post: dict) -> str:
 """
 
 
+def _render_readme_table(lang: str) -> str:
+    if lang == "zh":
+        header = "| 案例专题 | 类别 | 在线详情页 (`mrhusiling.github.io`) | GitHub 源码仓库 |\n| :--- | :--- | :--- | :--- |"
+        case_btn, repo_btn = "图文详情页 ↗", "GitHub 仓库 ↗"
+    elif lang == "ar":
+        header = "| المشروع | الفئة | صفحة الدراسة التفصيلية | مستودع GitHub |\n| :--- | :--- | :--- | :--- |"
+        case_btn, repo_btn = "صفحة التفاصيل ↗", "مستودع GitHub ↗"
+    else:
+        header = "| Case Study | Area | Live Page (`mrhusiling.github.io`) | Source Repo |\n| :--- | :--- | :--- | :--- |"
+        case_btn, repo_btn = "Case Study ↗", "GitHub Repo ↗"
+
+    rows = []
+    for post in POSTS:
+        slug = post["slug"]
+        title = post["title"][lang]
+        badge = post["badge"][lang]
+        live_url = f"https://mrhusiling.github.io/posts/{slug}.html"
+        repo_url = post["repo_url"]
+        rows.append(f"| **{title}** | {badge} | [{case_btn}]({live_url}) | [`{slug}`]({repo_url}) |")
+    return header + "\n" + "\n".join(rows)
+
+
+def render_readmes() -> None:
+    en = f"""[English](README.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md)
+
+# Raymond Hu — Python Automation, AI Vision & Data Engineering
+
+[![Live Site](https://img.shields.io/badge/Live_Portfolio-mrhusiling.github.io-059669?style=for-the-badge)](https://mrhusiling.github.io)
+[![GitHub](https://img.shields.io/badge/GitHub-mrhusiling-0B132B?style=for-the-badge&logo=github)](https://github.com/mrhusiling)
+[![Contact](https://img.shields.io/badge/Email-mr.husiling%40gmail.com-0284C7?style=for-the-badge)](mailto:mr.husiling@gmail.com)
+
+> **Interactive case study hub at [mrhusiling.github.io](https://mrhusiling.github.io)** — every project below links directly to its standalone detail page (architecture, screenshots/GIFs, live playgrounds, and request form) as well as its GitHub repository.
+
+---
+
+## Case Studies & Repository Index
+
+{_render_readme_table("en")}
+
+---
+
+## Site Architecture & Regeneration
+
+Pure static HTML, CSS, and vanilla JavaScript — runs identically over `https://` and local `file:///`:
+
+```text
+raymond-hu-portfolio/
+├── index.html              # Responsive 2-column showcase index (generated)
+├── posts/*.html            # Standalone two-column case study pages with lightbox zoom
+├── blog.css / styles.css   # Logical CSS layout, RTL rules & interactive workbench themes
+├── blog.js / app.js        # Trilingual i18n, email popover, lightbox, inquiry forms & live labs
+├── catalog_batch_*.py      # Case study catalog definitions (EN / 中文 / العربية)
+├── build_site.py           # Static site & README generator (`python build_site.py`)
+└── assets/repos/<slug>/    # Per-project PNG previews, animated GIFs & MP4 samples
+```
+
+To add a new case study, append its entry to `catalog_batch_new.py` or `catalog_batch_data.py` and run:
+
+```bash
+python build_site.py
+```
+
+Direct inquiries: [mr.husiling@gmail.com](mailto:mr.husiling@gmail.com)
+"""
+
+    zh = f"""[English](README.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md)
+
+# Raymond Hu — Python 自动化、AI 视觉与数据工程作品集
+
+[![Live Site](https://img.shields.io/badge/在线访问-mrhusiling.github.io-059669?style=for-the-badge)](https://mrhusiling.github.io)
+[![GitHub](https://img.shields.io/badge/GitHub-mrhusiling-0B132B?style=for-the-badge&logo=github)](https://github.com/mrhusiling)
+[![Contact](https://img.shields.io/badge/联系邮箱-mr.husiling%40gmail.com-0284C7?style=for-the-badge)](mailto:mr.husiling@gmail.com)
+
+> **[mrhusiling.github.io](https://mrhusiling.github.io) 工程案例与项目索引** —— 下方每个项目均同时提供对应的 **网站独立图文详情页** 与 **GitHub 源码仓库** 直达链接。
+
+---
+
+## 案例详情页与 GitHub 仓库索引
+
+{_render_readme_table("zh")}
+
+---
+
+## 站点架构与本地更新方式
+
+纯静态 HTML / CSS / 原生 JavaScript 实现，在 `https://` 与本地双击 `file:///` 下均可直接流畅运行：
+
+```text
+raymond-hu-portfolio/
+├── index.html              # 规整两列案例目录首页（由构建脚本生成）
+├── posts/*.html            # 独立双栏深度案例详情页（含灯箱放大与定制表单）
+├── blog.css / styles.css   # 逻辑属性排版、RTL 适配及交互工作台样式
+├── blog.js / app.js        # 三语切换、邮箱浮层、灯箱控制、表单与在线实验室逻辑
+├── catalog_batch_*.py      # 三语案例数据配置（英 / 简中 / 阿语）
+├── build_site.py           # 静态站点与三语 README 生成脚本（`python build_site.py`）
+└── assets/repos/<slug>/    # 各案例界面截图、动态 GIF 与 MP4 样片
+```
+
+新增项目案例时，只需在 `catalog_batch_new.py` 或 `catalog_batch_data.py` 追加配置条目并运行：
+
+```bash
+python build_site.py
+```
+
+联系邮箱：[mr.husiling@gmail.com](mailto:mr.husiling@gmail.com)
+"""
+
+    ar = f"""[English](README.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md)
+
+<div dir="rtl">
+
+# Raymond Hu — معرض أعمال أتمتة Python والرؤية الحاسوبية وهندسة البيانات
+
+</div>
+
+[![Live Site](https://img.shields.io/badge/Live_Portfolio-mrhusiling.github.io-059669?style=for-the-badge)](https://mrhusiling.github.io)
+[![GitHub](https://img.shields.io/badge/GitHub-mrhusiling-0B132B?style=for-the-badge&logo=github)](https://github.com/mrhusiling)
+[![Contact](https://img.shields.io/badge/Email-mr.husiling%40gmail.com-0284C7?style=for-the-badge)](mailto:mr.husiling@gmail.com)
+
+<div dir="rtl">
+
+> **فهرس المشاريع ودراسات الحالة لموقع [mrhusiling.github.io](https://mrhusiling.github.io)** — يرتبط كل مشروع مباشرة بصفحته التفصيلية على الموقع وبمستودعه المصدري على GitHub.
+
+---
+
+## فهرس دراسات الحالة والمستودعات البرمجية
+
+</div>
+
+{_render_readme_table("ar")}
+
+<div dir="rtl">
+
+---
+
+## بنية الموقع وإعادة التوليد المحلي
+
+موقع ثابت بالكامل بـ HTML و CSS و JavaScript ويعمل عبر `https://` أو `file:///` مباشرة:
+
+</div>
+
+```text
+raymond-hu-portfolio/
+├── index.html              # الصفحة الرئيسية من عمودين
+├── posts/*.html            # صفحات دراسات الحالة التفصيلية مع التكبير والنماذج
+├── blog.css / styles.css   # التنسيق وتوافق RTL وأنماط المختبرات التفاعلية
+├── blog.js / app.js        # تعدد اللغات، قائمة البريد، Lightbox والمختبرات
+├── catalog_batch_*.py      # تعريفات المشاريع ثلاثية اللغات
+├── build_site.py           # مولد الموقع والملفات التوثيقية (`python build_site.py`)
+└── assets/repos/<slug>/    # الصور والرسوم المتحركة وعينات MP4
+```
+
+<div dir="rtl">
+
+لإضافة دراسة حالة جديدة، أضف بياناتها إلى `catalog_batch_new.py` أو `catalog_batch_data.py` ثم شغّل:
+
+</div>
+
+```bash
+python build_site.py
+```
+
+<div dir="rtl">
+
+للتواصل المباشر: [mr.husiling@gmail.com](mailto:mr.husiling@gmail.com)
+
+</div>
+"""
+
+    (ROOT / "README.md").write_text(en, encoding="utf-8")
+    (ROOT / "README.zh-CN.md").write_text(zh, encoding="utf-8")
+    (ROOT / "README.ar.md").write_text(ar, encoding="utf-8")
+
+
 def main() -> None:
     posts_dir = ROOT / "posts"
     posts_dir.mkdir(parents=True, exist_ok=True)
     (ROOT / "index.html").write_text(render_index_html(), encoding="utf-8")
     for post in POSTS:
         (posts_dir / f"{post['slug']}.html").write_text(render_post_html(post), encoding="utf-8")
-    print(f"[BUILD OK] index.html + {len(POSTS)} detailed standalone pages generated.")
+    render_readmes()
+    print(f"[BUILD OK] index.html + {len(POSTS)} pages + 3 linked READMEs generated.")
 
 
 if __name__ == "__main__":

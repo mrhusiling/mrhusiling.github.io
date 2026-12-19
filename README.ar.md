@@ -12,30 +12,32 @@
 
 <div dir="rtl">
 
-> **المستودع البرمجي لمعرض الأعمال التفاعلي [mrhusiling.github.io](https://mrhusiling.github.io)** — يضم شبكة مشاريع من عمودين، وصفحات دراسات حالة تفصيلية، ومختبرات متصفح تفاعلية، وعارض تكبير الصور Lightbox، مع تبديل فوري بين **الإنجليزية والصينية والعربية (RTL)**.
+> **فهرس المشاريع ودراسات الحالة لموقع [mrhusiling.github.io](https://mrhusiling.github.io)** — يرتبط كل مشروع مباشرة بصفحته التفصيلية على الموقع وبمستودعه المصدري على GitHub.
 
 ---
 
-## مجالات الهندسة ودراسات الحالة المشمولة
+## فهرس دراسات الحالة والمستودعات البرمجية
 
-- **استخراج البيانات والمطابقة المالية والتنظيف**
-  - استخراج فواتير وكشوف PDF متعددة الصفحات إلى Excel مع استوديو PDF التفاعلي
-  - دمج ملفات CSV/Excel وإصلاح الترميز وتوحيد التواريخ مع مختبر المقارنة الحية
-  - مطابقة كشوف الحساب البنكية والفواتير في 3 أوراق عمل (`±3 أيام`)
-  - سحب REST API متعدد الصفحات وتحديث SQLite بدون تكرار مع تصدير Excel
-  - مراقبة تغيّر أسعار المتاجر ونفاد المخزون عبر مقارنة اللقطات
-- **استخراج بيانات الويب وإضافات المتصفح**
-  - استخراج أدلة الويب العامة مع إزالة تكرار النطاقات ومنصة Scraper IDE
-  - زاحف HTML الخفيف مع بصمة SHA-256 وإعادة المحاولة الأسية لـ API
-  - إضافة Chrome MV3 بلوحة جانبية وخزنة مفاتيح WebCrypto AES-GCM
-- **الرؤية الحاسوبية و OCR و LaTeX/KaTeX**
-  - تبييض المخططات المظللة عبر OpenCV لخلفية `#FFFFFF` مع مختبر تفاعلي مباشر
-  - قص عدسة التصوير بالمصفوفة العكسية واستخراج JSON عبر Vision LLM
-  - إصلاح رموز الرياضيات المفقودة وتطبيع صيغ KaTeX و `mhchem`
-- **خوادم FastAPI وأتمتة الفيديو والمراقبة**
-  - خدمة FastAPI لاستقبال وثائق OCR والتحقق الرياضي Mod 11-2 ومنع التكرار
-  - تجميع الفيديو ثلاثي المراحل عبر FFmpeg و TTS مع عينة MP4 حية وملفات `.srt`
-  - مراقب متصفح CDP مقاوم للأعطال مع فحص `/json/version` وأقفال التزامن
+</div>
+
+| المشروع | الفئة | صفحة الدراسة التفصيلية | مستودع GitHub |
+| :--- | :--- | :--- | :--- |
+| **مراقب متصفح CDP مقاوم للأعطال مع قفل التزامن وإيقاف آمن** | مراقب CDP | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/resilient-browser-daemon.html) | [`resilient-browser-daemon`](https://github.com/mrhusiling/resilient-browser-daemon) |
+| **محرك تجميع الفيديو ثلاثي المراحل عبر FFmpeg و TTS** | مونتاج FFmpeg | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/ffmpeg-tts-video-assembler.html) | [`ffmpeg-tts-video-assembler`](https://github.com/mrhusiling/ffmpeg-tts-video-assembler) |
+| **زحف الويب وكشف التغييرات بـ SHA-256 والمزامنة مع API** | مزامنة API | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/web-crawl-to-api-pipeline.html) | [`web-crawl-to-api-pipeline`](https://github.com/mrhusiling/web-crawl-to-api-pipeline) |
+| **إضافة Chrome MV3 بلوحة جانبية لاستخراج الجداول وخزنة AES-GCM** | إضافة Chrome | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/chrome-mv3-sidepanel-scraper.html) | [`chrome-mv3-sidepanel-scraper`](https://github.com/mrhusiling/chrome-mv3-sidepanel-scraper) |
+| **خدمة FastAPI لاستقبال مستندات OCR والتحقق ومنع التكرار** | خادم FastAPI | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/document-ocr-intake-api.html) | [`document-ocr-intake-api`](https://github.com/mrhusiling/document-ocr-intake-api) |
+| **محرك تطبيع صيغ LaTeX و KaTeX و mhchem مع عزل الرموز** | مختبر KaTeX التفاعلي | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/latex-katex-stem-renderer.html) | [`latex-katex-stem-renderer`](https://github.com/mrhusiling/latex-katex-stem-renderer) |
+| **خوارزمية قص عدسة الكاميرا بالمصفوفة العكسية واستخراج Vision LLM** | رؤية LLM | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/viewfinder-crop-llm-extractor.html) | [`viewfinder-crop-llm-extractor`](https://github.com/mrhusiling/viewfinder-crop-llm-extractor) |
+| **مختبر تبييض إضاءة المخططات والوثائق عبر OpenCV** | مختبر OpenCV التفاعلي | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/document-diagram-whitener-lab.html) | [`document-diagram-whitener-lab`](https://github.com/mrhusiling/document-diagram-whitener-lab) |
+| **سحب JSON متعدد الصفحات ومزامنته مع SQLite و Excel** | مزامنة API | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/api-to-sheets-etl-starter.html) | [`api-to-sheets-etl-starter`](https://github.com/mrhusiling/api-to-sheets-etl-starter) |
+| **أداة مطابقة كشوف الحساب البنكية والفواتير في 3 أوراق Excel** | مطابقة مالية | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/bank-invoice-reconciler.html) | [`bank-invoice-reconciler`](https://github.com/mrhusiling/bank-invoice-reconciler) |
+| **مراقب تغيّر أسعار المتاجر ونفاد المخزون عبر مقارنة اللقطات** | مراقبة الأسعار | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/ecommerce-price-stock-monitor.html) | [`ecommerce-price-stock-monitor`](https://github.com/mrhusiling/ecommerce-price-stock-monitor) |
+| **دمج وتنظيف ملفات CSV و Excel مع مختبر مقارنة تفاعلي** | مختبر Excel التفاعلي | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/excel-csv-merge-cleaner.html) | [`excel-csv-merge-cleaner`](https://github.com/mrhusiling/excel-csv-merge-cleaner) |
+| **مستخرج أدلة الويب العامة مع إزالة التكرار والتجربة التفاعلية** | منصة استخراج حية | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/public-web-scraper-starter.html) | [`public-web-scraper-starter`](https://github.com/mrhusiling/public-web-scraper-starter) |
+| **استخراج فواتير وكشوف PDF متعددة الصفحات إلى Excel منسق** | استوديو PDF تفاعلي | [صفحة التفاصيل ↗](https://mrhusiling.github.io/posts/pdf-to-excel-extractor.html) | [`pdf-to-excel-extractor`](https://github.com/mrhusiling/pdf-to-excel-extractor) |
+
+<div dir="rtl">
 
 ---
 
@@ -52,7 +54,7 @@ raymond-hu-portfolio/
 ├── blog.css / styles.css   # التنسيق وتوافق RTL وأنماط المختبرات التفاعلية
 ├── blog.js / app.js        # تعدد اللغات، قائمة البريد، Lightbox والمختبرات
 ├── catalog_batch_*.py      # تعريفات المشاريع ثلاثية اللغات
-├── build_site.py           # مولد الموقع الثابت (`python build_site.py`)
+├── build_site.py           # مولد الموقع والملفات التوثيقية (`python build_site.py`)
 └── assets/repos/<slug>/    # الصور والرسوم المتحركة وعينات MP4
 ```
 
