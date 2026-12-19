@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline | Raymond Hu</title>
-  <meta name="description" content="Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside.">
+  <meta name="description" content="Politely scrapes paginated public listings with domain-level deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE below.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -55,69 +55,89 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Scraper IDE" data-t-zh="可交互采集台" data-t-ar="منصة استخراج حية">Interactive Scraper IDE</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Scraper IDE" data-t-zh="可交互采集台" data-t-ar="منصة استخراج حية">Interactive Scraper IDE</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline" data-t-zh="公开网页目录分页采集、域名去重与 Playwright 实操控制台" data-t-ar="مستخرج أدلة الويب العامة مع إزالة التكرار والتجربة التفاعلية">Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline</h1>
-            <p class="post-lead" data-t-en="Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside." data-t-zh="针对公开目录站点礼貌限流翻页抓取并按域名去重导出成品表格；文章内嵌 Dark Telemetry 交互采集控制台可动态选列并生成 Playwright 代码。" data-t-ar="استخراج الصفحات العامة وتنظيف النطاقات المكررة مع وحدة تحكم تفاعلية متكاملة.">Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside.</p>
+            <p class="post-lead" data-t-en="Politely scrapes paginated public listings with domain-level deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE below." data-t-zh="针对公开目录站点礼貌翻页采集并按域名自动去重合并，支持详情页深采与成品 Excel 输出；下方内置 Telemetry 交互控制台可动态增删列实时跑一遍！" data-t-ar="استخراج الصفحات العامة مع إزالة النطاقات المكررة ووحدة تحكم تفاعلية متكاملة أدناه.">Politely scrapes paginated public listings with domain-level deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE below.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">4,860 → 4,746</div><div class="benchmark-label" data-t-en="Auto-stripped duplicate domains" data-t-zh="自动识别并剥离重复分支" data-t-ar="حذف النطاقات المكررة">Auto-stripped duplicate domains</div></div><div class="benchmark-tile"><div class="benchmark-val">Numeric USD</div><div class="benchmark-label" data-t-en="Sortable numeric quote parsing" data-t-zh="报价字段标准化为可排序数字" data-t-ar="تحويل الأسعار لأرقام">Sortable numeric quote parsing</div></div><div class="benchmark-tile"><div class="benchmark-val">Public Only</div><div class="benchmark-label" data-t-en="Polite non-gated scraping" data-t-zh="严格遵守公开合规采集" data-t-ar="صفحات عامة مصرح بها">Polite non-gated scraping</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/public-web-scraper-starter/preview.png" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/public-web-scraper-starter/demo.gif" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Public contractor and B2B directories split hundreds of pages across pagination links while repeating regional branch listings sharing the same domain." data-t-zh="B2B 名录网站动辄上百页且需点击详情页才能拿到邮箱和报价，同一家企业的多个分公司还反复占用行数，导致导出名录脏乱。" data-t-ar="أدلة الشركات تتوزع على مئات الصفحات وتكرر الفروع بنفس النطاق.">Public contractor and B2B directories split hundreds of pages across pagination links while repeating regional branch listings sharing the same domain.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/public-web-scraper-starter/preview.png" data-zoom-alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline — Interface Overview">
+                <img src="../assets/repos/public-web-scraper-starter/preview.png" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Paginated Public Cards" data-t-zh="1. 分页 HTML 卡片与重复分支" data-t-ar="1. بطاقات الصفحات العامة">1. Paginated Public Cards</h3><p data-t-en="Directory pages contain multiple branch cards sharing ap**bu******.example." data-t-zh="列表存在同一家企业两个分支共享相同官网域名 ap**bu******.example。" data-t-ar="تحتوي الصفحات على فروع مكررة بنفس الموقع.">Directory pages contain multiple branch cards sharing ap**bu******.example.</p><pre class="stage-sample">&lt;article&gt;Ap** Bu****** (Branch) | ap**bu******.example | $149&lt;/article&gt; (DUP)</pre></div><div class="stage-card"><h3 data-t-en="2. Domain Dedup + Numeric Cast" data-t-zh="2. 域名去重与数值解析" data-t-ar="2. إزالة التكرار وتحويل الأرقام">2. Domain Dedup + Numeric Cast</h3><p data-t-en="Normalizes domain key, drops 1 duplicate branch, and parses &#x27;$149&#x27; into float 149.00." data-t-zh="以域名为主键剔除重复分支，并将报价转成可筛选排序的浮点数。" data-t-ar="إزالة التكرار حسب النطاق وتحويل السعر إلى رقم.">Normalizes domain key, drops 1 duplicate branch, and parses &#x27;$149&#x27; into float 149.00.</p><pre class="stage-sample">Dropped 1 duplicate (ap**bu******.example) | avg_quote=149.00</pre></div><div class="stage-card"><h3 data-t-en="3. CRM-Ready .xlsx &amp; .json" data-t-zh="3. CRM 就绪 Excel 与 JSON" data-t-ar="3. ملفات Excel و JSON الجاهزة">3. CRM-Ready .xlsx &amp; .json</h3><p data-t-en="Outputs styled openpyxl workbook, utf-8-sig CSV, and clean JSON feed." data-t-zh="输出可排序 Excel 工作簿、防乱码 CSV 及 API 兼容 JSON。" data-t-ar="ملف .xlsx منسق مع CSV و JSON.">Outputs styled openpyxl workbook, utf-8-sig CSV, and clean JSON feed.</p><pre class="stage-sample">4 unique verified listings -&gt; scraped_directory.xlsx</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Iterates paginated listing views with rate delays, parses HTML cards cleanly, normalizes website domains for deduplication, converts quote strings into typed USD floats, and exports .xlsx/.csv/.json." data-t-zh="礼貌速率分页拉取列表 → 解析详情卡片字段 → 域名归一化去重 → 报价转数值货币格式 → 同步导出三大通用数据格式。" data-t-ar="تصفح مهذب للصفحات، استخلاص البطاقات، توحيد النطاقات لمنع التكرار وتصدير Excel.">Iterates paginated listing views with rate delays, parses HTML cards cleanly, normalizes website domains for deduplication, converts quote strings into typed USD floats, and exports .xlsx/.csv/.json.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">delay_sec</td><td class="spec-code-cell">1.0–2.5s</td><td><span data-t-en="Polite pacing between paginated requests" data-t-zh="礼貌请求限速间隔，避免给目标站造成压力" data-t-ar="تأخير مهذب بين الطلبات">Polite pacing between paginated requests</span></td></tr><tr><td class="spec-code-cell">dedupe_key</td><td class="spec-code-cell">domain</td><td><span data-t-en="Primary uniqueness normalizer stripping www/paths" data-t-zh="自动去除 www 与路径后的官网域名主键" data-t-ar="النطاق الموحد لمنع التكرار">Primary uniqueness normalizer stripping www/paths</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Manual copy-pasting from multi-page directories leaves duplicate branch offices and broken numeric quote columns." data-t-zh="人工翻上百页黄页/目录极其低效，同一公司多家分店重复出现且报价字段无法排序求和。" data-t-ar="النسخ اليدوي من مئات الصفحات يخلف تكرارات وأخطاء في الأرقام.">Manual copy-pasting from multi-page directories leaves duplicate branch offices and broken numeric quote columns.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Polite paginated fetcher -&gt; HTML card parser -&gt; normalized domain dedup -&gt; currency parser -&gt; .xlsx / .csv / .json." data-t-zh="分页拉取器 → 卡片节点提取 → 域名归一去重 → 数值货币化导出，绝不绕过登录墙或验证码。" data-t-ar="استخلاص الصفحات العامة دون تجاوز أي قيود وصول مع تصدير نظيف.">Polite paginated fetcher -&gt; HTML card parser -&gt; normalized domain dedup -&gt; currency parser -&gt; .xlsx / .csv / .json.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Delivers clean, deduplicated B2B directories ready for CRM import—test column selection and logs interactively below." data-t-zh="直接输出可导入 CRM 的去重名录表；下方交互控制台支持增删抓取列并预览实时日志。" data-t-ar="بيانات نظيفة جاهزة للاستيراد في CRM مع تجربة تفاعلية أدناه.">Delivers clean, deduplicated B2B directories ready for CRM import—test column selection and logs interactively below.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Delivers deduplicated, CRM-ready B2B datasets—configure columns, inspect simulated worker logs, and export Playwright code live below." data-t-zh="直接产出去重干净、可一键导进 CRM 的 B2B 客户名单；下方交互控制台支持实时增删字段与复制 Playwright 脚本。" data-t-ar="بيانات نظيفة جاهزة لـ CRM مع إمكانية تخصيص الأعمدة وتجربة الكود أدناه.">Delivers deduplicated, CRM-ready B2B datasets—configure columns, inspect simulated worker logs, and export Playwright code live below.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/public-web-scraper-starter/demo.gif" data-zoom-alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline — Animated Execution Walkthrough">
+                <img src="../assets/repos/public-web-scraper-starter/demo.gif" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>seen_domains = set()
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">company / city / category</td><td class="spec-code-cell">Text</td><td><span data-t-en="Cleaned entity metadata &amp; location" data-t-zh="清洗后的企业名、城市与分类" data-t-ar="الاسم والمدينة والفئة">Cleaned entity metadata &amp; location</span></td></tr><tr><td class="spec-code-cell">avg_quote_usd</td><td class="spec-code-cell">$#,##0.00</td><td><span data-t-en="Typed numeric quote supporting range filters" data-t-zh="强类型数值报价字段" data-t-ar="متوسط السعر الرقمي">Typed numeric quote supporting range filters</span></td></tr><tr><td class="spec-code-cell">domain</td><td class="spec-code-cell">Unique Key</td><td><span data-t-en="Normalized canonical host domain" data-t-zh="用于去重的规范域名键" data-t-ar="النطاق الرئيسي الفريد">Normalized canonical host domain</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Strictly targets public, non-gated directories—never bypasses login walls, paywalls, or CAPTCHAs." data-t-zh="坚持仅面向免登录公开目录网页，绝不破解验证墙或反爬措施。" data-t-ar="يستهدف الصفحات العامة فقط دون تجاوز أي حماية.">Strictly targets public, non-gated directories—never bypasses login walls, paywalls, or CAPTCHAs.</div><div class="info-tile" data-t-en="Exponential retry with backoff handles momentary network timeouts gracefully." data-t-zh="内置网络超时重试机制，偶发抖动不丢失整批数据。" data-t-ar="إعادة محاولة ذكية عند انقطاع الاتصال المؤقت.">Exponential retry with backoff handles momentary network timeouts gracefully.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>public-web-scraper-starter — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">seen_domains = set()
 for card in soup.select(&quot;article.listing-card&quot;):
-    domain = card.select_one(&quot;.domain&quot;).get_text(strip=True).lower()
-    if domain not in seen_domains:
+    domain = normalize_domain(card.select_one(&quot;.domain&quot;).get_text(strip=True))
+    if domain and domain not in seen_domains:
         seen_domains.add(domain)
-        rows.append(parse_card(card))</code></pre>
+        rows.append(extract_listing_fields(card))</code></pre>
+            </div>
+            <pre class="cli-box">python scraper.py --input sample_directory.html
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies HTML listing card extraction, duplicate branch domain dropping, and .xlsx/.csv/.json export." data-t-zh="验证目录卡片提取、重复域名剔除及三格式导出。" data-t-ar="اختبار استخلاص البطاقات وإزالة التكرار والتصدير.">Verifies HTML listing card extraction, duplicate branch domain dropping, and .xlsx/.csv/.json export.</div></div>
           </section>
 
-          <section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2><section class="section demo-section demo-scraper-theme" id="demo-scraper">
+          <section class="post-section"><h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2><section class="section demo-section demo-scraper-theme" id="demo-scraper">
       <div class="container">
         <header class="demo-header demo-header--dark reveal-item">
           <div>
@@ -244,6 +264,11 @@ for card in soup.select(&quot;article.listing-card&quot;):
         </div>
       </div>
     </section></section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="B2B Yellow Pages, trade association, and SaaS marketplace directory extraction" data-t-zh="行业协会名录、黄页与应用商店公开商家信息提取" data-t-ar="استخراج أدلة الشركات والجمعيات التجارية">B2B Yellow Pages, trade association, and SaaS marketplace directory extraction</div><div class="info-tile info-tile--usecase" data-t-en="Public university faculty, clinic, or real-estate agency roster compilation" data-t-zh="高校院系名录、律所/诊所与公开机构名录整理汇总" data-t-ar="تجميع قوائم المؤسسات والعيادات العامة">Public university faculty, clinic, or real-estate agency roster compilation</div><div class="info-tile info-tile--usecase" data-t-en="Remote job board &amp; open procurement tender feed aggregation into Excel" data-t-zh="公开招聘榜与政府招投标公告汇总监控表格" data-t-ar="تجميع إعلانات الوظائف والمناقصات العامة">Remote job board &amp; open procurement tender feed aggregation into Excel</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -259,8 +284,8 @@ for card in soup.select(&quot;article.listing-card&quot;):
             <select id="inq-output"><option value="Formatted Excel (.xlsx)">Formatted Excel (.xlsx)</option><option value="UTF-8-SIG CSV + JSON">UTF-8-SIG CSV + JSON</option><option value="Dataset + Commented Playwright Python Script">Dataset + Commented Playwright Python Script</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Pages / Estimated Rows" data-t-zh="预计抓取页数 / 行数" data-t-ar="عدد الصفحات والصفوف المتوقعة">Pages / Estimated Rows</span>
-            <input id="inq-volume" type="text" value="Free 20-row sample from your target public directory URL" />
+            <span data-t-en="Target Pages &amp; Estimated Rows" data-t-zh="预计抓取页数与行数" data-t-ar="عدد الصفحات والصفوف المتوقعة">Target Pages &amp; Estimated Rows</span>
+            <input id="inq-volume" type="text" value="Free 20-row sample from your public directory URL" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -269,8 +294,8 @@ for card in soup.select(&quot;article.listing-card&quot;):
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Public Target URL &amp; Desired Columns (Include in Email)" data-t-zh="请随邮件附上公开目标网址及需要的列字段" data-t-ar="أرفق الرابط العام والحقول المطلوب استخراجها">Public Target URL &amp; Desired Columns (Include in Email)</span>
-          <textarea id="inq-specs" rows="3">Public non-gated URL + required columns (Company, City, Website, Category, Price) and dedup rules.</textarea>
+          <span data-t-en="Include Public Target URL &amp; Desired Columns in Email" data-t-zh="请随邮件附上公开目标网址与需要的列名要求" data-t-ar="أرفق الرابط العام والأعمدة المطلوبة">Include Public Target URL &amp; Desired Columns in Email</span>
+          <textarea id="inq-specs" rows="3">Public non-gated directory URL + required fields (Company, City, Website, Category, Price) and dedup rules.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -294,22 +319,36 @@ for card in soup.select(&quot;article.listing-card&quot;):
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">public-web-scraper-starter</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/public-web-scraper-starter" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Playwright</span><span class="stack-tag">BeautifulSoup</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

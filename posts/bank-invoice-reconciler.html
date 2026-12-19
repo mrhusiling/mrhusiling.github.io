@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) | Raymond Hu</title>
-  <meta name="description" content="Matches bank transactions against issued invoices within a ±3 day settlement lag, splitting Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded Excel sheets.">
+  <meta name="description" content="Matches bank transactions against issued invoices across ±3 day wire delays, isolating Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded sheets.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,66 +54,92 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="3-Tab Reconciler" data-t-zh="银行发票对账" data-t-ar="مطابقة مالية">3-Tab Reconciler</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="3-Tab Reconciler" data-t-zh="银行发票对账" data-t-ar="مطابقة مالية">3-Tab Reconciler</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window)" data-t-zh="银行流水与账单自动对账引擎（3 页签输出 + ±3 天到账容差）" data-t-ar="أداة مطابقة كشوف الحساب البنكية والفواتير في 3 أوراق Excel">3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window)</h1>
-            <p class="post-lead" data-t-en="Matches bank transactions against issued invoices within a ±3 day settlement lag, splitting Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded Excel sheets." data-t-zh="自动匹配考虑 ±3 天银行结算时差的流水与发票，精确分拆为 Matched / Mismatch / Unmatched 三个彩色页签，让财务一眼定位坏账与差额。" data-t-ar="مطابقة تلقائية ضمن هامش ±3 أيام مع تقسيم النتائج إلى Matched و Mismatch و Unmatched.">Matches bank transactions against issued invoices within a ±3 day settlement lag, splitting Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded Excel sheets.</p>
+            <p class="post-lead" data-t-en="Matches bank transactions against issued invoices across ±3 day wire delays, isolating Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded sheets." data-t-zh="解决跨行到账 1–3 天时差无法用 VLOOKUP 直匹的痛点，自动分拆 Matched / Mismatch / Unmatched 三个彩色审计页签，差额一眼定位。" data-t-ar="مطابقة تلقائية ضمن هامش ±3 أيام مع تقسيم النتائج إلى Matched و Mismatch و Unmatched.">Matches bank transactions against issued invoices across ±3 day wire delays, isolating Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded sheets.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">±3 Days</div><div class="benchmark-label" data-t-en="Wire settlement tolerance" data-t-zh="支持银行清算时差容差" data-t-ar="هامش تأخير التحويل">Wire settlement tolerance</div></div><div class="benchmark-tile"><div class="benchmark-val">3 Tabs</div><div class="benchmark-label" data-t-en="Matched / Mismatch / Unmatched" data-t-zh="三页签差异自动分流" data-t-ar="3 أوراق تصنيف تلقائي">Matched / Mismatch / Unmatched</div></div><div class="benchmark-tile"><div class="benchmark-val">$0.01 Tol</div><div class="benchmark-label" data-t-en="Exact penny variance check" data-t-zh="逐笔核查分厘差额" data-t-ar="دقة فحص الفروقات">Exact penny variance check</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/bank-invoice-reconciler/preview.png" alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/bank-invoice-reconciler/demo.gif" alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Wire settlement delays shift bank deposit dates 1–3 days after invoice issue dates, breaking naive Excel VLOOKUP formulas and forcing hours of manual Friday reconciliation." data-t-zh="银行入账日期通常比开票晚 1 到 3 天，传统 Excel VLOOKUP 匹配不到，财务每到月底或周五就要逐笔翻查流水与发票。" data-t-ar="تأخر التحويلات البنكية 1-3 أيام يربك معادلات Excel ويجبر المحاسبين على المراجعة اليدوية.">Wire settlement delays shift bank deposit dates 1–3 days after invoice issue dates, breaking naive Excel VLOOKUP formulas and forcing hours of manual Friday reconciliation.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/bank-invoice-reconciler/preview.png" data-zoom-alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) — Interface Overview">
+                <img src="../assets/repos/bank-invoice-reconciler/preview.png" alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Offset Bank &amp; Invoice Feeds" data-t-zh="1. 错位日期的流水与开票表" data-t-ar="1. بيانات البنك والفواتير">1. Offset Bank &amp; Invoice Feeds</h3><p data-t-en="Bank deposit arrives Dec 07 ($1,248.40) for Dec 05 invoice; another shows $25 wire fee deduction." data-t-zh="发票 12-05 开出，银行 12-07 才入账；另有部分笔扣除了 25 美元银行电汇手续费。" data-t-ar="إيداع بنكي متأخر يومين وحوالة مقتطع منها رسوم.">Bank deposit arrives Dec 07 ($1,248.40) for Dec 05 invoice; another shows $25 wire fee deduction.</p><pre class="stage-sample">INV #0842 (2026-12-05, $1,248.40) &lt;-&gt; BANK TXN-90** (2026-12-07, $1,248.40)</pre></div><div class="stage-card"><h3 data-t-en="2. Window Match + Variance Check" data-t-zh="2. 时差窗口配对与差额计算" data-t-ar="2. مطابقة النافذة وحساب الفرق">2. Window Match + Variance Check</h3><p data-t-en="Computes abs(bank_date - inv_date) &lt;= 3 and splits exact matches from partial-payment variances." data-t-zh="校验日期差 &lt;=3 天后逐笔计算金额差额，区分完全一致与金额偏差。" data-t-ar="فحص فرق الأيام &lt;=3 وحساب الفرق المالي.">Computes abs(bank_date - inv_date) &lt;= 3 and splits exact matches from partial-payment variances.</p><pre class="stage-sample">delta_days=2 &lt;= 3 | #0842 -&gt; Matched ($0.00 diff) | #0843 -&gt; Mismatch (-$25.00)</pre></div><div class="stage-card"><h3 data-t-en="3. 3-Worksheet Audited .xlsx" data-t-zh="3. 三页签分级审计 Excel 交付" data-t-ar="3. ملف Excel من 3 أوراق">3. 3-Worksheet Audited .xlsx</h3><p data-t-en="Populates Matched, Amount Mismatch, and Unmatched sheets with currency formats and variance columns." data-t-zh="输出三张独立 Sheet，冻结表头并配置货币格式方便财务直接批注核销。" data-t-ar="تعبئة الأوراق الثلاث مع تلوين الحالات وتنسيق العملات.">Populates Matched, Amount Mismatch, and Unmatched sheets with currency formats and variance columns.</p><pre class="stage-sample">reconciliation_report.xlsx [Matched (3) | Mismatch (1) | Unmatched (1)]</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Normalizes counterparty keys &amp; ISO dates, evaluates candidate invoice/bank pairs inside a configurable ±3 day date window, checks penny-level amount delta, and builds a 3-worksheet styled openpyxl workbook." data-t-zh="归一化客户名与 ISO 日期 → 在 ±3 天窗口内搜索配对 → 核算实收与开票差额 → 分流生成绿/黄/红三页签合规审计 Excel。" data-t-ar="توحيد الأسماء والتواريخ ثم المطابقة ضمن ±3 أيام وتوليد ملف Excel ثلاثي الأوراق.">Normalizes counterparty keys &amp; ISO dates, evaluates candidate invoice/bank pairs inside a configurable ±3 day date window, checks penny-level amount delta, and builds a 3-worksheet styled openpyxl workbook.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">date_window_days</td><td class="spec-code-cell">3</td><td><span data-t-en="Maximum settlement lag allowed for candidate matches" data-t-zh="允许入账晚于开票的最大容差天数" data-t-ar="أقصى فرق أيام مسموح به">Maximum settlement lag allowed for candidate matches</span></td></tr><tr><td class="spec-code-cell">amount_tolerance</td><td class="spec-code-cell">0.01</td><td><span data-t-en="Rounding tolerance threshold before flagging Mismatch" data-t-zh="触发金额差异告警的最小分厘阈值" data-t-ar="حد فرق المبلغ المسموح">Rounding tolerance threshold before flagging Mismatch</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Finance teams spend Fridays cross-checking CSV bank feeds against PDFs when wire clearing delays dates by 1–3 days." data-t-zh="银行入账常比开票晚 1–3 天，VLOOKUP 无法直接匹配，人工逐笔核对极其耗时。" data-t-ar="تأخر التحويلات البنكية 1-3 أيام يربك مطابقة Excel اليدوية ويهدر وقت المحاسبين.">Finance teams spend Fridays cross-checking CSV bank feeds against PDFs when wire clearing delays dates by 1–3 days.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Counterparty + reference normalizer, ±3 day date-distance tolerance matcher, and 3-worksheet openpyxl exception workbook." data-t-zh="收付款方归一化 → 日期 ±3 天窗口容差配对 → 三页签差异高亮工作簿导出。" data-t-ar="توحيد الأسماء ومطابقة نافذة التواريخ مع تلوين الفروقات في 3 أوراق.">Counterparty + reference normalizer, ±3 day date-distance tolerance matcher, and 3-worksheet openpyxl exception workbook.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Turns hours of Friday manual bookkeeping reconciliation into a deterministic 2-second script run." data-t-zh="将每周几小时的手工对账压缩为 2 秒全自动差异审计。" data-t-ar="تحويل ساعات المراجعة الأسبوعية إلى ثوانٍ معدودة بدقة متناهية.">Turns hours of Friday manual bookkeeping reconciliation into a deterministic 2-second script run.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Automates weekly bookkeeping reconciliation in under 2 seconds while isolating fee deductions and missing payments clearly." data-t-zh="几小时的手工核对压缩为 2 秒自动出表，手续费扣款少收与未到账单据全部隔离标色。" data-t-ar="تحويل ساعات المراجعة إلى ثوانٍ مع كشف الفروقات والمدفوعات الناقصة.">Automates weekly bookkeeping reconciliation in under 2 seconds while isolating fee deductions and missing payments clearly.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/bank-invoice-reconciler/demo.gif" data-zoom-alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) — Animated Execution Walkthrough">
+                <img src="../assets/repos/bank-invoice-reconciler/demo.gif" alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window) animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>delta_days = abs((bank_date - inv_date).days)
-if delta_days &lt;= 3:
-    status = &quot;Matched&quot; if abs(bank_amt - inv_amt) &lt; 0.01 else &quot;Amount Mismatch&quot;</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">Sheet 1: Matched</td><td class="spec-code-cell">Green Status</td><td><span data-t-en="Settled transactions within ±3 day window" data-t-zh="核销一致已到账流水明细" data-t-ar="المعاملات المطابقة">Settled transactions within ±3 day window</span></td></tr><tr><td class="spec-code-cell">Sheet 2: Mismatch</td><td class="spec-code-cell">Amber Delta</td><td><span data-t-en="Matched counterparties with exact $ variance" data-t-zh="扣手续费或短付金额差异清单" data-t-ar="فروقات المبالغ">Matched counterparties with exact $ variance</span></td></tr><tr><td class="spec-code-cell">Sheet 3: Unmatched</td><td class="spec-code-cell">Red Flag</td><td><span data-t-en="Open unpaid invoices or unidentified deposits" data-t-zh="未核销发票与待认领入账流水" data-t-ar="السجلات المعلقة">Open unpaid invoices or unidentified deposits</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Marks matched IDs as consumed 1-to-1 so one bank wire can never satisfy two identical invoices accidentally." data-t-zh="严格一对一消耗锁，防止同一笔银行收款重复核销两张同金额发票。" data-t-ar="استهلاك مطابق واحد لواحد لمنع المطابقة المزدوجة.">Marks matched IDs as consumed 1-to-1 so one bank wire can never satisfy two identical invoices accidentally.</div><div class="info-tile" data-t-en="Preserves every unmatched row cleanly on Tab 3 instead of silently dropping orphan records." data-t-zh="所有孤立无对应单据完整保留在 Unmatched 页签，零静默丢失。" data-t-ar="حفظ السجلات غير المطابقة في ورقة مستقلة.">Preserves every unmatched row cleanly on Tab 3 instead of silently dropping orphan records.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>bank-invoice-reconciler — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">delta_days = abs((bank_date - inv_date).days)
+if delta_days &lt;= date_window_days:
+    variance = round(bank_amt - inv_amt, 2)
+    target_sheet = &quot;Matched&quot; if abs(variance) &lt; 0.01 else &quot;Mismatch&quot;</code></pre>
+            </div>
+            <pre class="cli-box">python reconcile.py
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Tests ±3 day settlement lag match, partial payment variance isolation, and 3-tab Excel creation." data-t-zh="验证 ±3 天容差配对、差额隔离与 3 页签 Excel 生成。" data-t-ar="اختبار نافذة 3 أيام وتوليد 3 أوراق.">Tests ±3 day settlement lag match, partial payment variance isolation, and 3-tab Excel creation.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Shopify / Amazon / Stripe payout CSV vs accounting software invoice reconciliation" data-t-zh="跨境平台回款结算单与内部 ERP 订单逐笔对账" data-t-ar="مطابقة دفعات المتاجر مع الفواتير">Shopify / Amazon / Stripe payout CSV vs accounting software invoice reconciliation</div><div class="info-tile info-tile--usecase" data-t-en="Logistics carrier freight bill audit vs quoted shipping manifest rates" data-t-zh="货代账单运费与报价合同费率自动逐笔稽核" data-t-ar="تدقيق فواتير الشحن مقابل الأسعار">Logistics carrier freight bill audit vs quoted shipping manifest rates</div><div class="info-tile info-tile--usecase" data-t-en="Corporate credit card statement matching against employee expense claims" data-t-zh="企业对公信用卡月结单与员工报销明细对账" data-t-ar="مطابقة كشوف البطاقات مع المصروفات">Corporate credit card statement matching against employee expense claims</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -129,8 +155,8 @@ if delta_days &lt;= 3:
             <select id="inq-output"><option value="3-Tab Audited Excel (.xlsx)">3-Tab Audited Excel (.xlsx)</option><option value="Exception Summary CSV + .xlsx">Exception Summary CSV + .xlsx</option><option value="Reusable Reconciliation Python Script">Reusable Reconciliation Python Script</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Monthly Transactions / Sample Size" data-t-zh="月度流水笔数 / 免费试对账样例" data-t-ar="عدد المعاملات وحجم العينة">Monthly Transactions / Sample Size</span>
-            <input id="inq-volume" type="text" value="Free 20-row sample reconciliation across redacted bank + invoice CSVs" />
+            <span data-t-en="Monthly Rows / Sample Scope" data-t-zh="月流水笔数 / 免费试对账样例" data-t-ar="عدد المعاملات ونطاق العينة">Monthly Rows / Sample Scope</span>
+            <input id="inq-volume" type="text" value="Free 20-row sample reconciliation across bank + invoice CSVs" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -139,8 +165,8 @@ if delta_days &lt;= 3:
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Attach 20-Row Masked Bank &amp; Invoice CSVs in Email" data-t-zh="请随邮件附上两份脱敏样例表格及对账容差规则" data-t-ar="أرفق عينتين مخفيتين لكشف البنك والفواتير مع قواعد المطابقة">Attach 20-Row Masked Bank &amp; Invoice CSVs in Email</span>
-          <textarea id="inq-specs" rows="3">Attach 15–20 masked rows from both your bank export and invoice ledger + date/amount tolerance rules.</textarea>
+          <span data-t-en="Attach 15–20 Row Sample Bank &amp; Invoice CSVs + Tolerance Rules" data-t-zh="请随邮件附上 15–20 行（可脱敏）银行与账单样例表及匹配规则" data-t-ar="أرفق عينتين لكشف البنك والفواتير مع شروط المطابقة">Attach 15–20 Row Sample Bank &amp; Invoice CSVs + Tolerance Rules</span>
+          <textarea id="inq-specs" rows="3">Attach 15–20 masked rows from both bank &amp; invoice exports + date tolerance and matching keys.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -164,22 +190,36 @@ if delta_days &lt;= 3:
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">bank-invoice-reconciler</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/bank-invoice-reconciler" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">openpyxl</span><span class="stack-tag">Bookkeeping Diff</span><span class="stack-tag">±3d Window</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

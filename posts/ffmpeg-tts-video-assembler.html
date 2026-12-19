@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer | Raymond Hu</title>
-  <meta name="description" content="Generates exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s.">
+  <meta name="description" content="Builds exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,68 +54,100 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="MP4 Pipeline" data-t-zh="视频合成" data-t-ar="مونتاج FFmpeg">MP4 Pipeline</span>
-              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="MP4 Pipeline" data-t-zh="视频合成" data-t-ar="مونتاج FFmpeg">MP4 Pipeline</span> <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span></div>
             <h1 data-t-en="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer" data-t-zh="三阶段模块化 FFmpeg + TTS 配音视频自动合成与混音引擎" data-t-ar="محرك تجميع الفيديو ثلاثي المراحل عبر FFmpeg و TTS">Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer</h1>
-            <p class="post-lead" data-t-en="Generates exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s." data-t-zh="Stage 1 自动计算配音时间轴与 .srt 字幕，Stage 2 渲染章节卡与 Ken Burns 运镜，Stage 3 实现三轨混音快启 MP4 与 QC 抽帧。" data-t-ar="بناء الخط الزمني وملفات الترجمة .srt وحركة Ken Burns مع مزج 3 طبقات صوتية في فيديو MP4.">Generates exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s.</p>
+            <p class="post-lead" data-t-en="Builds exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s." data-t-zh="Stage 1 自动计算配音时间轴与 .srt 字幕，Stage 2 渲染章节卡与 Ken Burns 运镜，Stage 3 三轨混音输出快启 MP4 与 QC 抽帧。" data-t-ar="بناء الخط الزمني وملفات .srt وحركة Ken Burns مع مزج 3 طبقات صوتية في فيديو MP4.">Builds exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">3 Stages</div><div class="benchmark-label" data-t-en="Audio -&gt; Video -&gt; Mux" data-t-zh="音/画/混流解耦分段" data-t-ar="معالجة على 3 مراحل">Audio -&gt; Video -&gt; Mux</div></div><div class="benchmark-tile"><div class="benchmark-val">3-Layer amix</div><div class="benchmark-label" data-t-en="Voice 0dB + BGM + SFX" data-t-zh="人声+背景闪避+音效" data-t-ar="مزج 3 مسارات صوتية">Voice 0dB + BGM + SFX</div></div><div class="benchmark-tile"><div class="benchmark-val">+faststart</div><div class="benchmark-label" data-t-en="Web-ready MP4 + SRT" data-t-zh="秒开 MP4 与帧级字幕" data-t-ar="MP4 جاهز للبث و .srt">Web-ready MP4 + SRT</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                <button type="button" class="media-tab-btn" data-media-target="video" aria-pressed="false" data-i18n="tab_video">Rendered MP4 Sample</button>
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/ffmpeg-tts-video-assembler/preview.png" alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/ffmpeg-tts-video-assembler/demo.gif" alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer animation" loading="lazy">
-                </div>
-                <div data-media-panel="video" hidden><video controls playsinline muted preload="metadata" poster="../assets/repos/ffmpeg-tts-video-assembler/preview.png"><source src="../assets/repos/ffmpeg-tts-video-assembler/demo_clip.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Manually syncing chapter cards, voiceovers, ducked background music, and timed SFX in desktop video editors wastes hours per video and makes single-scene revisions tedious." data-t-zh="手工对齐几十个章节卡片、TTS 旁白、低音量背景乐与转场音效极其耗时，改一句台词往往要重剪整条时间轴。" data-t-ar="مزامنة التعليق الصوتي والبطاقات والموسيقى يدوياً تستغرق ساعات عند أي تعديل بسيط.">Manually syncing chapter cards, voiceovers, ducked background music, and timed SFX in desktop video editors wastes hours per video and makes single-scene revisions tedious.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/ffmpeg-tts-video-assembler/preview.png" data-zoom-alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer — Interface Overview">
+                <img src="../assets/repos/ffmpeg-tts-video-assembler/preview.png" alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Narration Input &amp; Timeline" data-t-zh="1. 章节文稿与时间轴计算" data-t-ar="1. النص والخط الزمني">1. Narration Input &amp; Timeline</h3><p data-t-en="Generates WAV tracks per chapter and computes cumulative card_dur + voice_dur boundaries into timeline.json." data-t-zh="为每章合成音轨并累加卡片转场与旁白时长，生成精确毫秒时间戳与 .srt 字幕文件。" data-t-ar="توليد الصوت وحساب الفواصل الزمنية بدقة لـ subtitles.srt.">Generates WAV tracks per chapter and computes cumulative card_dur + voice_dur boundaries into timeline.json.</p><pre class="stage-sample">Ch1 start=0.000s, voice_start=0.500s | 00:00:00,500 --&gt; 00:00:01,600</pre></div><div class="stage-card"><h3 data-t-en="2. Zoompan Visual Synthesis" data-t-zh="2. 章节卡与 Zoompan 画面渲染" data-t-ar="2. تحريك الشرائح">2. Zoompan Visual Synthesis</h3><p data-t-en="Renders crisp Pillow cards and applies 2x supersampled FFmpeg zoompan motion for smooth jitter-free pans." data-t-zh="使用 Pillow 渲染标题卡与正文图，并通过 2 倍超采样 zoompan 消除静态帧抖动。" data-t-ar="توليد البطاقات وتطبيق حركة zoompan بدقة مضاعفة.">Renders crisp Pillow cards and applies 2x supersampled FFmpeg zoompan motion for smooth jitter-free pans.</p><pre class="stage-sample">scale=1280:720 -&gt; zoompan z=&#x27;1+0.08*on/N&#x27; -&gt; video_clean.mp4</pre></div><div class="stage-card"><h3 data-t-en="3. 3-Layer Audio Mix + QC" data-t-zh="3. 三层混音与质检产出" data-t-ar="3. المزج الصوتي وفحص QC">3. 3-Layer Audio Mix + QC</h3><p data-t-en="Combines looped BGM (volume=0.08), delayed SFX, and chapter voices via amix normalize=0, muxes +faststart MP4, and extracts qc_frame_01.jpg." data-t-zh="将低音 BGM、延迟转场音效与主旁白混音，无损封装为 MP4 并抽取 QC 首帧与 Excel 清单。" data-t-ar="دمج الموسيقى والمؤثرات والتعليق واستخراج لقطة الجودة وجدول Excel.">Combines looped BGM (volume=0.08), delayed SFX, and chapter voices via amix normalize=0, muxes +faststart MP4, and extracts qc_frame_01.jpg.</p><pre class="stage-sample">assembled_demo.mp4 (179KB) + subtitles.srt + qc_frame_01.jpg + production_timeline.xlsx</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Stage 1 generates TTS WAVs and writes cumulative offsets to timeline.json + subtitles.srt. Stage 2 renders 16:9 chapter bumpers and zoompan scenes cleanly. Stage 3 runs FFmpeg filter_complex adelay + amix with QC frame extraction and an Excel manifest." data-t-zh="第一阶段生成配音音轨与精准累计偏移 timeline.json + .srt；第二阶段渲染章节卡与平滑 zoompan 运镜画面；第三阶段通过 filter_complex adelay/amix 合成音画、抽帧 QC 并导出清单。" data-t-ar="توليد الصوت والترجمة، ثم تحريك الشرائح، وأخيراً المزج الصوتي المتزامن واستخراج صورة الجودة.">Stage 1 generates TTS WAVs and writes cumulative offsets to timeline.json + subtitles.srt. Stage 2 renders 16:9 chapter bumpers and zoompan scenes cleanly. Stage 3 runs FFmpeg filter_complex adelay + amix with QC frame extraction and an Excel manifest.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">card_dur</td><td class="spec-code-cell">0.5s / 1.5s</td><td><span data-t-en="Chapter title card duration preceding scene audio" data-t-zh="每章开场标题卡片停留时长" data-t-ar="مدة بطاقة الفصل">Chapter title card duration preceding scene audio</span></td></tr><tr><td class="spec-code-cell">volume (BGM)</td><td class="spec-code-cell">0.08</td><td><span data-t-en="Automatic background music attenuation below narration" data-t-zh="背景音乐自动压低比例以突出人声" data-t-ar="نسبة خفض موسيقى الخلفية">Automatic background music attenuation below narration</span></td></tr><tr><td class="spec-code-cell">zoompan rate</td><td class="spec-code-cell">1 + 0.08 * progress</td><td><span data-t-en="Smooth optical push-in ratio across chapter duration" data-t-zh="画面缓缓推近缩放倍率" data-t-ar="معدل التقريب التدريجي">Smooth optical push-in ratio across chapter duration</span></td></tr><tr><td class="spec-code-cell">-movflags</td><td class="spec-code-cell">+faststart</td><td><span data-t-en="Moves moov atom to head for instant web playback" data-t-zh="前置索引实现网页端边下边播" data-t-ar="تهيئة التشغيل السريع عبر الويب">Moves moov atom to head for instant web playback</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Manually aligning chapter title cards, narration voiceovers, ducked background music, and timed SFX in GUI editors takes hours per batch." data-t-zh="手工在剪辑软件里对齐几十条旁白、章节卡片、背景音乐闪避与转场音效极耗时，且局部微调容易整条音画错位。" data-t-ar="مزامنة التعليق الصوتي والبطاقات والموسيقى الخلفية يدوياً تستغرق ساعات لكل مشروع.">Manually aligning chapter title cards, narration voiceovers, ducked background music, and timed SFX in GUI editors takes hours per batch.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Deterministic 3-stage pipeline bundling FFmpeg via imageio-ffmpeg: exact timeline offsets, zoompan filters, filter_complex amix, and Excel manifests." data-t-zh="基于 imageio-ffmpeg 零环境依赖串联三阶段脚本流水线，精准计算累计毫秒偏移并通过 adelay + amix 混音封装。" data-t-ar="خط معالجة من 3 مراحل يدمج FFmpeg و Pillow لحساب الأزمنة بدقة ومزج الصوت تلقائياً.">Deterministic 3-stage pipeline bundling FFmpeg via imageio-ffmpeg: exact timeline offsets, zoompan filters, filter_complex amix, and Excel manifests.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Produces streaming-ready +faststart .mp4 deliverables, frame-accurate .srt subtitles, QC inspection frames, and timeline workbooks." data-t-zh="一键产出快启 +faststart MP4、精准 .srt 字幕、QC 抽帧图及完整章节时长 Excel 清单。" data-t-ar="تصدير فيديو MP4 جاهز للبث مع ملف .srt ولقطات فحص الجودة وجدول Excel.">Produces streaming-ready +faststart .mp4 deliverables, frame-accurate .srt subtitles, QC inspection frames, and timeline workbooks.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Turns structured script JSON into web-optimized MP4s, .srt captions, qc_frame_01.jpg, and production_timeline.xlsx without opening a GUI editor." data-t-zh="无需打开剪辑软件，纯代码全自动产出网络秒开 MP4、精准字幕、质检图与章节时长表。" data-t-ar="تحويل النصوص مباشرة إلى فيديو متكامل مع ملفات الترجمة والرقابة.">Turns structured script JSON into web-optimized MP4s, .srt captions, qc_frame_01.jpg, and production_timeline.xlsx without opening a GUI editor.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/ffmpeg-tts-video-assembler/demo.gif" data-zoom-alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer — Animated Execution Walkthrough">
+                <img src="../assets/repos/ffmpeg-tts-video-assembler/demo.gif" alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            <div class="video-embed-box"><video controls playsinline muted preload="metadata" poster="../assets/repos/ffmpeg-tts-video-assembler/preview.png"><source src="../assets/repos/ffmpeg-tts-video-assembler/demo_clip.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>fc_parts = [&quot;[0:a]volume=0.08[bgm]&quot;, &quot;[1:a]adelay=0|0,volume=0.20[sfx0]&quot;]
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">assembled_demo.mp4</td><td class="spec-code-cell">H.264 / AAC</td><td><span data-t-en="Web-optimized MP4 (+faststart)" data-t-zh="网页快启封装成片" data-t-ar="فيديو MP4 متوافق">Web-optimized MP4 (+faststart)</span></td></tr><tr><td class="spec-code-cell">subtitles.srt</td><td class="spec-code-cell">UTF-8 SRT</td><td><span data-t-en="Exact millisecond voice-synced captions" data-t-zh="精准毫秒对齐外挂字幕" data-t-ar="ملف ترجمة متزامن">Exact millisecond voice-synced captions</span></td></tr><tr><td class="spec-code-cell">production_timeline.xlsx</td><td class="spec-code-cell">OpenPyXL</td><td><span data-t-en="Per-chapter timestamps, durations &amp; scripts" data-t-zh="各章起止秒数与台本清单" data-t-ar="جدول الفصول والأزمنة">Per-chapter timestamps, durations &amp; scripts</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Bundles FFmpeg cleanly via imageio-ffmpeg so pipelines run identically on Windows and Ubuntu without system PATH setup." data-t-zh="内置 imageio-ffmpeg 调用，Windows 与 Linux CI 开箱运行无需手工配环境变量。" data-t-ar="اعتماد imageio-ffmpeg لتفادي مشاكل تثبيت النظام.">Bundles FFmpeg cleanly via imageio-ffmpeg so pipelines run identically on Windows and Ubuntu without system PATH setup.</div><div class="info-tile" data-t-en="Uses normalize=0 inside amix so quiet BGM pauses never distort speech volume levels." data-t-zh="amix 显式关闭音量自动归一化（normalize=0），防止空档期间背景噪声突然放大。" data-t-ar="تعطيل التطبيع التلقائي في amix لحماية ثبات مستوى الصوت.">Uses normalize=0 inside amix so quiet BGM pauses never distort speech volume levels.</div><div class="info-tile" data-t-en="Validates file concat paths with .as_posix() and -safe 0 for Windows path compatibility." data-t-zh="concat 清单路径统一转 POSIX 斜杠，规避 Windows 反斜杠转义失败。" data-t-ar="تنسيق المسارات بأسلوب POSIX لضمان التوافق.">Validates file concat paths with .as_posix() and -safe 0 for Windows path compatibility.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>ffmpeg-tts-video-assembler — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block"># Stage 3: 3-Layer Audio Mix (BGM + SFX + Chapter Narration) + Faststart Mux
+inputs = [&quot;-stream_loop&quot;, &quot;-1&quot;, &quot;-i&quot;, str(bgm_wav), &quot;-i&quot;, str(sfx_wav)]
+fc_parts = [&quot;[0:a]volume=0.08[bgm]&quot;, &quot;[1:a]adelay=0|0,volume=0.20[sfx0]&quot;]
+mix_labels = [&quot;[bgm]&quot;, &quot;[sfx0]&quot;]
 for ch in timeline[&quot;chapters&quot;]:
+    in_idx = inputs.count(&quot;-i&quot;)
+    inputs.extend([&quot;-i&quot;, ch[&quot;wav_path&quot;]])
     delay_ms = int(round(ch[&quot;voice_start&quot;] * 1000))
-    fc_parts.append(f&quot;[{in_idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0[v{ch[&#x27;index&#x27;]}]&quot;)
+    lbl = f&quot;[v{ch[&#x27;index&#x27;]}]&quot;
+    fc_parts.append(f&quot;[{in_idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0{lbl}&quot;)
+    mix_labels.append(lbl)
 fc_parts.append(f&quot;{&#x27;&#x27;.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=longest:normalize=0[aout]&quot;)</code></pre>
+            </div>
+            <pre class="cli-box">python video_assembler.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Asserts exact SRT timestamp formatting (00:01:05,432)." data-t-zh="校验 SRT 毫秒级时间格式格式化正确。" data-t-ar="اختبار تنسيق أزمنة SRT.">Asserts exact SRT timestamp formatting (00:01:05,432).</div><div class="info-tile" data-t-en="End-to-end FFmpeg test renders a real multi-chapter MP4 (&gt;5KB), extracts QC frame JPEG, SRT, and Excel manifest." data-t-zh="端到端真实 FFmpeg 合成测试：验证 MP4 成片、QC 抽帧图、SRT 与 Excel 清单生成。" data-t-ar="اختبار إنتاج فعلي لملف MP4 وصورة الجودة.">End-to-end FFmpeg test renders a real multi-chapter MP4 (&gt;5KB), extracts QC frame JPEG, SRT, and Excel manifest.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Automated YouTube / Shorts explainer videos generated from Notion/Markdown scripts" data-t-zh="Notion/文稿批量自动化生产长视频与 9:16 短视频" data-t-ar="أتمتة فيديوهات الشرح والـ Shorts">Automated YouTube / Shorts explainer videos generated from Notion/Markdown scripts</div><div class="info-tile info-tile--usecase" data-t-en="Multilingual product training decks combining AI voiceovers + slide decks" data-t-zh="多语种产品培训课件配音 + 字幕自动合成" data-t-ar="دمج الدورات التدريبية متعددة اللغات">Multilingual product training decks combining AI voiceovers + slide decks</div><div class="info-tile info-tile--usecase" data-t-en="E-commerce catalog showcase reels generated from SKU images &amp; pricing sheets" data-t-zh="商品图与价格表自动生成带配音营销短视频" data-t-ar="توليد فيديوهات لكتالوجات المتاجر">E-commerce catalog showcase reels generated from SKU images &amp; pricing sheets</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
@@ -131,7 +163,7 @@ fc_parts.append(f&quot;{&#x27;&#x27;.join(mix_labels)}amix=inputs={len(mix_label
             <select id="inq-output"><option value="16:9 + 9:16 MP4 Pipeline Script">16:9 + 9:16 MP4 Pipeline Script</option><option value="TTS + SRT + 3-Layer Audio Mix Automation">TTS + SRT + 3-Layer Audio Mix Automation</option><option value="Batch Render Pipeline + QC Workbook">Batch Render Pipeline + QC Workbook</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Video Length &amp; Monthly Output" data-t-zh="单条时长与月产出条数" data-t-ar="مدة الفيديو والكمية الشهرية">Video Length &amp; Monthly Output</span>
+            <span data-t-en="Video Length &amp; Monthly Output" data-t-zh="单条时长与月产出量" data-t-ar="مدة الفيديو والكمية الشهرية">Video Length &amp; Monthly Output</span>
             <input id="inq-volume" type="text" value="3–8 min landscape 16:9 + optional 45s 9:16 Shorts" />
           </label>
           <label class="inquiry-field">
@@ -141,8 +173,8 @@ fc_parts.append(f&quot;{&#x27;&#x27;.join(mix_labels)}amix=inputs={len(mix_label
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Required Attachments &amp; Media Specs" data-t-zh="必备附件与素材规格说明" data-t-ar="المرفقات المطلوبة ومواصفات الوسائط">Required Attachments &amp; Media Specs</span>
-          <textarea id="inq-specs" rows="3">Please attach sample script JSON/text, reference aspect ratio (16:9 / 9:16), BGM/SFX policy, and target TTS voice.</textarea>
+          <span data-t-en="Reference Materials (Sample Script, TTS Voice, Brand Assets)" data-t-zh="请附参考资料（试作脚本格式、TTS 引擎与片头尾规范）" data-t-ar="المواد المرجعية (نص عينة، نوع الصوت، الأبعاد)">Reference Materials (Sample Script, TTS Voice, Brand Assets)</span>
+          <textarea id="inq-specs" rows="3">Attach a sample chapter script, target aspect ratios (16:9 / 9:16), subtitle styling, and preferred TTS provider.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -166,22 +198,36 @@ fc_parts.append(f&quot;{&#x27;&#x27;.join(mix_labels)}amix=inputs={len(mix_label
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">ffmpeg-tts-video-assembler</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/ffmpeg-tts-video-assembler" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Request Scope & Quote ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">FFmpeg</span><span class="stack-tag">Pillow</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

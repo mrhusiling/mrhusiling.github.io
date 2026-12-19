@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync | Raymond Hu</title>
-  <meta name="description" content="Zero C-dependency HTMLParser strips noise, prioritizes same-host product/service pages, skips unchanged SHA-256 hashes in SQLite, and pushes diffs with 429/5xx backoff.">
+  <meta name="description" content="Zero-C-dependency HTMLParser strips scripts/ads, prioritizes same-host product routes, skips unchanged SHA-256 pages in SQLite, and retries 429/5xx pushes automatically.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,66 +54,99 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Crawl → API" data-t-zh="增量同步" data-t-ar="مزامنة API">Crawl → API</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Crawl → API" data-t-zh="增量同步" data-t-ar="مزامنة API">Crawl → API</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync" data-t-zh="公开网页增量采集、SHA-256 哈希判重与指数退避入库管线" data-t-ar="زحف الويب وكشف التغييرات بـ SHA-256 والمزامنة مع API">Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync</h1>
-            <p class="post-lead" data-t-en="Zero C-dependency HTMLParser strips noise, prioritizes same-host product/service pages, skips unchanged SHA-256 hashes in SQLite, and pushes diffs with 429/5xx backoff." data-t-zh="纯标准库 HTMLParser 自动去除脚本噪音与外部广告链接，SQLite 哈希比对跳过未修改页面，支持 429/5xx 指数退避重试与 Excel 同步台账。" data-t-ar="تحليل HTML خفيف مع تتبع تغييرات SHA-256 في SQLite وتجاهل الصفحات غير المتغيرة مع إعادة المحاولة.">Zero C-dependency HTMLParser strips noise, prioritizes same-host product/service pages, skips unchanged SHA-256 hashes in SQLite, and pushes diffs with 429/5xx backoff.</p>
+            <p class="post-lead" data-t-en="Zero-C-dependency HTMLParser strips scripts/ads, prioritizes same-host product routes, skips unchanged SHA-256 pages in SQLite, and retries 429/5xx pushes automatically." data-t-zh="纯标准库 HTMLParser 自动剔除脚本与外站广告链接，SQLite 比对内容 SHA-256 跳过未变更页面，遇 429/503 自动指数退避重试。" data-t-ar="تحليل HTML خفيف مع تتبع تغييرات SHA-256 في SQLite وتجاهل الصفحات الثابتة مع إعادة المحاولة.">Zero-C-dependency HTMLParser strips scripts/ads, prioritizes same-host product routes, skips unchanged SHA-256 pages in SQLite, and retries 429/5xx pushes automatically.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">SHA-256</div><div class="benchmark-label" data-t-en="Skip unchanged pages" data-t-zh="未改版页面自动跳过" data-t-ar="تخطي الصفحات الثابتة">Skip unchanged pages</div></div><div class="benchmark-tile"><div class="benchmark-val">0 C-Deps</div><div class="benchmark-label" data-t-en="Stdlib HTMLParser" data-t-zh="纯标准库零编译依赖" data-t-ar="بدون مكتبات C معقدة">Stdlib HTMLParser</div></div><div class="benchmark-tile"><div class="benchmark-val">2^n Backoff</div><div class="benchmark-label" data-t-en="429/5xx resilient sync" data-t-zh="瞬时限流退避重传" data-t-ar="إعادة محاولة تصاعدية">429/5xx resilient sync</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/web-crawl-to-api-pipeline/preview.png" alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/web-crawl-to-api-pipeline/demo.gif" alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Blindly re-crawling and pushing every supplier catalog page wastes API rate quotas, while off-host ad links and transient HTTP 503 errors interrupt synchronization." data-t-zh="每天全量抓取推送会浪费接口配额并污染更新记录，页面内的外链广告和偶发 503 网关错误更会让同步任务半途失败。" data-t-ar="إعادة رفع الصفحات الثابتة تهدر حصص API كما تقطع أخطاء 503 العابرة المزامنة.">Blindly re-crawling and pushing every supplier catalog page wastes API rate quotas, while off-host ad links and transient HTTP 503 errors interrupt synchronization.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/web-crawl-to-api-pipeline/preview.png" data-zoom-alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync — Interface Overview">
+                <img src="../assets/repos/web-crawl-to-api-pipeline/preview.png" alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Raw Multi-Host HTML" data-t-zh="1. 含噪音与外链的原始网页" data-t-ar="1. صفحة HTML الأصلية">1. Raw Multi-Host HTML</h3><p data-t-en="Raw pages contain inline &lt;script&gt; blocks, tracking links, and off-host ad anchors." data-t-zh="原始页面充斥 &lt;script&gt;、&lt;style&gt; 代码以及外站广告跳出链接。" data-t-ar="صفحات تحتوي على سكربتات وروابط إعلانية خارجية.">Raw pages contain inline &lt;script&gt; blocks, tracking links, and off-host ad anchors.</p><pre class="stage-sample">&lt;script&gt;track()&lt;/script&gt;&lt;h1&gt;Precision Series&lt;/h1&gt;&lt;a href=&#x27;/products/v20&#x27;&gt;Specs&lt;/a&gt;&lt;a href=&#x27;https://ad.example&#x27;&gt;Ad&lt;/a&gt;</pre></div><div class="stage-card"><h3 data-t-en="2. Clean Parse + Hash Diff" data-t-zh="2. 洁净提取与 SHA-256 比对" data-t-ar="2. التنظيف وفحص التجزئة">2. Clean Parse + Hash Diff</h3><p data-t-en="Extracts clean prose + normalized slug + 16-char SHA-256 hash; marks identical hashes UNCHANGED to bypass POST." data-t-zh="剥离非文本节点并计算 16 位内容哈希，库内一致即标 UNCHANGED 直接省去接口写入。" data-t-ar="استخلاص النص الصافي ومقارنة البصمة لتخطي الصفحات غير المعدلة.">Extracts clean prose + normalized slug + 16-char SHA-256 hash; marks identical hashes UNCHANGED to bypass POST.</p><pre class="stage-sample">slug=&#x27;ap-bu-valves&#x27; | hash=&#x27;9f4a21c8e0b71204&#x27; | Attempt 1 (503) -&gt; Backoff -&gt; Attempt 2 (200 OK)</pre></div><div class="stage-card"><h3 data-t-en="3. API Payload &amp; Sync Ledger" data-t-zh="3. 接口入库与台账交付" data-t-ar="3. المزامنة وجدول Excel">3. API Payload &amp; Sync Ledger</h3><p data-t-en="Outputs verified JSON payloads and writes frozen-header crawl_sync_ledger.xlsx + BOM CSV." data-t-zh="推送标准化 JSON 至目标后端，同时输出带状态列与哈希指纹的 Excel 台账。" data-t-ar="دفع البيانات للواجهة الخلفية وتصدير crawl_sync_ledger.xlsx.">Outputs verified JSON payloads and writes frozen-header crawl_sync_ledger.xlsx + BOM CSV.</p><pre class="stage-sample">crawl_sync_ledger.xlsx -&gt; CREATED (HTTP 200) | UNCHANGED (Skipped API)</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="CleanHTMLParser removes &lt;script&gt;/&lt;style&gt;/&lt;svg&gt;, retains same-host priority links (/products, /services, /spec), checks SHA-256 digests in SQLite crawl_state, and executes configurable backoff HTTP POSTs." data-t-zh="CleanHTMLParser 剥离脚本样式标签并筛选同域高价值路由；与 SQLite crawl_state 哈希比对区分为 CREATED/UPDATED/UNCHANGED，按指数退避策略推送入库并导出台账。" data-t-ar="تنظيف HTML وتصفية الروابط ثم مقارنة البصمة في SQLite ودفع التعديلات مع إعادة المحاولة.">CleanHTMLParser removes &lt;script&gt;/&lt;style&gt;/&lt;svg&gt;, retains same-host priority links (/products, /services, /spec), checks SHA-256 digests in SQLite crawl_state, and executes configurable backoff HTTP POSTs.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">PRIORITY_KEYWORDS</td><td class="spec-code-cell">product, service, spec...</td><td><span data-t-en="Same-host URL whitelist tokens to crawl deeper" data-t-zh="同域优先下钻路径关键词列表" data-t-ar="كلمات مسارات الأولوية">Same-host URL whitelist tokens to crawl deeper</span></td></tr><tr><td class="spec-code-cell">max_retries</td><td class="spec-code-cell">3</td><td><span data-t-en="Retry count on 429 / 5xx status codes" data-t-zh="遇到 429/5xx 响应时的最大重试次数" data-t-ar="عدد محاولات الإعادة">Retry count on 429 / 5xx status codes</span></td></tr><tr><td class="spec-code-cell">base_delay_sec</td><td class="spec-code-cell">0.25</td><td><span data-t-en="Initial delay scaled by 2^attempt" data-t-zh="指数退避基础等待秒数（按 2 的幂增长）" data-t-ar="فترة الانتظار الأولية">Initial delay scaled by 2^attempt</span></td></tr><tr><td class="spec-code-cell">INGEST_API_URL</td><td class="spec-code-cell">env var</td><td><span data-t-en="Configurable target webhook or CMS endpoint" data-t-zh="通过环境变量配置的目标入库接口地址" data-t-ar="نقطة نهاية API من البيئة">Configurable target webhook or CMS endpoint</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Re-crawling and re-uploading unchanged supplier pages daily wastes API quotas while transient 503 errors abort naive batch scripts." data-t-zh="每日全量重抓重推未改版网页浪费接口额度，偶发 429/503 更会导致同步中断。" data-t-ar="إعادة رفع الصفحات غير المتغيرة تهدر حصص API بينما توقف أخطاء 503 السكربتات العادية.">Re-crawling and re-uploading unchanged supplier pages daily wastes API quotas while transient 503 errors abort naive batch scripts.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Stdlib HTMLParser extracts prose + priority internal links, stores 16-byte SHA-256 digests in SQLite, and retries HTTP pushes with exponential backoff." data-t-zh="CleanHTMLParser 提取正文与同域高优链接，SQLite 判重标记 CREATED/UPDATED/UNCHANGED，异常自动退避重传。" data-t-ar="استخلاص النصوص النظيفة ومقارنة البصمة في SQLite مع دفع التعديلات فقط.">Stdlib HTMLParser extracts prose + priority internal links, stores 16-byte SHA-256 digests in SQLite, and retries HTTP pushes with exponential backoff.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Eliminates redundant API writes on unchanged pages and exports a clean crawl_sync_ledger.xlsx audit report." data-t-zh="未改版页面零重复调用，同步产出状态可追踪的 .xlsx 与 utf-8-sig .csv 台账。" data-t-ar="توفير استهلاك API وتصدير سجل تدقيق crawl_sync_ledger.xlsx بالكامل.">Eliminates redundant API writes on unchanged pages and exports a clean crawl_sync_ledger.xlsx audit report.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Zero duplicate uploads for unmodified pages and deterministic audit reporting in crawl_sync_ledger.xlsx + utf-8-sig CSV." data-t-zh="内容未变零冗余推送，每次执行自动归档含哈希值与 HTTP 状态码的 Excel 同步审计表。" data-t-ar="صفر تكرار للصفحات غير المتغيرة مع تقرير Excel شامل للحالة.">Zero duplicate uploads for unmodified pages and deterministic audit reporting in crawl_sync_ledger.xlsx + utf-8-sig CSV.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/web-crawl-to-api-pipeline/demo.gif" data-zoom-alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync — Animated Execution Walkthrough">
+                <img src="../assets/repos/web-crawl-to-api-pipeline/demo.gif" alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>row = conn.execute(&quot;SELECT content_hash FROM crawl_state WHERE slug = ?&quot;, (item[&quot;slug&quot;],)).fetchone()
-if row and row[0] == item[&quot;content_hash&quot;]:
-    return &quot;UNCHANGED&quot;</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">slug / url</td><td class="spec-code-cell">Text Key</td><td><span data-t-en="Deterministic host+title SQLite primary key" data-t-zh="由域名与标题生成的稳定唯一键" data-t-ar="مفتاح فريد من النطاق والعنوان">Deterministic host+title SQLite primary key</span></td></tr><tr><td class="spec-code-cell">content_hash</td><td class="spec-code-cell">16-char Hex</td><td><span data-t-en="SHA-256 fingerprint for delta detection" data-t-zh="正文变更检测 SHA-256 摘要" data-t-ar="بصمة SHA-256 للمقارنة">SHA-256 fingerprint for delta detection</span></td></tr><tr><td class="spec-code-cell">sync_action / http_status</td><td class="spec-code-cell">Enum + Int</td><td><span data-t-en="CREATED / UPDATED / UNCHANGED + HTTP code" data-t-zh="同步动作状态与接口响应码" data-t-ar="حالة المزامنة ورمز الاستجابة">CREATED / UPDATED / UNCHANGED + HTTP code</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Strips javascript:, mailto:, tel:, and off-domain URLs before queuing sub-pages." data-t-zh="入队前强制过滤 javascript:/mailto: 及跨站外链，防止爬虫跑偏。" data-t-ar="تصفية الروابط الخارجية والزائفة قبل الزحف.">Strips javascript:, mailto:, tel:, and off-domain URLs before queuing sub-pages.</div><div class="info-tile" data-t-en="Auto-detects HTTP header and &lt;meta charset&gt; encodings with graceful UTF-8 fallback." data-t-zh="自动嗅探响应头与 meta charset 编码，彻底解决老旧网页乱码。" data-t-ar="اكتشاف ترميز الصفحة تلقائياً لتفادي تشوه الحروف.">Auto-detects HTTP header and &lt;meta charset&gt; encodings with graceful UTF-8 fallback.</div><div class="info-tile" data-t-en="4xx client configuration errors fail fast instead of wasting backoff retries." data-t-zh="对 400/401/404 等非瞬时错误立即终止，不盲目空转重试。" data-t-ar="إيقاف فوري لأخطاء العميل غير المؤقتة.">4xx client configuration errors fail fast instead of wasting backoff retries.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>web-crawl-to-api-pipeline — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">def push_with_backoff(payload, endpoint=None, transport_fn=None, max_retries=3, base_delay_sec=0.25):
+    target = endpoint or os.getenv(&quot;INGEST_API_URL&quot;, &quot;https://api.example.com/v1/ingest&quot;)
+    for attempt in range(max_retries):
+        status, body = transport_fn(target, payload, headers) if transport_fn else _post(target, payload)
+        if 200 &lt;= status &lt; 300:
+            return {&quot;ok&quot;: True, &quot;status&quot;: status, &quot;attempts&quot;: attempt + 1}
+        if status not in (429, 500, 502, 503, 504):
+            break
+        if attempt + 1 &lt; max_retries and base_delay_sec &gt; 0:
+            time.sleep(base_delay_sec * (2 ** attempt))
+    return {&quot;ok&quot;: False, &quot;status&quot;: status, &quot;attempts&quot;: max_retries}</code></pre>
+            </div>
+            <pre class="cli-box">python crawler_pipeline.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies &lt;script&gt;/&lt;style&gt; removal and filtering of off-host / non-priority links." data-t-zh="验证脚本文本剥离与跨站/低优先链接过滤逻辑。" data-t-ar="اختبار إزالة الضوضاء وتصفية الروابط.">Verifies &lt;script&gt;/&lt;style&gt; removal and filtering of off-host / non-priority links.</div><div class="info-tile" data-t-en="Simulates 503 -&gt; 503 -&gt; 200 recovery via push_with_backoff() injectable transport." data-t-zh="模拟两次 503 抖动后第三次重试 200 成功恢复。" data-t-ar="اختبار التعافي من أخطاء 503.">Simulates 503 -&gt; 503 -&gt; 200 recovery via push_with_backoff() injectable transport.</div><div class="info-tile" data-t-en="Tests CREATED vs UNCHANGED SQLite idempotency and Excel ledger output." data-t-zh="测试同内容重复推送返回 UNCHANGED 及 Excel 导出。" data-t-ar="اختبار منع الرفع المكرر في SQLite.">Tests CREATED vs UNCHANGED SQLite idempotency and Excel ledger output.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="B2B distributor / vendor product page synchronization into Shopify, Django, or Notion" data-t-zh="供应商官网产品变更增量同步至 Shopify / 自建商城" data-t-ar="مزامنة صفحات الموردين مع المتاجر">B2B distributor / vendor product page synchronization into Shopify, Django, or Notion</div><div class="info-tile info-tile--usecase" data-t-en="Compliance/policy monitor alerting Slack or internal databases only when text diffs occur" data-t-zh="法规公告与条款页面文本变化监控告警系统" data-t-ar="مراقبة تحديثات اللوائح والصفحات">Compliance/policy monitor alerting Slack or internal databases only when text diffs occur</div><div class="info-tile info-tile--usecase" data-t-en="Knowledge base / documentation indexer feeding vector databases incrementally" data-t-zh="公开技术文档增量拉取并切片推送至向量库" data-t-ar="تحديث قواعد المعرفة والوثائق تلقائياً">Knowledge base / documentation indexer feeding vector databases incrementally</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -129,8 +162,8 @@ if row and row[0] == item[&quot;content_hash&quot;]:
             <select id="inq-output"><option value="Formatted Excel (.xlsx) + Sync Ledger">Formatted Excel (.xlsx) + Sync Ledger</option><option value="JSON API Ingest Payload + SQLite State">JSON API Ingest Payload + SQLite State</option><option value="Reusable Python Crawler + Retry Script">Reusable Python Crawler + Retry Script</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Target URLs / Refresh Frequency" data-t-zh="目标网址数 / 更新频率" data-t-ar="عدد الروابط وتكرار التحديث">Target URLs / Refresh Frequency</span>
-            <input id="inq-volume" type="text" value="20-row free preview across 1–2 public site URLs" />
+            <span data-t-en="Target Public Sites &amp; Frequency" data-t-zh="目标公开站点数 / 同步频率" data-t-ar="عدد المواقع ومعدل المزامنة">Target Public Sites &amp; Frequency</span>
+            <input id="inq-volume" type="text" value="Free 20-row sample crawl from 1–2 public URLs" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -139,8 +172,8 @@ if row and row[0] == item[&quot;content_hash&quot;]:
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Sample URLs &amp; Required Fields (Attach in Email)" data-t-zh="请随邮件附上公开网址与所需字段要求" data-t-ar="أرفق الروابط العامة والحقول المطلوبة في البريد">Sample URLs &amp; Required Fields (Attach in Email)</span>
-          <textarea id="inq-specs" rows="3">Target public URL(s), fields to extract (Title, Specs, Summary, Price), and whether you want diff-only sync.</textarea>
+          <span data-t-en="Attach Public URL(s) &amp; Required Output Fields" data-t-zh="请随邮件附上公开网址与需要提取同步的字段" data-t-ar="أرفق الروابط العامة والحقول المطلوبة">Attach Public URL(s) &amp; Required Output Fields</span>
+          <textarea id="inq-specs" rows="3">Public URLs + required fields (Title, Specs, Price, Description) and whether incremental diffing is needed.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -164,22 +197,36 @@ if row and row[0] == item[&quot;content_hash&quot;]:
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">web-crawl-to-api-pipeline</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/web-crawl-to-api-pipeline" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">HTMLParser</span><span class="stack-tag">SQLite SHA-256</span><span class="stack-tag">httpx</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

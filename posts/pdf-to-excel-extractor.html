@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel | Raymond Hu</title>
-  <meta name="description" content="Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio.">
+  <meta name="description" content="Parses messy multi-page vendor PDFs via layout anchors, normalizes mixed dates to ISO, casts USD amounts, flags missing tax IDs, and embeds the live PDF Studio below.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -55,71 +55,88 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive PDF Studio" data-t-zh="可交互 PDF 工作台" data-t-ar="استوديو PDF تفاعلي">Interactive PDF Studio</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive PDF Studio" data-t-zh="可交互 PDF 工作台" data-t-ar="استوديو PDF تفاعلي">Interactive PDF Studio</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel" data-t-zh="多页供应商发票与账单 PDF 提取到成品对账 Excel 工作台" data-t-ar="استخراج فواتير وكشوف PDF متعددة الصفحات إلى Excel منسق">Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel</h1>
-            <p class="post-lead" data-t-en="Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio." data-t-zh="解析混排多页供应商发票与海关清单，自动统一日期格式与美元数值，异常缺税号标黄提醒；下方可直接粘贴文本或传 .txt 实时提取体验！" data-t-ar="تحليل فواتير PDF وتوحيد التواريخ والعملات وتمييز النواقص مع أداة تجربة حية بالصفحة.">Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio.</p>
+            <p class="post-lead" data-t-en="Parses messy multi-page vendor PDFs via layout anchors, normalizes mixed dates to ISO, casts USD amounts, flags missing tax IDs, and embeds the live PDF Studio below." data-t-zh="解析不同排版的多页供应商发票与海关清单，统一日期为 ISO 并转成数字金额，缺失税号自动标黄预警；下方可直接粘贴文本或上传 .txt 在线提取！" data-t-ar="تحليل فواتير PDF وتوحيد التواريخ والعملات وتمييز النواقص مع أداة تجربة حية بالصفحة.">Parses messy multi-page vendor PDFs via layout anchors, normalizes mixed dates to ISO, casts USD amounts, flags missing tax IDs, and embeds the live PDF Studio below.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">18 hrs → 12s</div><div class="benchmark-label" data-t-en="Monthly invoice extraction" data-t-zh="月度发票录入工时对比" data-t-ar="تسريع إدخال الفواتير">Monthly invoice extraction</div></div><div class="benchmark-tile"><div class="benchmark-val">99.4%</div><div class="benchmark-label" data-t-en="Schema accuracy + flags" data-t-zh="字段准确率与异常标记" data-t-ar="دقة المخطط والتنبيهات">Schema accuracy + flags</div></div><div class="benchmark-tile"><div class="benchmark-val">Review Flag</div><div class="benchmark-label" data-t-en="Never silently drops rows" data-t-zh="绝不静默丢弃缺字段单" data-t-ar="لا تجاهل للبيانات الناقصة">Never silently drops rows</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/pdf-to-excel-extractor/preview.png" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/pdf-to-excel-extractor/demo.gif" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Wholesale and finance teams re-type 100–500 supplier PDFs every month where mixed MM/DD vs DD-MM dates, multi-page tables, and missing Tax IDs slip past manual checks." data-t-zh="财务与采购团队每月要手动整理几百份不同模板的供应商 PDF，混杂美式月/日与欧式日/月格式、跨页续行与缺失税号单据极难一眼察觉。" data-t-ar="تواجه الفرق المالية صعوبة في نسخ مئات الفواتير مع اختلاف التواريخ ونقص الأرقام الضريبية.">Wholesale and finance teams re-type 100–500 supplier PDFs every month where mixed MM/DD vs DD-MM dates, multi-page tables, and missing Tax IDs slip past manual checks.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/pdf-to-excel-extractor/preview.png" data-zoom-alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel — Interface Overview">
+                <img src="../assets/repos/pdf-to-excel-extractor/preview.png" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Multi-Page Unstructured PDF" data-t-zh="1. 格式混乱的多页原始 PDF 文本" data-t-ar="1. نصوص PDF غير المنظمة">1. Multi-Page Unstructured PDF</h3><p data-t-en="Mixed formats: &#x27;12/04/2026&#x27;, &#x27;Dec 05, 2026&#x27;, &#x27;2026/12/06&#x27; plus &#x27;[MISSING TAX-ID]&#x27; markers." data-t-zh="同一批 PDF 混用斜杠/英文月份日期，并夹杂缺税号异常单据。" data-t-ar="تواريخ بصيغ متضاربة مع إشارات نقص الرقم الضريبي.">Mixed formats: &#x27;12/04/2026&#x27;, &#x27;Dec 05, 2026&#x27;, &#x27;2026/12/06&#x27; plus &#x27;[MISSING TAX-ID]&#x27; markers.</p><pre class="stage-sample">[Page 3/5] INVOICE #2026-0843 | Ap** Pa******* Corp | 2026/12/06 | Total Due: $890.50 [MISSING TAX-ID]</pre></div><div class="stage-card"><h3 data-t-en="2. Anchor Match &amp; Date/Audit Rules" data-t-zh="2. 锚点正则与日期/稽核判断" data-t-ar="2. استخراج الحقول وقواعد الفحص">2. Anchor Match &amp; Date/Audit Rules</h3><p data-t-en="Normalizes all date strings -&gt; 2026-12-06, extracts last currency float, and flags missing tax ID." data-t-zh="全部日期归一为 2026-12-06，提取总计浮点数值并将缺税号单据标为待复核。" data-t-ar="توحيد التاريخ إلى ISO ووسم الفاتورة للمراجعة.">Normalizes all date strings -&gt; 2026-12-06, extracts last currency float, and flags missing tax ID.</p><pre class="stage-sample">date=&#x27;2026-12-06&#x27; | amount_usd=890.50 | audit_status=&#x27;Review Needed&#x27;</pre></div><div class="stage-card"><h3 data-t-en="3. Color-Coded Excel &amp; JSON" data-t-zh="3. 绿/黄状态高亮 Excel 与 JSON" data-t-ar="3. ملف Excel ملون و JSON">3. Color-Coded Excel &amp; JSON</h3><p data-t-en="Exports frozen header Excel with Verified (green) and Review Needed (amber) highlights." data-t-zh="产出首行冻结的工作簿，正常单绿色、异常缺项单琥珀黄高亮，绝不漏单。" data-t-ar="جدول منسق يميز الفواتير السليمة باللون الأخضر والمراجعة بالأصفر.">Exports frozen header Excel with Verified (green) and Review Needed (amber) highlights.</p><pre class="stage-sample">extracted_invoices.xlsx -&gt; Total Reconciled: $5,287.85 (4 Verified, 1 Review Needed)</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Tokenizes PDF pages via pdfplumber anchors &amp; regex chunking, normalizes 4+ date formats to ISO YYYY-MM-DD, parses final currency totals, isolates [MISSING] anomalies as Review Needed, and writes styled .xlsx + BOM CSV." data-t-zh="按页与单据锚点分块 → 兼容四种日期格式转标准 ISO → 提取末位净额转数字货币 → 缺项打标 Review Needed → 输出三格式成品。" data-t-ar="تقسيم الصفحات بالمعالم، توحيد التواريخ والأرقام، وسم الحالات الناقصة وتصدير Excel.">Tokenizes PDF pages via pdfplumber anchors &amp; regex chunking, normalizes 4+ date formats to ISO YYYY-MM-DD, parses final currency totals, isolates [MISSING] anomalies as Review Needed, and writes styled .xlsx + BOM CSV.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">normalize_date()</td><td class="spec-code-cell">%Y-%m-%d</td><td><span data-t-en="Parses MM/DD/YYYY, MMM DD YYYY, DD-MM-YYYY, and YYYY/MM/DD" data-t-zh="自动兼容四种欧美亚主流日期写法的解析器" data-t-ar="توحيد 4 صيغ للتواريخ">Parses MM/DD/YYYY, MMM DD YYYY, DD-MM-YYYY, and YYYY/MM/DD</span></td></tr><tr><td class="spec-code-cell">number_format</td><td class="spec-code-cell">$#,##0.00</td><td><span data-t-en="Typed numeric currency formatting in openpyxl" data-t-zh="Excel 单元格原生数字货币格式" data-t-ar="تنسيق العملة الرقمية في Excel">Typed numeric currency formatting in openpyxl</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Teams manually re-type hundreds of supplier PDFs where MM/DD vs DD-MM dates and missing tax IDs cause reconciliation errors." data-t-zh="月均上百份供应商 PDF 格式各异，人工抄录极易漏掉缺失税号或混淆月/日日期格式。" data-t-ar="إعادة إدخال مئات ملفات PDF يدوياً يسبب أخطاء في التواريخ والأرقام الضريبية.">Teams manually re-type hundreds of supplier PDFs where MM/DD vs DD-MM dates and missing tax IDs cause reconciliation errors.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Page chunker -&gt; anchor &amp; regex parser -&gt; ISO date + float currency normalizer -&gt; Review Needed audit flags -&gt; styled openpyxl .xlsx." data-t-zh="版面分块 → 正则锚点解析 → ISO 日期与货币转换 → 缺漏标黄稽核 → 成品 Excel + BOM CSV + JSON。" data-t-ar="تقطيع الصفحات واستخراج الحقول وتصدير .xlsx مع تنبيهات المراجعة.">Page chunker -&gt; anchor &amp; regex parser -&gt; ISO date + float currency normalizer -&gt; Review Needed audit flags -&gt; styled openpyxl .xlsx.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Saves 18+ hours/week with 99.4% extraction accuracy—try custom raw PDF text directly inside the interactive studio below." data-t-zh="每周节省 18+ 小时人工录入，零静默丢漏；下方交互工作台可立即实测提取规则。" data-t-ar="توفير أكثر من 18 ساعة أسبوعياً بدقة 99.4% مع تجربة حية أدناه.">Saves 18+ hours/week with 99.4% extraction accuracy—try custom raw PDF text directly inside the interactive studio below.</p>
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Produces reconciled accounting sheets ready for immediate pivot analysis—test your own raw invoice snippets directly inside the studio below." data-t-zh="一键产出可供会计直接核算的对账工作簿；下方交互工作台支持粘贴任意原始账单文本实时试跑提取。" data-t-ar="تصدير ملفات جاهزة للمحاسبة مع إمكانية تجربة النصوص الخام أدناه.">Produces reconciled accounting sheets ready for immediate pivot analysis—test your own raw invoice snippets directly inside the studio below.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/pdf-to-excel-extractor/demo.gif" data-zoom-alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel — Animated Execution Walkthrough">
+                <img src="../assets/repos/pdf-to-excel-extractor/demo.gif" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">ref_id / counterparty</td><td class="spec-code-cell">Text</td><td><span data-t-en="Invoice/BOL reference &amp; vendor entity" data-t-zh="发票/运单参考号与供应商实体" data-t-ar="المرجع والمورد">Invoice/BOL reference &amp; vendor entity</span></td></tr><tr><td class="spec-code-cell">date</td><td class="spec-code-cell">YYYY-MM-DD</td><td><span data-t-en="Uniform ISO 8601 date column" data-t-zh="标准化 ISO 日期列" data-t-ar="تاريخ ISO موحد">Uniform ISO 8601 date column</span></td></tr><tr><td class="spec-code-cell">amount_usd / audit_status</td><td class="spec-code-cell">$#,##0.00 / Status</td><td><span data-t-en="Numeric amount + Verified / Review Needed flag" data-t-zh="数字金额 + 稽核状态高亮列" data-t-ar="المبلغ وحالة التدقيق">Numeric amount + Verified / Review Needed flag</span></td></tr></tbody>
+              </table>
             </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Explicitly surfaces incomplete records as &#x27;Review Needed&#x27; rather than discarding failing PDFs silently." data-t-zh="缺少必填项的单据绝不丢弃，一律标记为 Review Needed 提示财务复核。" data-t-ar="توجيه الفواتير الناقصة للمراجعة بدلاً من إسقاطها.">Explicitly surfaces incomplete records as &#x27;Review Needed&#x27; rather than discarding failing PDFs silently.</div><div class="info-tile" data-t-en="Takes money_matches[-1] so subtotal lines never overwrite final invoice totals." data-t-zh="精确锁定总金额行末位数值，不被前置单价/小计误覆盖。" data-t-ar="التقاط المجموع النهائي وتجنب الخلط مع المجموع الفرعي.">Takes money_matches[-1] so subtotal lines never overwrite final invoice totals.</div></div>
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>flagged = bool(re.search(r&quot;MISSING&quot;, chunk, re.IGNORECASE))
-records.append({
-    &quot;ref_id&quot;: id_m.group(0),
-    &quot;counterparty&quot;: vendor,
-    &quot;date&quot;: normalize_date(date_m.group(0)),
-    &quot;amount_usd&quot;: round(float(money_matches[-1].replace(&quot;,&quot;, &quot;&quot;)), 2),
-    &quot;audit_status&quot;: &quot;Review Needed&quot; if flagged else &quot;Verified&quot;,
-})</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>pdf-to-excel-extractor — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">chunks = [c.strip() for c in re.split(r&quot;\n(?=\[Page|INVOICE|INV|TXN-|BOL-)|\n{2,}&quot;, raw_text) if c.strip()]
+for chunk in chunks:
+    id_m = re.search(r&quot;(?:#|TXN-|BOL-)[A-Za-z0-9*-]+&quot;, chunk)
+    money_matches = re.findall(r&quot;\$\s?([\d,]+(?:\.\d{2})?)&quot;, chunk)
+    flagged = bool(re.search(r&quot;MISSING&quot;, chunk, re.IGNORECASE))</code></pre>
+            </div>
+            <pre class="cli-box">python extract_pdfs.py --input raw_invoices.txt
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies multi-format date parsing, currency float casting, missing-field flag detection, and Excel/CSV/JSON outputs." data-t-zh="验证多日期归一、货币解析、缺失字段告警与三格式导出。" data-t-ar="اختبار توحيد التواريخ وتنبيهات النقص والتصدير.">Verifies multi-format date parsing, currency float casting, missing-field flag detection, and Excel/CSV/JSON outputs.</div></div>
           </section>
 
-          <section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2><section class="section demo-section demo-pdf-theme" id="demo-pdf">
+          <section class="post-section"><h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2><section class="section demo-section demo-pdf-theme" id="demo-pdf">
       <div class="container">
         <header class="demo-header reveal-item">
           <div>
@@ -263,6 +280,11 @@ records.append({
         </div>
       </div>
     </section></section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Supplier PDF invoices, purchase orders &amp; monthly bank statements to QuickBooks/Xero CSV" data-t-zh="供应商发票、采购单与银行月结单批量提取导入 QuickBooks / Xero" data-t-ar="تحويل الفواتير وكشوف الحساب إلى QuickBooks">Supplier PDF invoices, purchase orders &amp; monthly bank statements to QuickBooks/Xero CSV</div><div class="info-tile info-tile--usecase" data-t-en="Freight forwarder Bills of Lading (BOL), Air Waybills &amp; customs packing lists" data-t-zh="国际货代提单、空运单与报关装箱单批量提取" data-t-ar="استخراج بوالص الشحن وقوائم الجمارك">Freight forwarder Bills of Lading (BOL), Air Waybills &amp; customs packing lists</div><div class="info-tile info-tile--usecase" data-t-en="Real-estate lease abstracts, utility bills, and lab test certificates to SQL/Excel" data-t-zh="租约摘要、水电账单与检测报告证书批量入表" data-t-ar="استخلاص عقود الإيجار وشهادات الفحص">Real-estate lease abstracts, utility bills, and lab test certificates to SQL/Excel</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -278,7 +300,7 @@ records.append({
             <select id="inq-output"><option value="Formatted Excel (.xlsx)">Formatted Excel (.xlsx)</option><option value="UTF-8-SIG CSV + JSON">UTF-8-SIG CSV + JSON</option><option value="Full Data + Reusable pdfplumber Script">Full Data + Reusable pdfplumber Script</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="PDF Count / Pages per Batch" data-t-zh="PDF 份数 / 免费试提样例" data-t-ar="عدد الملفات والصفحات">PDF Count / Pages per Batch</span>
+            <span data-t-en="PDF Count &amp; Pages per Batch" data-t-zh="PDF 份数 / 试提页数" data-t-ar="عدد الملفات والصفحات">PDF Count &amp; Pages per Batch</span>
             <input id="inq-volume" type="text" value="Free 20-row sample preview from 1–2 representative PDFs" />
           </label>
           <label class="inquiry-field">
@@ -288,7 +310,7 @@ records.append({
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Attach 1–2 Redacted PDFs &amp; Target Columns in Email" data-t-zh="请随邮件附上 1–2 份（可打码）PDF 样例与所需字段" data-t-ar="أرفق 1-2 ملف PDF (مع إخفاء البيانات الحساسة) والأعمدة المطلوبة">Attach 1–2 Redacted PDFs &amp; Target Columns in Email</span>
+          <span data-t-en="Attach 1–2 Sample PDFs &amp; Target Columns in Email" data-t-zh="请随邮件附上 1–2 份（可打码）PDF 样例及需要的字段列表" data-t-ar="أرفق 1-2 ملف PDF والأعمدة المطلوبة في البريد">Attach 1–2 Sample PDFs &amp; Target Columns in Email</span>
           <textarea id="inq-specs" rows="3">Attach 1–2 representative supplier PDFs/statements + target columns (Ref ID, Vendor, ISO Date, Tax, Total).</textarea>
         </label>
 
@@ -313,22 +335,36 @@ records.append({
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">pdf-to-excel-extractor</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">pdfplumber</span><span class="stack-tag">Regex Anchors</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

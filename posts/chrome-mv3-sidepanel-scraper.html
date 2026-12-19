@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault | Raymond Hu</title>
-  <meta name="description" content="Persistent MV3 side panel extracts public tab tables with 4-field deduplication, encrypts user tokens in IndexedDB via AES-256-GCM, and exports BOM CSV + Excel.">
+  <meta name="description" content="Persistent MV3 side panel extracts active-tab tables with 4-field deduplication, secures API settings inside IndexedDB WebCrypto AES-GCM, and exports BOM CSV + Excel.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,66 +54,96 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Chrome MV3" data-t-zh="浏览器插件" data-t-ar="إضافة Chrome">Chrome MV3</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Chrome MV3" data-t-zh="浏览器插件" data-t-ar="إضافة Chrome">Chrome MV3</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault" data-t-zh="Chrome MV3 侧边栏只读 DOM 采集插件与 AES-GCM 密钥保险箱" data-t-ar="إضافة Chrome MV3 بلوحة جانبية لاستخراج الجداول وخزنة AES-GCM">Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault</h1>
-            <p class="post-lead" data-t-en="Persistent MV3 side panel extracts public tab tables with 4-field deduplication, encrypts user tokens in IndexedDB via AES-256-GCM, and exports BOM CSV + Excel." data-t-zh="采用 MV3 原生侧边栏（翻页不关闭），IndexedDB WebCrypto 非导出密钥加密配置，4 字段去重导出 utf-8-sig CSV 与 Python 成品 .xlsx。" data-t-ar="لوحة جانبية ثابتة تستخرج الجداول مع منع التكرار وتشفير التوكن عبر WebCrypto AES-GCM.">Persistent MV3 side panel extracts public tab tables with 4-field deduplication, encrypts user tokens in IndexedDB via AES-256-GCM, and exports BOM CSV + Excel.</p>
+            <p class="post-lead" data-t-en="Persistent MV3 side panel extracts active-tab tables with 4-field deduplication, secures API settings inside IndexedDB WebCrypto AES-GCM, and exports BOM CSV + Excel." data-t-zh="符合 MV3 规范的持久化侧边栏插件，支持翻页不关闭抓取、IndexedDB WebCrypto 不可导出密钥加密存储，以及配套 Python 成品 Excel 转换器。" data-t-ar="لوحة جانبية ثابتة تستخرج الجداول مع منع التكرار وتشفير المفاتيح عبر WebCrypto AES-GCM.">Persistent MV3 side panel extracts active-tab tables with 4-field deduplication, secures API settings inside IndexedDB WebCrypto AES-GCM, and exports BOM CSV + Excel.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">AES-256-GCM</div><div class="benchmark-label" data-t-en="Non-extractable WebCrypto" data-t-zh="浏览器非导出硬件级密钥" data-t-ar="تشفير مفاتيح محلي">Non-extractable WebCrypto</div></div><div class="benchmark-tile"><div class="benchmark-val">4-Field Key</div><div class="benchmark-label" data-t-en="DOM + Python dedup" data-t-zh="端到端四字段联合去重" data-t-ar="منع تكرار رباعي الحقول">DOM + Python dedup</div></div><div class="benchmark-tile"><div class="benchmark-val">Zero eval()</div><div class="benchmark-label" data-t-en="Strict MV3 CSP hygiene" data-t-zh="严格零不安全 DOM 注入" data-t-ar="توافق أمني مع CSP">Strict MV3 CSP hygiene</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/chrome-mv3-sidepanel-scraper/preview.png" alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/chrome-mv3-sidepanel-scraper/demo.gif" alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Extension popups collapse the moment a user clicks pagination controls on a portal, while storing integration tokens in plaintext chrome.storage exposes credentials." data-t-zh="传统 Popup 弹窗一点网页翻页就自动关闭，多页之间常采出重复行，而且直接明文保存接口 Token 存在安全审计隐患。" data-t-ar="تختفي نوافذ Popup عند التنقل بين الصفحات، وتخزين مفاتيح الربط نصياً يعرضها للخطر.">Extension popups collapse the moment a user clicks pagination controls on a portal, while storing integration tokens in plaintext chrome.storage exposes credentials.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/chrome-mv3-sidepanel-scraper/preview.png" data-zoom-alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault — Interface Overview">
+                <img src="../assets/repos/chrome-mv3-sidepanel-scraper/preview.png" alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Active Tab DOM Rows" data-t-zh="1. 网页表格 DOM 与重叠分页" data-t-ar="1. صفوف الجدول النشط">1. Active Tab DOM Rows</h3><p data-t-en="Portal displays overlapping paginated rows (LST-90** repeated across page boundaries)." data-t-zh="网页列表在翻页时重复返回 LST-90** 记录。" data-t-ar="تظهر الجداول صفوفاً مكررة عبر الصفحات.">Portal displays overlapping paginated rows (LST-90** repeated across page boundaries).</p><pre class="stage-sample">&lt;tr&gt;&lt;td&gt;LST-90**&lt;/td&gt;&lt;td&gt;Ac** Su**** Co.&lt;/td&gt;&lt;td&gt;Hardware&lt;/td&gt;&lt;td&gt;2026-12-09&lt;/td&gt;&lt;/tr&gt; (x2)</pre></div><div class="stage-card"><h3 data-t-en="2. Side-Panel Extract + Vault" data-t-zh="2. 侧边栏提取与 AES-GCM 加密" data-t-ar="2. الاستخراج وخزنة AES-GCM">2. Side-Panel Extract + Vault</h3><p data-t-en="content.js builds refId|entity|category|dateStr Set dedup and renders rows via safe textContent (no innerHTML)." data-t-zh="content.js 计算四字段去重键后仅用 textContent 渲染表格，并将 Webhook 配置 AES-GCM 加密。" data-t-ar="تصفية التكرار وبناء الواجهة عبر textContent الآمن مع تشفير الإعدادات.">content.js builds refId|entity|category|dateStr Set dedup and renders rows via safe textContent (no innerHTML).</p><pre class="stage-sample">AES-GCM { iv: [12 bytes], ct: [cipher] } | Unique Rows: 2 / 3</pre></div><div class="stage-card"><h3 data-t-en="3. BOM CSV + Python .xlsx" data-t-zh="3. 防乱码 CSV 与 Python 成品 Excel" data-t-ar="3. تصدير CSV و .xlsx">3. BOM CSV + Python .xlsx</h3><p data-t-en="Downloads UTF-8 BOM CSV directly from side panel or pipes JSON snapshot through export_to_excel.py." data-t-zh="侧边栏直接下载 BOM CSV，或用配套 Python 脚本导出冻结表头 .xlsx 工作簿。" data-t-ar="تنزيل CSV بترميز BOM أو تحويل لقطات JSON إلى .xlsx منسق.">Downloads UTF-8 BOM CSV directly from side panel or pipes JSON snapshot through export_to_excel.py.</p><pre class="stage-sample">sidepanel_records.xlsx: RefId | Entity | Category | Date | DedupKey (Frozen Header)</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Registers chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }), injects a read-only content.js DOM collector on demand via scripting, encrypts tokens with non-extractable WebCrypto AES-GCM keys in IndexedDB, and exports BOM CSV or formatted .xlsx." data-t-zh="Service Worker 注册点击图标自动打开侧边栏；按需通过 scripting 注入只读脚本采集表格行并构建 4 字段去重键；配置由 IndexedDB 生成非导出 AES-GCM 密钥密文落盘。" data-t-ar="تفعيل اللوحة الجانبية وفق MV3، حقن مستخرج DOM عند الطلب، تشفير الإعدادات وتصدير CSV/Excel.">Registers chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }), injects a read-only content.js DOM collector on demand via scripting, encrypts tokens with non-extractable WebCrypto AES-GCM keys in IndexedDB, and exports BOM CSV or formatted .xlsx.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">openPanelOnActionClick</td><td class="spec-code-cell">true</td><td><span data-t-en="Opens docked MV3 Side Panel cleanly (never the invalid &#x27;Icon&#x27; property)" data-t-zh="点击扩展图标打开持久侧边栏的正确 MV3 属性" data-t-ar="تفعيل فتح اللوحة عند النقر">Opens docked MV3 Side Panel cleanly (never the invalid &#x27;Icon&#x27; property)</span></td></tr><tr><td class="spec-code-cell">AES-GCM length</td><td class="spec-code-cell">256-bit</td><td><span data-t-en="Non-extractable CryptoKey stored in IndexedDB" data-t-zh="IndexedDB 托管的 256 位不可导出密钥" data-t-ar="مفتاح تشفير 256 بت">Non-extractable CryptoKey stored in IndexedDB</span></td></tr><tr><td class="spec-code-cell">CSV prefix</td><td class="spec-code-cell">\uFEFF</td><td><span data-t-en="Prepends UTF-8 BOM so Microsoft Excel reads CJK/Arabic cleanly" data-t-zh="写入 BOM 头确保 Excel 打开不乱码" data-t-ar="إضافة BOM لتوافق Excel">Prepends UTF-8 BOM so Microsoft Excel reads CJK/Arabic cleanly</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Traditional popup extensions close on every page click while plaintext localStorage credentials introduce security audit risks." data-t-zh="老式 Popup 插件点击网页即消失导致翻页采集中断，明文保存接口 Token 也极不安全。" data-t-ar="نوافذ Popup تغلق عند النقر على الصفحة بينما تخزين المفاتيح نصياً غير آمن.">Traditional popup extensions close on every page click while plaintext localStorage credentials introduce security audit risks.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Manifest V3 service worker + persistent sidePanel + read-only content.js selector + IndexedDB AES-GCM vault + Python openpyxl companion." data-t-zh="MV3 Service Worker + 持久侧边栏 UI + 零 eval 安全的 DOM 提取器 + 配套 Python .xlsx 格式化脚本。" data-t-ar="هيكل Manifest V3 كامل خالٍ من eval مع محوّل Python المرافق إلى Excel.">Manifest V3 service worker + persistent sidePanel + read-only content.js selector + IndexedDB AES-GCM vault + Python openpyxl companion.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Passes automated MV3 CSP checks cleanly and converts multi-page portal tables into deduplicated spreadsheets." data-t-zh="全面通过自动化 CSP 安全检测与图标校验，多页表格去重导出一步到位。" data-t-ar="توافق كامل مع سياسات CSP وإخراج جداول نظيفة بدون تكرار.">Passes automated MV3 CSP checks cleanly and converts multi-page portal tables into deduplicated spreadsheets.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Enables side-by-side manual browsing + one-click capture workflows across paginated web tables with automated MV3 schema/icon tests." data-t-zh="客户边浏览分页边点击扫描即可累加去重记录并导出防乱码 CSV 与格式化 Excel。" data-t-ar="تصفح واستخراج متزامن عبر الصفحات مع تصدير فوري لملفات نظيفة.">Enables side-by-side manual browsing + one-click capture workflows across paginated web tables with automated MV3 schema/icon tests.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/chrome-mv3-sidepanel-scraper/demo.gif" data-zoom-alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault — Animated Execution Walkthrough">
+                <img src="../assets/repos/chrome-mv3-sidepanel-scraper/demo.gif" alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>const key = await crypto.subtle.generateKey({ name: &#x27;AES-GCM&#x27;, length: 256 }, false, [&#x27;encrypt&#x27;, &#x27;decrypt&#x27;]);
-const iv = crypto.getRandomValues(new Uint8Array(12));
-const cipher = await crypto.subtle.encrypt({ name: &#x27;AES-GCM&#x27;, iv }, key, new TextEncoder().encode(JSON.stringify(obj)));</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">refId / entity</td><td class="spec-code-cell">Text</td><td><span data-t-en="Primary listing identifier &amp; normalized name" data-t-zh="条目编号与实体名称" data-t-ar="المرجع والاسم">Primary listing identifier &amp; normalized name</span></td></tr><tr><td class="spec-code-cell">category / dateStr</td><td class="spec-code-cell">Text / ISO</td><td><span data-t-en="Classification and timestamp field" data-t-zh="分类与日期字段" data-t-ar="الفئة والتاريخ">Classification and timestamp field</span></td></tr><tr><td class="spec-code-cell">dedupKey</td><td class="spec-code-cell">Composite</td><td><span data-t-en="Deterministic 4-field uniqueness key" data-t-zh="四字段唯一联合去重键" data-t-ar="مفتاح التفرد رباعي الحقول">Deterministic 4-field uniqueness key</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies actual 16x16, 48x48, and 128x128 PNG icon dimensions in unittest so Chrome Web Store packaging never rejects." data-t-zh="单元测试校验 16/48/128 真实图标尺寸，防止 Chrome 商店打包失败。" data-t-ar="اختبار أبعاد الأيقونات الفعلية وفق متطلبات Chrome.">Verifies actual 16x16, 48x48, and 128x128 PNG icon dimensions in unittest so Chrome Web Store packaging never rejects.</div><div class="info-tile" data-t-en="Automated test scans all JS files for zero eval() and zero innerHTML sinks." data-t-zh="测试脚本强制扫描 JS 代码禁用 eval() 与 innerHTML。" data-t-ar="فحص تلقائي لخلو الكود من eval و innerHTML.">Automated test scans all JS files for zero eval() and zero innerHTML sinks.</div><div class="info-tile" data-t-en="No conflicting default_popup defined alongside setPanelBehavior." data-t-zh="移除冲突的 default_popup 字段确保侧边栏正常唤起。" data-t-ar="تجنب تعارض default_popup مع اللوحة الجانبية.">No conflicting default_popup defined alongside setPanelBehavior.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>chrome-mv3-sidepanel-scraper — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">// Non-extractable IndexedDB WebCrypto AES-256-GCM vault + safe DOM table rendering
+async function encryptPayload(obj) {
+  const key = await getOrCreateAesKey();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = new TextEncoder().encode(JSON.stringify(obj));
+  const cipher = await crypto.subtle.encrypt({ name: &#x27;AES-GCM&#x27;, iv }, key, data);
+  return { iv: Array.from(iv), ct: Array.from(new Uint8Array(cipher)) };
+}</code></pre>
+            </div>
+            <pre class="cli-box">python export_to_excel.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Validates MV3 manifest_version==3, sidePanel permission, icon dimensions, and zero eval/innerHTML." data-t-zh="校验 MV3 清单规范、真实图标尺寸及脚本 CSP 安全规范。" data-t-ar="فحص توافق Manifest V3 وسياسة CSP.">Validates MV3 manifest_version==3, sidePanel permission, icon dimensions, and zero eval/innerHTML.</div><div class="info-tile" data-t-en="Asserts export_to_excel.py collapses duplicate rows and creates sidepanel_records.xlsx + .csv." data-t-zh="验证 Python 转换器准确剔除重复行并生成 .xlsx 与 .csv。" data-t-ar="اختبار إزالة التكرار والتصدير إلى Excel.">Asserts export_to_excel.py collapses duplicate rows and creates sidepanel_records.xlsx + .csv.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Internal browser assistant for operations teams copying order/invoice tables into Google Sheets or ERP" data-t-zh="运营/外勤团队在内部系统边看边抓入库的 Chrome 效率侧边栏工具" data-t-ar="مساعد متصفح لنقل الجداول إلى أنظمة ERP">Internal browser assistant for operations teams copying order/invoice tables into Google Sheets or ERP</div><div class="info-tile info-tile--usecase" data-t-en="Recruiting / supplier sourcing extension bookmarking verified profile cards without leaving the page" data-t-zh="B2B 寻源与候选人档案侧边栏采集整理扩展" data-t-ar="إضافة تجميع ملفات الموردين أو المرشحين">Recruiting / supplier sourcing extension bookmarking verified profile cards without leaving the page</div><div class="info-tile info-tile--usecase" data-t-en="Authenticated human-in-the-loop workflow helper (user logs in manually, extension reads current visible DOM safely)" data-t-zh="人工登录后的合法半自动辅助采集插件（不绕过权限，仅读取用户当前可见数据）" data-t-ar="أداة مساعدة للقراءة الآمنة بعد تسجيل دخول المستخدم">Authenticated human-in-the-loop workflow helper (user logs in manually, extension reads current visible DOM safely)</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -129,7 +159,7 @@ const cipher = await crypto.subtle.encrypt({ name: &#x27;AES-GCM&#x27;, iv }, ke
             <select id="inq-output"><option value="20-Row Free Sample Export (.xlsx / .csv)">20-Row Free Sample Export (.xlsx / .csv)</option><option value="Custom Chrome MV3 Side-Panel Extension">Custom Chrome MV3 Side-Panel Extension</option><option value="Extension + Python Webhook Receiver">Extension + Python Webhook Receiver</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Portal Type &amp; Sample Rows" data-t-zh="目标站点类型 / 试做样例行数" data-t-ar="نوع البوابة وعدد صفوف العينة">Portal Type &amp; Sample Rows</span>
+            <span data-t-en="Target Portal &amp; Sample Scope" data-t-zh="目标站点类型 / 免费试提样例" data-t-ar="نوع الموقع ونطاق العينة">Target Portal &amp; Sample Scope</span>
             <input id="inq-volume" type="text" value="Free 20-row sample extraction from 1 public table/listing page" />
           </label>
           <label class="inquiry-field">
@@ -139,8 +169,8 @@ const cipher = await crypto.subtle.encrypt({ name: &#x27;AES-GCM&#x27;, iv }, ke
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Target Page URL &amp; Table Columns (Include in Email)" data-t-zh="请在邮件附上目标公开页面链接与所需列名" data-t-ar="أرفق رابط الصفحة العامة والأعمدة المطلوبة">Target Page URL &amp; Table Columns (Include in Email)</span>
-          <textarea id="inq-specs" rows="3">Target public page URL or saved HTML snippet + exact table fields to extract and deduplicate.</textarea>
+          <span data-t-en="Attach Target URL / HTML Sample &amp; Desired Columns" data-t-zh="请随邮件附上公开页面链接（或保存的 HTML）及所需字段" data-t-ar="أرفق الرابط العام أو ملف HTML والأعمدة المطلوبة">Attach Target URL / HTML Sample &amp; Desired Columns</span>
+          <textarea id="inq-specs" rows="3">Include your public page URL + table columns to extract and whether API push / Excel export is needed.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -164,22 +194,36 @@ const cipher = await crypto.subtle.encrypt({ name: &#x27;AES-GCM&#x27;, iv }, ke
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">chrome-mv3-sidepanel-scraper</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/chrome-mv3-sidepanel-scraper" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Chrome MV3</span><span class="stack-tag">Side Panel API</span><span class="stack-tag">WebCrypto AES-GCM</span><span class="stack-tag">Python openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

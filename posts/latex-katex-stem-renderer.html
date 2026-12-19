@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer | Raymond Hu</title>
-  <meta name="description" content="Fixes U+1D400–U+1D7FF math tofu boxes, isolates $a &lt; b$ inequalities from HTML escaping, upgrades geometry glyphs, and converts equations into Excel-readable Unicode.">
+  <meta name="description" content="Fixes U+1D400–U+1D7FF math tofu glyphs, protects $a &lt; b$ inequalities during HTML escaping via 4-phase token isolation, and exports clean Unicode formulas to Excel.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,79 +54,109 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive STEM Lab" data-t-zh="可交互公式实验室" data-t-ar="مختبر KaTeX التفاعلي">Interactive STEM Lab</span>
-              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive STEM Lab" data-t-zh="可交互公式实验室" data-t-ar="مختبر KaTeX التفاعلي">Interactive STEM Lab</span> <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span></div>
             <h1 data-t-en="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer" data-t-zh="LaTeX / KaTeX / mhchem 令牌隔离归一化与 Unicode 转写引擎" data-t-ar="محرك تطبيع صيغ LaTeX و KaTeX و mhchem مع عزل الرموز">AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer</h1>
-            <p class="post-lead" data-t-en="Fixes U+1D400–U+1D7FF math tofu boxes, isolates $a &lt; b$ inequalities from HTML escaping, upgrades geometry glyphs, and converts equations into Excel-readable Unicode." data-t-zh="修复数学字母豆腐块乱码，通过四阶段 Token 隔离防止 html.escape 破坏 $a &lt; b$ 不等式，并能将化学式与分式转成 Excel 可读 Unicode。" data-t-ar="إصلاح الرموز الرياضية المشوهة وحماية المتباينات أثناء تنسيق HTML وتصدير Unicode لـ Excel.">Fixes U+1D400–U+1D7FF math tofu boxes, isolates $a &lt; b$ inequalities from HTML escaping, upgrades geometry glyphs, and converts equations into Excel-readable Unicode.</p>
+            <p class="post-lead" data-t-en="Fixes U+1D400–U+1D7FF math tofu glyphs, protects $a &lt; b$ inequalities during HTML escaping via 4-phase token isolation, and exports clean Unicode formulas to Excel." data-t-zh="修复数学字体方块乱码，通过四阶段 AST Token 隔离保护不等式与化学式不被 HTML 转义破坏，同时产出网页 KaTeX 代码与 Excel 可读 Unicode 文本。" data-t-ar="إصلاح الرموز الرياضية المشوهة وحماية المتباينات أثناء تنسيق HTML وتصدير Unicode لـ Excel.">Fixes U+1D400–U+1D7FF math tofu glyphs, protects $a &lt; b$ inequalities during HTML escaping via 4-phase token isolation, and exports clean Unicode formulas to Excel.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">U+1D400–7FF</div><div class="benchmark-label" data-t-en="Full math tofu repair" data-t-zh="全区间数学字体豆腐块修复" data-t-ar="إصلاح جميع نطاقات Unicode">Full math tofu repair</div></div><div class="benchmark-tile"><div class="benchmark-val">4 Phases</div><div class="benchmark-label" data-t-en="Token-isolated pipeline" data-t-zh="四阶段公式隔离防转义" data-t-ar="عزل الرموز على 4 مراحل">Token-isolated pipeline</div></div><div class="benchmark-tile"><div class="benchmark-val">Web + Excel</div><div class="benchmark-label" data-t-en="KaTeX HTML + Unicode" data-t-zh="KaTeX 网页与表格双输出" data-t-ar="مخرجات ويب و Excel معاً">KaTeX HTML + Unicode</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/latex-katex-stem-renderer/preview.png" alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/latex-katex-stem-renderer/demo.gif" alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="OCR tools and LLMs frequently output Unicode math italics (like 𝒙 U+1D465 that render as empty square tofu boxes on Android/PDF fonts) mixed with raw $a &lt; b$ inequalities and bare \ce{H2O} chemistry formulas. Escaping Markdown HTML directly corrupts &lt; and &gt; inside formulas and crashes KaTeX." data-t-zh="OCR 与大模型常混杂输出 Unicode 数学斜体字符（如 𝒙 在手机端显示成空白豆腐块）以及未包裹的化学式 \ce{H2O} 与不等式 $a &lt; b$；如果直接跑 html.escape 防止注入，就会把 $a &lt; b$ 变成 &amp;lt; 导致前端 KaTeX 报错。" data-t-ar="تنتج أدوات OCR والذكاء الاصطناعي رموزاً رياضية تظهر كمربعات فارغة مع متباينات يتلفها ترميز HTML المباشر.">OCR tools and LLMs frequently output Unicode math italics (like 𝒙 U+1D465 that render as empty square tofu boxes on Android/PDF fonts) mixed with raw $a &lt; b$ inequalities and bare \ce{H2O} chemistry formulas. Escaping Markdown HTML directly corrupts &lt; and &gt; inside formulas and crashes KaTeX.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/latex-katex-stem-renderer/preview.png" data-zoom-alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer — Interface Overview">
+                <img src="../assets/repos/latex-katex-stem-renderer/preview.png" alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="Stage 1: Messy OCR / LLM Raw Text" data-t-zh="阶段 1：OCR / 大模型原始乱码文本" data-t-ar="المرحلة 1: النص الخام المشوه">Stage 1: Messy OCR / LLM Raw Text</h3><p data-t-en="Contains U+1D465 mathematical italic tofu symbols, bare \ce{} chemistry, un-isolated inequality $, and stray ° geometry symbols." data-t-zh="含数学字母斜体豆腐块 𝒙、裸露化学式 \ce{}、含 &lt; 的不等式以及普通度数几何文本。" data-t-ar="يحتوي على رموز مفقودة وصيغ كيميائية غير مغلفة وإشارات &lt;.">Contains U+1D465 mathematical italic tofu symbols, bare \ce{} chemistry, un-isolated inequality $, and stray ° geometry symbols.</p><pre class="stage-sample">Find roots of 𝒙^2 - 5𝒙 + 6 = 0 when $a &lt; b$ &amp; \ce{2H2 + O2 -&gt; 2H2O} at 25° (△ABC)</pre></div><div class="stage-card"><h3 data-t-en="Stage 2: Normalized + Token-Isolated AST" data-t-zh="阶段 2：大模型清洗 + Token 隔离中间态" data-t-ar="المرحلة 2: التطبيع وعزل الرموز">Stage 2: Normalized + Token-Isolated AST</h3><p data-t-en="Repairs 𝒙 -&gt; x, wraps \ce{} inside $...$, upgrades △ABC -&gt; $\triangle ABC$, and protects every formula before HTML escaping &amp;." data-t-zh="修复 𝒙→x，自动给化学式和几何符号补齐 $ 边界，并将全部公式暂存为占位符，只把外部 &amp; 转义为 &amp;amp;。" data-t-ar="إصلاح الحروف وحفظ المعادلات داخل رموز مؤقتة آمنة.">Repairs 𝒙 -&gt; x, wraps \ce{} inside $...$, upgrades △ABC -&gt; $\triangle ABC$, and protects every formula before HTML escaping &amp;.</p><pre class="stage-sample">... @@KATEX_TOKEN_0@@ &amp;amp; @@KATEX_TOKEN_1@@ at $25^\circ$ ($\triangle ABC$)</pre></div><div class="stage-card"><h3 data-t-en="Stage 3: Dual Final Output (Web KaTeX + Excel)" data-t-zh="阶段 3：双端最终成品（KaTeX 网页 + Unicode 表格）" data-t-ar="المرحلة 3: مخرجات KaTeX و Excel">Stage 3: Dual Final Output (Web KaTeX + Excel)</h3><p data-t-en="Browser receives intact KaTeX math ($a &lt; b$ uncorrupted); Excel workbook receives readable Unicode without LaTeX commands." data-t-zh="前端网页收到原汁原味无损坏的 KaTeX 块；Excel 交付件自动变成运营人员直接能看懂的下标箭头 Unicode。" data-t-ar="عرض معادلات KaTeX سليمة للويب وتحويلها لرموز Unicode مقروءة في Excel.">Browser receives intact KaTeX math ($a &lt; b$ uncorrupted); Excel workbook receives readable Unicode without LaTeX commands.</p><pre class="stage-sample">Web: $a &lt; b$, $\ce{2H2 + O2 -&gt; 2H2O}$ | Excel: x² - 5x + 6 = 0 | 2H₂ + O₂ → 2H₂O | △ABC</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="1) Normalize U+1D400–U+1D7FF bold/italic/sans/mono blocks to clean ASCII. 2) Stash $$...$$, $...$, \ce{...}, and /IPA/ phonetics into @@KATEX_TOKEN_idx@@ placeholders. 3) Upgrade △/∠/⊥/∥/° geometry glyphs and escape Markdown tables safely outside tokens. 4) Detokenize untouched math OR convert to plain Excel Unicode." data-t-zh="1）将全区间数学字母数字还原为标准 ASCII；2）按显示公式、行内公式、化学式、IPA 音标顺序抽取并替换为安全占位符；3）对外部文本升级几何符号并做 HTML 转义与 Markdown 表格渲染；4）无损还原公式或转写为 Excel 纯文本。" data-t-ar="توحيد الرموز ثم استبدال المعادلات برموز مؤقتة قبل تنسيق Markdown ثم إعادتها سليمة.">1) Normalize U+1D400–U+1D7FF bold/italic/sans/mono blocks to clean ASCII. 2) Stash $$...$$, $...$, \ce{...}, and /IPA/ phonetics into @@KATEX_TOKEN_idx@@ placeholders. 3) Upgrade △/∠/⊥/∥/° geometry glyphs and escape Markdown tables safely outside tokens. 4) Detokenize untouched math OR convert to plain Excel Unicode.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">_MATH_RANGES</td><td class="spec-code-cell">U+1D400..1D7FF</td><td><span data-t-en="Covers Bold, Italic, Sans-serif, Monospace &amp; digits" data-t-zh="映射粗体/斜体/无衬线/等宽数学字母与数字全表" data-t-ar="نطاقات الحروف والأرقام الرياضية">Covers Bold, Italic, Sans-serif, Monospace &amp; digits</span></td></tr><tr><td class="spec-code-cell">ipa_pattern</td><td class="spec-code-cell">Strict IPA guard</td><td><span data-t-en="Isolates /ˈeksəsaɪz/ without catching normal slashes like km/h" data-t-zh="精确识别含音标字符的 /.../，不误伤普通单位斜杠" data-t-ar="تمييز الرموز الصوتية بدقة">Isolates /ˈeksəsaɪz/ without catching normal slashes like km/h</span></td></tr><tr><td class="spec-code-cell">_SUP / _SUB</td><td class="spec-code-cell">maketrans tables</td><td><span data-t-en="Converts ^2 and H2O into native Unicode superscript/subscript" data-t-zh="把指数与化学脚标转换为真 Unicode 上下标" data-t-ar="تحويل الأسس والرموز الكيميائية">Converts ^2 and H2O into native Unicode superscript/subscript</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="LLM/OCR outputs mix U+1D465 math italics (displaying as square tofu) with raw inequalities inside Markdown that html.escape corrupts." data-t-zh="OCR 与大模型经常混合输出数学字体 Unicode 变体（客户端变方块）与未保护的不等式，导致 KaTeX 渲染崩溃。" data-t-ar="نصوص الذكاء الاصطناعي تخلط رموزاً رياضية مفقودة مع علامات &lt; التي يتلفها ترميز HTML.">LLM/OCR outputs mix U+1D465 math italics (displaying as square tofu) with raw inequalities inside Markdown that html.escape corrupts.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="4-phase token isolation stashes $$...$$, $...$, \ce{...}, and /IPA/ tokens before escaping Markdown tables/headings, plus an interactive KaTeX normalizer." data-t-zh="先剥离数学/化学/音标 Token 占位，对外部 Markdown 安全转义与建表后再无损还原，并支持导出普通 Excel 纯文本公式。" data-t-ar="عزل المعادلات بـ 4 مراحل قبل تنسيق Markdown ثم استعادتها مع أداة تحويل لـ Unicode.">4-phase token isolation stashes $$...$$, $...$, \ce{...}, and /IPA/ tokens before escaping Markdown tables/headings, plus an interactive KaTeX normalizer.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Zero KaTeX parser failures across complex STEM batches, cleanly tested in Python unittest and live in the interactive playground below." data-t-zh="彻底消除混合公式网页渲染报错与 Excel 方块乱码，下方内置实时交互调试台可直接测试。" data-t-ar="صفر أخطاء في عرض KaTeX مع مختبر تفاعلي مباشر في هذه الصفحة.">Zero KaTeX parser failures across complex STEM batches, cleanly tested in Python unittest and live in the interactive playground below.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Zero KaTeX parse errors across complex mixed STEM exams, readable spreadsheet exports for non-technical reviewers, plus an interactive normalizer below." data-t-zh="复杂理科题库与技术报告零渲染故障，同时支持导给运营人员的纯文本表格不带杂乱反斜杠。" data-t-ar="صفر أخطاء عرض عبر KaTeX مع تصدير نظيف للجداول ومختبر تفاعلي مباشر.">Zero KaTeX parse errors across complex mixed STEM exams, readable spreadsheet exports for non-technical reviewers, plus an interactive normalizer below.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/latex-katex-stem-renderer/demo.gif" data-zoom-alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer — Animated Execution Walkthrough">
+                <img src="../assets/repos/latex-katex-stem-renderer/demo.gif" alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>s = re.sub(r&quot;(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\])&quot;, lambda m: save_token(m.group(0)), s)
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">katex_html_snippet</td><td class="spec-code-cell">Safe HTML + TeX</td><td><span data-t-en="Token-restored HTML ready for auto-render + mhchem" data-t-zh="可直接送入 KaTeX + mhchem 渲染的安全 HTML" data-t-ar="HTML جاهز لمحرك KaTeX">Token-restored HTML ready for auto-render + mhchem</span></td></tr><tr><td class="spec-code-cell">unicode_export</td><td class="spec-code-cell">Plain UTF-8</td><td><span data-t-en="Human-readable Unicode for Excel/CSV/SMS" data-t-zh="适合导出表格与短信推送的可读纯文本公式" data-t-ar="نص Unicode نظيف لـ Excel">Human-readable Unicode for Excel/CSV/SMS</span></td></tr><tr><td class="spec-code-cell">normalized_stem.xlsx</td><td class="spec-code-cell">OpenPyXL</td><td><span data-t-en="Side-by-side raw, Unicode &amp; HTML audit workbook" data-t-zh="包含原文/纯文本/渲染片段的对照审计工作簿" data-t-ar="ملف مقارنة وتدقيق Excel">Side-by-side raw, Unicode &amp; HTML audit workbook</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Uses lambda replacements in every re.sub() call so LaTeX backslashes like \triangle never trigger Python template escape errors." data-t-zh="所有 re.sub 统一使用 lambda 替换函数，杜绝反斜杠触发 re.PatternError。" data-t-ar="استخدام دوال lambda في re.sub لتفادي أخطاء الهروب.">Uses lambda replacements in every re.sub() call so LaTeX backslashes like \triangle never trigger Python template escape errors.</div><div class="info-tile" data-t-en="Skips Markdown separator rows (| :--- | :--- |) cleanly when rendering HTML tables." data-t-zh="渲染 Markdown 表格时精准识别并跳过对齐分隔线行。" data-t-ar="تخطي أسطر محاذاة الجداول في Markdown.">Skips Markdown separator rows (| :--- | :--- |) cleanly when rendering HTML tables.</div><div class="info-tile" data-t-en="Protects special math constant exceptions (Planck ℎ, ℝ, ℂ, ℕ, ℤ, ℚ) from naive ASCII range shifts." data-t-zh="内置 ℎ、ℝ、ℂ、ℤ 等特殊数学常数例外字典。" data-t-ar="جدول استثناءات للثوابت والمجموعات الرياضية.">Protects special math constant exceptions (Planck ℎ, ℝ, ℂ, ℕ, ℤ, ℚ) from naive ASCII range shifts.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>latex-katex-stem-renderer — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block"># Phase 1: Isolate math, mhchem &amp; IPA tokens BEFORE escaping HTML outside text
+s = re.sub(r&quot;(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\])&quot;, lambda m: save_token(m.group(0)), s)
 s = re.sub(r&quot;(\$[^$\n]+?\$|\\\([\s\S]*?\\\))&quot;, lambda m: save_token(m.group(0)), s)
-s = re.sub(r&quot;(\\ce\{((?:[^{}]|\{[^{}]*\})*)\})&quot;, lambda m: save_token(f&quot;${m.group(0)}$&quot;), s)</code></pre>
+s = re.sub(r&quot;(\\ce\{((?:[^{}]|\{[^{}]*\})*)\})&quot;, lambda m: save_token(f&quot;${m.group(0)}$&quot;), s)
+# Phase 2 &amp; 3: Upgrade △/∠/⊥ outside math, escape HTML prose &amp; tables cleanly
+# Phase 4: Restore tokens untouched -&gt; $a &lt; b$ arrives intact for KaTeX</code></pre>
+            </div>
+            <pre class="cli-box">python stem_normalizer.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Asserts U+1D465 𝒙² + 𝒚² = 𝒓² and bold blocks convert cleanly to x² + y² = r²." data-t-zh="验证数学斜体/粗体字符无损修复为普通可渲染字符。" data-t-ar="اختبار تحويل رموز الرياضيات المفقودة.">Asserts U+1D465 𝒙² + 𝒚² = 𝒓² and bold blocks convert cleanly to x² + y² = r².</div><div class="info-tile" data-t-en="Asserts $x &lt; y$ stays unescaped inside math tokens while &amp; outside escapes to &amp;amp;." data-t-zh="断言数学内 &lt; 不被转义，公式外 &amp; 正常转成 &amp;amp;。" data-t-ar="اختبار بقاء علامات &lt; سليمة داخل الصيغ.">Asserts $x &lt; y$ stays unescaped inside math tokens while &amp; outside escapes to &amp;amp;.</div><div class="info-tile" data-t-en="Verifies \frac{-b}{2a} and \ce{2H2 + O2 -&gt; 2H2O} translate to (-b)/(2a) and 2H₂ + O₂ → 2H₂O." data-t-zh="测试分式与化学方程式正确转为表格可读 Unicode。" data-t-ar="اختبار تحويل الكسور والمعادلات الكيميائية.">Verifies \frac{-b}{2a} and \ce{2H2 + O2 -&gt; 2H2O} translate to (-b)/(2a) and 2H₂ + O₂ → 2H₂O.</div></div>
           </section>
 
-          <section class="mini-lab-panel">
-          <h2 data-i18n="sec_lab">Interactive Browser Lab</h2>
-          <div class="mini-lab-grid">
-            <div>
-              <div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">RAW MESSY OCR / LATEX INPUT (EDIT LIVE)</div>
-              <textarea id="mini-katex-raw">Roots of 𝑥^2 - 5𝑥 + 6 = 0 when $a < b$
+          <section class="post-section">
+          <h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>
+          <div class="mini-lab-panel">
+            <div class="mini-lab-grid">
+              <div>
+                <div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">RAW MESSY OCR / LATEX INPUT (EDIT LIVE)</div>
+                <textarea id="mini-katex-raw">Roots of 𝑥^2 - 5𝑥 + 6 = 0 when $a < b$
 \ce{2H2 + O2 -> 2H2O} at 25° | △ABC with AB ⊥ CD</textarea>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div><div style="font-size:0.78rem;color:#DDD6FE;margin-bottom:4px;">TOKEN-ISOLATED KATEX OUTPUT</div><pre id="mini-katex-safe" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
-              <div><div style="font-size:0.78rem;color:#34D399;margin-bottom:4px;">EXCEL PLAIN UNICODE EXPORT</div><pre id="mini-katex-unicode" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div><div style="font-size:0.78rem;color:#DDD6FE;margin-bottom:4px;">TOKEN-ISOLATED KATEX OUTPUT</div><pre id="mini-katex-safe" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
+                <div><div style="font-size:0.78rem;color:#34D399;margin-bottom:4px;">EXCEL PLAIN UNICODE EXPORT</div><pre id="mini-katex-unicode" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
+              </div>
             </div>
           </div>
         </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="EdTech / LMS quiz banks sanitizing GPT-4 / Gemini OCR math &amp; chemistry outputs for mobile WebViews" data-t-zh="在线教育题库批量清洗大模型生成的数理化 LaTeX 与网页渲染故障" data-t-ar="منصات التعليم لمعالجة مخرجات الذكاء الاصطناعي">EdTech / LMS quiz banks sanitizing GPT-4 / Gemini OCR math &amp; chemistry outputs for mobile WebViews</div><div class="info-tile info-tile--usecase" data-t-en="Scientific publishing &amp; engineering spec pipelines exporting clean Word/Excel tables from LaTeX" data-t-zh="科研出版与工程说明书把复杂公式转写至 Excel/CSV 审核表" data-t-ar="تحويل المعادلات العلمية لتقارير Excel">Scientific publishing &amp; engineering spec pipelines exporting clean Word/Excel tables from LaTeX</div><div class="info-tile info-tile--usecase" data-t-en="Multilingual STEM datasets requiring safe Markdown + IPA + formula mixed HTML rendering" data-t-zh="含音标、几何符号与化学方程式的混合文本排版引擎" data-t-ar="محرك عرض للنصوص العلمية متعددة الرموز">Multilingual STEM datasets requiring safe Markdown + IPA + formula mixed HTML rendering</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
@@ -142,7 +172,7 @@ s = re.sub(r&quot;(\\ce\{((?:[^{}]|\{[^{}]*\})*)\})&quot;, lambda m: save_token(
             <select id="inq-output"><option value="Python Normalizer Package + Tests">Python Normalizer Package + Tests</option><option value="WebView / KaTeX HTML Pipeline">WebView / KaTeX HTML Pipeline</option><option value="Batch LaTeX-to-Unicode Excel Converter">Batch LaTeX-to-Unicode Excel Converter</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Content Volume &amp; Target Platform" data-t-zh="内容规模与渲染终端（Web / Android / PDF）" data-t-ar="حجم المحتوى والمنصة المستهدفة">Content Volume &amp; Target Platform</span>
+            <span data-t-en="Content Volume &amp; Target UI" data-t-zh="公式数据量与渲染终端" data-t-ar="حجم المحتوى والمنصة">Content Volume &amp; Target UI</span>
             <input id="inq-volume" type="text" value="10,000+ STEM records rendered in WebView / React / Print PDF" />
           </label>
           <label class="inquiry-field">
@@ -152,8 +182,8 @@ s = re.sub(r&quot;(\\ce\{((?:[^{}]|\{[^{}]*\})*)\})&quot;, lambda m: save_token(
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Required Attachments (Attach Raw Broken Examples)" data-t-zh="必备附件（请附原始乱码文本样本）" data-t-ar="المرفقات المطلوبة (أمثلة من النصوص المشوهة)">Required Attachments (Attach Raw Broken Examples)</span>
-          <textarea id="inq-specs" rows="3">Please attach 5–10 representative messy LaTeX/OCR/mhchem strings showing the exact rendering glitches to fix.</textarea>
+          <span data-t-en="Reference Materials (Attach Broken Raw Samples)" data-t-zh="必备参考素材（请附 5–10 条出现乱码/渲染报错的原文）" data-t-ar="المرفقات (5-10 نصوص خام بها أخطاء عرض)">Reference Materials (Attach Broken Raw Samples)</span>
+          <textarea id="inq-specs" rows="3">Attach raw OCR/LLM strings showing your exact math, chemistry, or Markdown rendering glitches.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -177,22 +207,36 @@ s = re.sub(r&quot;(\\ce\{((?:[^{}]|\{[^{}]*\})*)\})&quot;, lambda m: save_token(
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">latex-katex-stem-renderer</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/latex-katex-stem-renderer" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Request Scope & Quote ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">KaTeX</span><span class="stack-tag">mhchem</span><span class="stack-tag">Unicode AST</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

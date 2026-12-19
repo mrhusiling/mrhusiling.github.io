@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor | Raymond Hu</title>
-  <meta name="description" content="Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown.">
+  <meta name="description" content="Keeps unattended browser automation stable overnight via /json/version probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop shutdown.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,70 +54,114 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="CDP Supervisor" data-t-zh="守护进程" data-t-ar="مراقب CDP">CDP Supervisor</span>
-              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="CDP Supervisor" data-t-zh="守护进程" data-t-ar="مراقب CDP">CDP Supervisor</span> <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span></div>
             <h1 data-t-en="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor" data-t-zh="高可靠跨平台 CDP 浏览器守护循环与并发锁管理器" data-t-ar="مراقب متصفح CDP مقاوم للأعطال مع قفل التزامن وإيقاف آمن">Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor</h1>
-            <p class="post-lead" data-t-en="Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown." data-t-zh="专为长时间无人值守自动化打造：CDP 探活复用、Win32/POSIX 文件锁防双开、禁崩溃弹窗与 .daemon.stop 优雅停机。" data-t-ar="يضمن استقرار الأتمتة الليلية عبر فحص /json/version وأقفال الملفات وإيقاف التشغيل الآمن.">Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown.</p>
+            <p class="post-lead" data-t-en="Keeps unattended browser automation stable overnight via /json/version probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop shutdown." data-t-zh="专为长时间无人值守自动化打造：CDP 探活复用既有窗口、Win32/POSIX 并发锁防双开、禁崩溃气泡，支持 .daemon.stop 安全退出。" data-t-ar="يضمن استقرار الأتمتة الليلية عبر فحص /json/version وأقفال الملفات وإيقاف التشغيل الآمن.">Keeps unattended browser automation stable overnight via /json/version probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop shutdown.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">/json/version</div><div class="benchmark-label" data-t-en="Live CDP health probe" data-t-zh="启动前活实例探活" data-t-ar="فحص جاهزية CDP">Live CDP health probe</div></div><div class="benchmark-tile"><div class="benchmark-val">msvcrt / fcntl</div><div class="benchmark-label" data-t-en="Cross-OS profile lock" data-t-zh="跨平台防冲突互斥锁" data-t-ar="قفل ملفات متوافق">Cross-OS profile lock</div></div><div class="benchmark-tile"><div class="benchmark-val">.daemon.stop</div><div class="benchmark-label" data-t-en="Zero-corruption exit" data-t-zh="信号文件无损停机" data-t-ar="إغلاق آمن بدون تلف">Zero-corruption exit</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/resilient-browser-daemon/preview.png" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/resilient-browser-daemon/demo.gif" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Scheduled cron/Task Scheduler jobs often launch duplicate Chromium instances against the same user-data-dir, triggering profile corruption, crash-restore popups, or child browser termination when the parent shell exits." data-t-zh="定时脚本经常对同一个浏览器配置目录重复拉起实例，导致配置文件锁死闪退、弹出两个“崩溃恢复”窗口抢焦点，或母终端关闭连坐杀掉运行中的浏览器。" data-t-ar="تتسبب المهام المجدولة غالباً في تشغيل نسختين على نفس المجلد مما يؤدي لتعطل الجلسة ونوافذ استعادة مزعجة.">Scheduled cron/Task Scheduler jobs often launch duplicate Chromium instances against the same user-data-dir, triggering profile corruption, crash-restore popups, or child browser termination when the parent shell exits.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/resilient-browser-daemon/preview.png" data-zoom-alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor — Interface Overview">
+                <img src="../assets/repos/resilient-browser-daemon/preview.png" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Trigger &amp; Health Probe" data-t-zh="1. 启动探活与排他加锁" data-t-ar="1. الفحص والقفل">1. Trigger &amp; Health Probe</h3><p data-t-en="Checks CDP /json/version + acquires .browser.lock (5s timeout) so overlapping cron runs never race the same profile." data-t-zh="探测 127.0.0.1:9222/json/version，未就绪则通过 acquire_process_lock 加排他锁防止多脚本抢占同一目录。" data-t-ar="التحقق من المنفذ ثم حجز القفل الحصري لمنع التشغيل المتزامن.">Checks CDP /json/version + acquires .browser.lock (5s timeout) so overlapping cron runs never race the same profile.</p><pre class="stage-sample">GET http://127.0.0.1:9222/json/version -&gt; OFFLINE | lock acquired -&gt; spawn detached</pre></div><div class="stage-card"><h3 data-t-en="2. Lane Picker &amp; Checkpoint" data-t-zh="2. 通道轮转调度与断点落盘" data-t-ar="2. توزيع المسارات وحفظ الحالة">2. Lane Picker &amp; Checkpoint</h3><p data-t-en="pick_next_task() alternates primary and secondary lanes while skipping task IDs already recorded in history.json." data-t-zh="pick_next_task() 跳过 history.json 已完成单号，自动与上一轮相反通道优先交替执行任务。" data-t-ar="اختيار المهمة التالية بالتناوب وتخطي المهام المكتملة في history.json.">pick_next_task() alternates primary and secondary lanes while skipping task IDs already recorded in history.json.</p><pre class="stage-sample">Last=primary -&gt; Pick JOB-11** (lane=secondary, client=No******* Lo******* LLC) -&gt; COMPLETED</pre></div><div class="stage-card"><h3 data-t-en="3. Graceful Sentinel &amp; Telemetry" data-t-zh="3. 信号优雅退出与台账导出" data-t-ar="3. الإيقاف الآمن وتقارير Excel">3. Graceful Sentinel &amp; Telemetry</h3><p data-t-en="Checks .daemon.stop during sleep intervals, unlinks sentinel, and saves daemon_telemetry.xlsx + BOM CSV." data-t-zh="休眠分段检测 .daemon.stop 文件，检测到即清理信号安全退出并导出冻结表头的 Excel 日志。" data-t-ar="مراقبة ملف .daemon.stop أثناء الانتظار وحفظ السجلات النهائية في Excel.">Checks .daemon.stop during sleep intervals, unlinks sentinel, and saves daemon_telemetry.xlsx + BOM CSV.</p><pre class="stage-sample">daemon_telemetry.xlsx: 3 rows | status=COMPLETED (green) | cdp_status=ONLINE</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Probes http://127.0.0.1:PORT/json/version first; if offline, acquires an exclusive OS file lock, launches Chromium with DETACHED_PROCESS + CREATE_BREAKAWAY_FROM_JOB and crash-bubble suppression flags, then executes alternating queue lanes against history.json." data-t-zh="先探测 CDP /json/version 端口（存在即直接复用）；未启动则通过系统级排他文件锁防并发，附加脱离进程组与禁恢复气泡参数启动单窗口，并在循环中按主/副通道轮转读取任务写回 history.json。" data-t-ar="يفحص المنفذ أولاً لإعادة الاستخدام، ثم يستخدم قفل التزامن وإعدادات العزل لتشغيل نافذة نظيفة وتوزيع المهام بالتناوب.">Probes http://127.0.0.1:PORT/json/version first; if offline, acquires an exclusive OS file lock, launches Chromium with DETACHED_PROCESS + CREATE_BREAKAWAY_FROM_JOB and crash-bubble suppression flags, then executes alternating queue lanes against history.json.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">port</td><td class="spec-code-cell">9222</td><td><span data-t-en="CDP remote debugging HTTP port" data-t-zh="Chrome/Edge 远程调试端口号" data-t-ar="منفذ تصحيح CDP">CDP remote debugging HTTP port</span></td></tr><tr><td class="spec-code-cell">timeout_sec</td><td class="spec-code-cell">5.0</td><td><span data-t-en="File lock wait limit before aborting collision" data-t-zh="进程启动互斥锁最大等待秒数" data-t-ar="مهلة انتظار القفل الحصري">File lock wait limit before aborting collision</span></td></tr><tr><td class="spec-code-cell">--hide-crash-restore-bubble</td><td class="spec-code-cell">Enabled</td><td><span data-t-en="Suppresses dual-window restore UI after abrupt exits" data-t-zh="屏蔽异常退出后的崩溃恢复弹窗" data-t-ar="منع نوافذ استعادة الأعطال">Suppresses dual-window restore UI after abrupt exits</span></td></tr><tr><td class="spec-code-cell">.daemon.stop</td><td class="spec-code-cell">Sentinel file</td><td><span data-t-en="Touch file anywhere in state_dir for clean shutdown" data-t-zh="在状态目录新建该空文件即可触发安全退出" data-t-ar="ملف إشارة للإغلاق الآمن">Touch file anywhere in state_dir for clean shutdown</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Concurrent cron jobs racing the same Chromium profile crash browsers or spawn crash-restore dual windows when parent shells close." data-t-zh="并发脚本争抢同一浏览器配置目录易触发闪退、锁死，非正常退出后的崩溃恢复弹窗更会多弹窗口扰乱脚本。" data-t-ar="تزامن المهام على نفس ملف المتصفح يسبب أعطالاً ونوافذ استعادة مزدوجة تربك الأتمتة.">Concurrent cron jobs racing the same Chromium profile crash browsers or spawn crash-restore dual windows when parent shells close.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Probes HTTP /json/version before launch, serializes startup with cross-platform file locks, detaches Win32/POSIX process groups, and alternates primary/secondary task queues." data-t-zh="启动前探活 /json/version 优先复用，跨平台文件锁序列化拉起，独立进程组脱离母终端，结合 history.json 交替轮转任务通道。" data-t-ar="فحص منفذ CDP قبل التشغيل مع قفل متزامن وعزل العمليات وتبديل المسارات تلقائياً.">Probes HTTP /json/version before launch, serializes startup with cross-platform file locks, detaches Win32/POSIX process groups, and alternates primary/secondary task queues.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Zero profile lock collisions across overnight unattended runs, clean Excel telemetry logs, and instant sentinel shutdown." data-t-zh="通宵无人值守运行零锁死冲突，支持随时放置 .daemon.stop 优雅停机并产出 Excel 运行台账。" data-t-ar="تشغيل مستقر دون تضارب في الأقفال مع تقارير Excel ومعدل استرداد ذاتي كامل.">Zero profile lock collisions across overnight unattended runs, clean Excel telemetry logs, and instant sentinel shutdown.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Runs multi-hour unattended workflows without dual-window popups or lost state checkpoints, exporting audited CSV/Excel telemetry logs every batch." data-t-zh="通宵无人值守运行零锁死冲突，随时创建 .daemon.stop 信号即可在当前任务或休眠间隙安全结束并输出 Excel 执行日志。" data-t-ar="تشغيل ليلي مستقر بدون تضارب أقفال مع سجلات Excel ومعدل استرداد ذاتي موثوق.">Runs multi-hour unattended workflows without dual-window popups or lost state checkpoints, exporting audited CSV/Excel telemetry logs every batch.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/resilient-browser-daemon/demo.gif" data-zoom-alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor — Animated Execution Walkthrough">
+                <img src="../assets/repos/resilient-browser-daemon/demo.gif" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>def cdp_alive(port: int = 9222, host: str = &quot;127.0.0.1&quot;, timeout: float = 1.5) -&gt; bool:
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">task_id / lane</td><td class="spec-code-cell">Text</td><td><span data-t-en="Unique job identifier &amp; balanced queue lane" data-t-zh="任务单号与轮转队列标记" data-t-ar="معرف المهمة والمسار">Unique job identifier &amp; balanced queue lane</span></td></tr><tr><td class="spec-code-cell">cdp_status / result</td><td class="spec-code-cell">Enum + Fill</td><td><span data-t-en="ONLINE / COMPLETED highlighted in green" data-t-zh="状态枚举与条件着色单元格" data-t-ar="الحالة مع التلوين الشرطي">ONLINE / COMPLETED highlighted in green</span></td></tr><tr><td class="spec-code-cell">history.json</td><td class="spec-code-cell">JSON State</td><td><span data-t-en="Idempotent checkpoint preventing duplicate runs" data-t-zh="断点续跑历史记录防重做" data-t-ar="سجل الحالة لمنع التكرار">Idempotent checkpoint preventing duplicate runs</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Win32 CREATE_BREAKAWAY_FROM_JOB automatically falls back to DETACHED_PROCESS when nested inside restricted job objects." data-t-zh="Win32 进程组标志支持在受限终端 Job 环境下自动降级回退，避免 OSError。" data-t-ar="تراجع تلقائي لعلميات فصل العمليات على Windows لتجنب الأخطاء.">Win32 CREATE_BREAKAWAY_FROM_JOB automatically falls back to DETACHED_PROCESS when nested inside restricted job objects.</div><div class="info-tile" data-t-en="Cross-platform lock automatically switches between msvcrt.locking (Windows) and fcntl.flock (Linux/macOS)." data-t-zh="锁管理器自动适配 Windows msvcrt 与 Linux/macOS fcntl。" data-t-ar="تبديل تلقائي لأقفال الملفات بين Windows و Linux/macOS.">Cross-platform lock automatically switches between msvcrt.locking (Windows) and fcntl.flock (Linux/macOS).</div><div class="info-tile" data-t-en="Lock handle always releases inside try/finally even if subprocess spawn raises an exception." data-t-zh="异常安全 finally 解锁，杜绝死锁残留。" data-t-ar="تحرير القفل دائماً ضمن كتلة finally حتى عند وقوع استثناء.">Lock handle always releases inside try/finally even if subprocess spawn raises an exception.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>resilient-browser-daemon — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">@contextlib.contextmanager
+def acquire_process_lock(lock_path: Path, timeout_sec: float = 5.0):
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fh = lock_path.open(&quot;a+&quot;, encoding=&quot;utf-8&quot;)
+    deadline = time.monotonic() + timeout_sec
+    acquired = False
     try:
-        with urllib.request.urlopen(f&quot;http://{host}:{port}/json/version&quot;, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode(&quot;utf-8&quot;))
-            return isinstance(data, dict) and (&quot;Browser&quot; in data or &quot;webSocketDebuggerUrl&quot; in data)
-    except Exception:
-        return False</code></pre>
+        while time.monotonic() &lt; deadline:
+            try:
+                if sys.platform == &quot;win32&quot;:
+                    import msvcrt; msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl; fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired = True; break
+            except OSError:
+                time.sleep(0.05)
+        if not acquired:
+            raise TimeoutError(f&quot;Lock timed out: {lock_path}&quot;)
+        yield
+    finally:
+        if acquired:
+            if sys.platform == &quot;win32&quot;:
+                import msvcrt; fh.seek(0); msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl; fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        fh.close()</code></pre>
+            </div>
+            <pre class="cli-box">python browser_daemon.py --state-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Mock HTTP server verifies cdp_alive() returns True on live /json/version and False on closed ports." data-t-zh="本地 Mock HTTP 服务验证 cdp_alive() 端口存活与断开识别。" data-t-ar="اختبار فحص CDP عبر خادم محلي.">Mock HTTP server verifies cdp_alive() returns True on live /json/version and False on closed ports.</div><div class="info-tile" data-t-en="Verifies acquire_process_lock() &amp; hardened Chrome launch flag construction." data-t-zh="验证文件并发锁与防双窗启动参数构建。" data-t-ar="اختبار القفل وبناء معاملات المتصفح.">Verifies acquire_process_lock() &amp; hardened Chrome launch flag construction.</div><div class="info-tile" data-t-en="Tests primary/secondary lane alternation and instant 0-round exit when .daemon.stop exists." data-t-zh="验证队列交替调度与 .daemon.stop 零轮次安全停机。" data-t-ar="اختبار تناوب المهام والإغلاق بملف الإشارة.">Tests primary/secondary lane alternation and instant 0-round exit when .daemon.stop exists.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="24/7 ERP / portal browser RPA workers running on Windows Server" data-t-zh="Windows 服务器 24 小时后台 RPA 填报与监控守护" data-t-ar="أتمتة RPA مستمرة على خوادم Windows">24/7 ERP / portal browser RPA workers running on Windows Server</div><div class="info-tile info-tile--usecase" data-t-en="Scheduled daily price/account health check workers sharing one Chromium profile" data-t-zh="多定时脚本共用同一登录态浏览器的防冲突调度器" data-t-ar="جدولة عدة مهام على ملف متصفح واحد">Scheduled daily price/account health check workers sharing one Chromium profile</div><div class="info-tile info-tile--usecase" data-t-en="Headless Playwright PDF-printing microservices needing memory-leak auto-recovery" data-t-zh="长运行 Playwright 渲染服务的自动探活与自愈重启壳" data-t-ar="إعادة تشغيل تلقائية لخدمات Playwright">Headless Playwright PDF-printing microservices needing memory-leak auto-recovery</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
@@ -130,11 +174,11 @@
         <div class="inquiry-grid">
           <label class="inquiry-field">
             <span data-i18n="lbl_output">Preferred Deliverable Format</span>
-            <select id="inq-output"><option value="Custom Python Daemon + Lock Wrapper">Custom Python Daemon + Lock Wrapper</option><option value="Daemon + Playwright/CDP Worker Script">Daemon + Playwright/CDP Worker Script</option><option value="Docker/Windows Task Scheduler Setup">Docker/Windows Task Scheduler Setup</option></select>
+            <select id="inq-output"><option value="Custom Python Daemon + Lock Wrapper">Custom Python Daemon + Lock Wrapper</option><option value="Daemon + Playwright/CDP Worker Script">Daemon + Playwright/CDP Worker Script</option><option value="Windows Service / Task Scheduler Setup">Windows Service / Task Scheduler Setup</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Target Browsers / Concurrency" data-t-zh="目标浏览器实例 / 并发规模" data-t-ar="عدد المتصفحات والتزامن">Target Browsers / Concurrency</span>
-            <input id="inq-volume" type="text" value="1–3 persistent Chrome/Edge CDP profiles on Windows/Linux" />
+            <span data-t-en="Target Browsers &amp; Concurrency" data-t-zh="目标浏览器数量与并发需求" data-t-ar="عدد المتصفحات والتزامن">Target Browsers &amp; Concurrency</span>
+            <input id="inq-volume" type="text" value="1–3 persistent Chromium CDP profiles (Windows / Linux)" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -143,8 +187,8 @@
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Required Attachments &amp; Workflow Specs" data-t-zh="必备附件说明与稳定性要求" data-t-ar="المرفقات المطلوبة ومتطلبات التشغيل">Required Attachments &amp; Workflow Specs</span>
-          <textarea id="inq-specs" rows="3">Please describe target OS, existing Playwright/CDP script flow, and attach sample task queue JSON or error logs.</textarea>
+          <span data-t-en="Required Reference Specs (OS, Login Flow, Logs)" data-t-zh="必备需求信息（操作系统、现有脚本流程或报错日志）" data-t-ar="المواصفات المطلوبة (النظام، تدفق العمل، السجلات)">Required Reference Specs (OS, Login Flow, Logs)</span>
+          <textarea id="inq-specs" rows="3">Share your target OS, existing Playwright/Selenium script outline, and crash/concurrency issues to resolve.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -168,22 +212,36 @@
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">resilient-browser-daemon</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/resilient-browser-daemon" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Request Scope & Quote ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Chromium CDP</span><span class="stack-tag">msvcrt / fcntl</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

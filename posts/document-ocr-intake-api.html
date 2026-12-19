@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service | Raymond Hu</title>
-  <meta name="description" content="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.">
+  <meta name="description" content="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID checksum validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,69 +54,99 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="FastAPI OCR" data-t-zh="后端 API" data-t-ar="خادم FastAPI">FastAPI OCR</span>
-              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="FastAPI OCR" data-t-zh="后端 API" data-t-ar="خادم FastAPI">FastAPI OCR</span> <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span></div>
             <h1 data-t-en="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service" data-t-zh="FastAPI 文档结构化 OCR 接入、四字段去重与合规审计服务" data-t-ar="خدمة FastAPI لاستقبال مستندات OCR والتحقق ومنع التكرار">FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service</h1>
-            <p class="post-lead" data-t-en="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export." data-t-zh="包含 1280px 自适应降采样、18 位证件号 Mod 11-2 校验码验证、4 字段 SQLite 幂等去重、每日频次限流与 hmac Bearer + CIDR 鉴权。" data-t-ar="نقطة نهاية FastAPI آمنة مع فحص Mod 11-2 وتقليص الصور وتصدير Excel.">Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.</p>
+            <p class="post-lead" data-t-en="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID checksum validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export." data-t-zh="文档入库 API 骨架：EXIF 摆正与 1280px 自适应降采样、18 位证件号 Mod 11-2 校验码验证、4 字段 SQLite 去重、每日频次限流与 hmac Bearer + CIDR 鉴权。" data-t-ar="نقطة نهاية FastAPI آمنة مع فحص Mod 11-2 وتقليص الصور وتصدير Excel.">Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID checksum validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">1280px Cap</div><div class="benchmark-label" data-t-en="Fast CPU OCR sizing" data-t-zh="自适应降采样提速推理" data-t-ar="تقليص ذكي لسرعة OCR">Fast CPU OCR sizing</div></div><div class="benchmark-tile"><div class="benchmark-val">Mod 11-2</div><div class="benchmark-label" data-t-en="ISO 7064 ID check digit" data-t-zh="18 位证件号严格验算" data-t-ar="فحص رقم الهوية رياضياً">ISO 7064 ID check digit</div></div><div class="benchmark-tile"><div class="benchmark-val">HMAC + CIDR</div><div class="benchmark-label" data-t-en="Constant-time API auth" data-t-zh="恒定时间鉴权与网段限制" data-t-ar="توثيق وحماية الشبكة">Constant-time API auth</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/document-ocr-intake-api/preview.png" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/document-ocr-intake-api/demo.gif" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Uploading 12MP phone photos directly to CPU OCR workers causes timeouts, while duplicate webhook retries and single-digit OCR misreads silently corrupt filing databases." data-t-zh="高分辨率原图直传易把 CPU OCR 服务拖到超时，重复提交会在数据库堆出脏数据，且 18 位证件号识别错一位如果直接入库，后续对账极难排查。" data-t-ar="الصور كبيرة الحجم تبطئ المعالجة، وإعادة الإرسال وأخطاء الأرقام تتلف قاعدة البيانات.">Uploading 12MP phone photos directly to CPU OCR workers causes timeouts, while duplicate webhook retries and single-digit OCR misreads silently corrupt filing databases.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/document-ocr-intake-api/preview.png" data-zoom-alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service — Interface Overview">
+                <img src="../assets/repos/document-ocr-intake-api/preview.png" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Authenticated Request &amp; Image Prep" data-t-zh="1. 鉴权接入与图片预处理" data-t-ar="1. التوثيق وتجهيز الصورة">1. Authenticated Request &amp; Image Prep</h3><p data-t-en="Validates Bearer token + CIDR IP, decodes base64/bytes with EXIF transpose, and downscales max dimension to 1280px." data-t-zh="验证 Bearer 令牌与白名单 IP，对 base64/原图按 EXIF 摆正并自适应缩放至 1280px 以内。" data-t-ar="فحص التصريح وتصحيح اتجاه EXIF وتقليص الحجم إلى 1280px.">Validates Bearer token + CIDR IP, decodes base64/bytes with EXIF transpose, and downscales max dimension to 1280px.</p><pre class="stage-sample">POST /api/v1/intake/parse (Authorization: Bearer ***) | 2000x1000 -&gt; 1280x640 PNG</pre></div><div class="stage-card"><h3 data-t-en="2. Field Parse, Checksum &amp; Dedup Key" data-t-zh="2. 字段提取、校验码与去重键" data-t-ar="2. الاستخلاص والفحص ومنع التكرار">2. Field Parse, Checksum &amp; Dedup Key</h3><p data-t-en="Parses reg_no/type/date/category, validates 18-char Mod 11-2 check digit, and computes deterministic 4-field key." data-t-zh="正则提取文号、文种、日期与类别，检验 Mod 11-2 校验位，合成唯一复合去重键。" data-t-ar="فحص خانة التحقق وتوليد المفتاح الرباعي الفريد.">Parses reg_no/type/date/category, validates 18-char Mod 11-2 check digit, and computes deterministic 4-field key.</p><pre class="stage-sample">dedup_key = &#x27;TM-2026-88**|Acceptance Notice|2026-12-10|Class-09&#x27; | Mod11-2=True</pre></div><div class="stage-card"><h3 data-t-en="3. Idempotent SQLite &amp; Audit Excel" data-t-zh="3. SQLite 幂等入库与台账导出" data-t-ar="3. الحفظ وتصدير Excel">3. Idempotent SQLite &amp; Audit Excel</h3><p data-t-en="First hit inserts CREATED; repeated hits update within daily_limit or return rate_limited, then export intake_ledger.xlsx." data-t-zh="首次入库返回 created，同一天重复推送在限流内幂等更新，超限保护返回 rate_limited，并导出 Excel 台账。" data-t-ar="إدراج السجل أو تحديثه وفق الحد اليومي وتصدير intake_ledger.xlsx.">First hit inserts CREATED; repeated hits update within daily_limit or return rate_limited, then export intake_ledger.xlsx.</p><pre class="stage-sample">3 submissions -&gt; 2 unique DB rows (TM-2026-88** updated, 3rd rate_limited at limit=1)</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="FastAPI router verifies Bearer tokens via hmac.compare_digest and optional CIDR allowlists, EXIF-transposes and downscales images to 1280px, extracts structured fields + checks Mod 11-2 checksums, then upserts SQLite by composite key with per-item daily hit caps." data-t-zh="FastAPI 层执行恒定时间 Bearer 与 CIDR IP 校验；图像管线自动转正并限制最长边为 1280px；解析后验证 18 位检验码，经 4 字段复合键写入 SQLite 并记录单日频次防止刷爆。" data-t-ar="توثيق عبر HMAC و CIDR، ضبط حجم الصور، التحقق الرياضي، ثم التحديث الذكي في SQLite.">FastAPI router verifies Bearer tokens via hmac.compare_digest and optional CIDR allowlists, EXIF-transposes and downscales images to 1280px, extracts structured fields + checks Mod 11-2 checksums, then upserts SQLite by composite key with per-item daily hit caps.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">max_dim</td><td class="spec-code-cell">1280px</td><td><span data-t-en="Longest side cap preserving OCR accuracy while slashing latency" data-t-zh="保留识别率的同时大幅降低 CPU 推理耗时的尺寸上限" data-t-ar="الحد الأقصى للأبعاد لتسريع OCR">Longest side cap preserving OCR accuracy while slashing latency</span></td></tr><tr><td class="spec-code-cell">daily_limit</td><td class="spec-code-cell">5</td><td><span data-t-en="Maximum daily updates permitted per dedup_key" data-t-zh="单条文书每日允许重复更新的最高次数保护" data-t-ar="الحد اليومي للتحديث لكل سجل">Maximum daily updates permitted per dedup_key</span></td></tr><tr><td class="spec-code-cell">INTAKE_API_TOKEN</td><td class="spec-code-cell">env var</td><td><span data-t-en="Compared via constant-time hmac.compare_digest" data-t-zh="服务端环境变量令牌，防止时序攻击" data-t-ar="مفتاح الحماية في البيئة">Compared via constant-time hmac.compare_digest</span></td></tr><tr><td class="spec-code-cell">INTAKE_IP_CIDRS</td><td class="spec-code-cell">env var</td><td><span data-t-en="Optional comma-separated CIDR network allowlist" data-t-zh="可选的 CIDR 网段白名单限制" data-t-ar="قائمة شبكات CIDR المسموحة">Optional comma-separated CIDR network allowlist</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="High-resolution mobile scans stall OCR workers while duplicate submissions and 1-digit ID OCR typos corrupt compliance ledgers." data-t-zh="超高清原图阻塞 CPU OCR 推理，重复上传与身份证/税号末位识别误差直接污染台账。" data-t-ar="الصور الضخمة تبطئ المعالجة كما أن تكرار الرفع وأخطاء الأرقام تفسد السجلات.">High-resolution mobile scans stall OCR workers while duplicate submissions and 1-digit ID OCR typos corrupt compliance ledgers.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="FastAPI APIRouter guarded by constant-time hmac Bearer &amp; CIDR allowlists, EXIF downscale, Mod 11-2 validator, and SQLite composite-key upsert." data-t-zh="FastAPI 路由整合恒定时间鉴权与网段白名单，前端限高宽压缩后经由 4 字段复合唯一键幂等落库。" data-t-ar="واجهة FastAPI محمية مع التحقق الرياضي وإدارة قاعدة بيانات SQLite.">FastAPI APIRouter guarded by constant-time hmac Bearer &amp; CIDR allowlists, EXIF downscale, Mod 11-2 validator, and SQLite composite-key upsert.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Verified via FastAPI TestClient across auth rejection, Mod 11-2 validation, rate limits, and styled Excel ledger generation." data-t-zh="完整通过 TestClient 鉴权、校验、日限流与 Excel 台账导出全链路测试。" data-t-ar="مختبرة بالكامل عبر TestClient للأمان ومنع التكرار وتصدير Excel.">Verified via FastAPI TestClient across auth rejection, Mod 11-2 validation, rate limits, and styled Excel ledger generation.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="All API auth failures (401/403), duplicate upserts, daily rate limits, and Excel ledger generation verified automatically in FastAPI TestClient." data-t-zh="鉴权拦截、重复幂等更新、日限流拦截与审计 Excel 导出均通过 TestClient 全自动化验证。" data-t-ar="التحقق الكامل من الحماية ومنع التكرار وتقارير Excel عبر اختبارات TestClient.">All API auth failures (401/403), duplicate upserts, daily rate limits, and Excel ledger generation verified automatically in FastAPI TestClient.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/document-ocr-intake-api/demo.gif" data-zoom-alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service — Animated Execution Walkthrough">
+                <img src="../assets/repos/document-ocr-intake-api/demo.gif" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>def make_dedup_key(rec: dict[str, Any]) -&gt; str:
-    doc_no = str(rec.get(&quot;reg_no&quot;) or rec.get(&quot;doc_no&quot;) or &quot;&quot;).strip()
-    doc_type = str(rec.get(&quot;doc_type&quot;) or &quot;&quot;).strip()
-    issue_date = str(rec.get(&quot;issue_date&quot;) or &quot;&quot;).strip()
-    category = str(rec.get(&quot;category&quot;) or &quot;&quot;).strip()
-    return f&quot;{doc_no}|{doc_type}|{issue_date}|{category}&quot;</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">dedup_key</td><td class="spec-code-cell">UNIQUE Text</td><td><span data-t-en="reg_no|doc_type|issue_date|category" data-t-zh="四字段复合唯一索引" data-t-ar="فهرس فريد من 4 حقول">reg_no|doc_type|issue_date|category</span></td></tr><tr><td class="spec-code-cell">id_checksum_valid</td><td class="spec-code-cell">Bool / Int</td><td><span data-t-en="ISO 7064 Mod 11-2 verification result" data-t-zh="证件号校验码真伪标识" data-t-ar="نتيجة فحص خانة التدقيق">ISO 7064 Mod 11-2 verification result</span></td></tr><tr><td class="spec-code-cell">daily_hits / hit_date</td><td class="spec-code-cell">Int / ISO</td><td><span data-t-en="Per-item rate limiter counter resetting daily" data-t-zh="按自然日重置的单条频次计数器" data-t-ar="عداد الطلبات اليومي لكل سجل">Per-item rate limiter counter resetting daily</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Uses hmac.compare_digest() for token validation to eliminate timing side-channels." data-t-zh="使用 hmac.compare_digest 对比令牌，规避时序泄露风险。" data-t-ar="استخدام مقارنة ثابتة الزمن لتوكن المصادقة.">Uses hmac.compare_digest() for token validation to eliminate timing side-channels.</div><div class="info-tile" data-t-en="Closes SQLite connections cleanly via contextlib.closing() avoiding Windows file-lock errors." data-t-zh="使用 contextlib.closing 确保 Windows 下数据库文件锁即时释放。" data-t-ar="إغلاق اتصالات SQLite بأمان لتفادي قفل الملفات.">Closes SQLite connections cleanly via contextlib.closing() avoiding Windows file-lock errors.</div><div class="info-tile" data-t-en="Pluggable OCREngine protocol allows dropping in RapidOCR, PaddleOCR, or Tesseract cleanly." data-t-zh="抽象 OCREngine 协议，可无缝替换 RapidOCR / PaddleOCR / Tesseract 引擎。" data-t-ar="تصميم قابل للتبديل لدعم RapidOCR أو Tesseract بسهولة.">Pluggable OCREngine protocol allows dropping in RapidOCR, PaddleOCR, or Tesseract cleanly.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>document-ocr-intake-api — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">@router.post(&quot;/parse&quot;)
+def parse_and_ingest(body: IntakePayload, request: Request, authorization: str | None = Header(default=None)):
+    _verify_bearer_and_ip(authorization, request.client.host if request.client else None)
+    parsed = parse_document_fields(body.raw_text)
+    result = upsert_intake_record(DEFAULT_DB, parsed)
+    return {
+        &quot;code&quot;: &quot;0000&quot;,
+        &quot;dedup_key&quot;: make_dedup_key(parsed),
+        &quot;ingest_status&quot;: result[&quot;status&quot;],
+        &quot;record&quot;: parsed,
+    }</code></pre>
+            </div>
+            <pre class="cli-box">python ocr_intake.py --output-dir out
+uvicorn api_server:app --reload</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies ISO 7064 Mod 11-2 valid checksum acceptance and corrupted digit rejection." data-t-zh="校验合法 18 位 Mod 11-2 编码通过与篡改末位拒绝。" data-t-ar="اختبار خوارزمية التدقيق Mod 11-2.">Verifies ISO 7064 Mod 11-2 valid checksum acceptance and corrupted digit rejection.</div><div class="info-tile" data-t-en="Tests base64 EXIF image downscaling to 1280px longest edge." data-t-zh="测试 base64 超大图自适应缩放至 1280px。" data-t-ar="اختبار تصغير الصور مع الحفاظ على EXIF.">Tests base64 EXIF image downscaling to 1280px longest edge.</div><div class="info-tile" data-t-en="Uses FastAPI TestClient to assert 401 unauthorized rejection, 200 created, daily rate_limited guard, and .xlsx creation." data-t-zh="FastAPI TestClient 实测 401 鉴权拦截、200 建档、日限流触发与 Excel 产出。" data-t-ar="اختبارات TestClient للحماية والحد اليومي و Excel.">Uses FastAPI TestClient to assert 401 unauthorized rejection, 200 created, daily rate_limited guard, and .xlsx creation.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Trademark, patent, or legal notice docketing ingestion webhook + deduplication backend" data-t-zh="知产官文、法务回执与工商档案自动入库查重后端服务" data-t-ar="نظام أرشفة الإشعارات الرسمية ومنع تكرارها">Trademark, patent, or legal notice docketing ingestion webhook + deduplication backend</div><div class="info-tile info-tile--usecase" data-t-en="KYC / onboarding ID card + business license verification API with masked audit logs" data-t-zh="KYC 营业执照与证件识别校验合规 API" data-t-ar="واجهة برمجة للتحقق من الوثائق والهوية">KYC / onboarding ID card + business license verification API with masked audit logs</div><div class="info-tile info-tile--usecase" data-t-en="Internal ERP expense receipt intake server throttling duplicate mobile uploads" data-t-zh="企业报销单据手机拍照接口服务（防重复报销拦截）" data-t-ar="خادم استقبال فواتير المصروفات ومنع تكرارها">Internal ERP expense receipt intake server throttling duplicate mobile uploads</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
@@ -129,11 +159,11 @@
         <div class="inquiry-grid">
           <label class="inquiry-field">
             <span data-i18n="lbl_output">Preferred Deliverable Format</span>
-            <select id="inq-output"><option value="FastAPI Microservice + Docker/SQLite">FastAPI Microservice + Docker/SQLite</option><option value="FastAPI Router + RapidOCR/ONNX Adapter">FastAPI Router + RapidOCR/ONNX Adapter</option><option value="Full Intake API + Excel Audit Exporter">Full Intake API + Excel Audit Exporter</option></select>
+            <select id="inq-output"><option value="FastAPI Microservice + SQLite">FastAPI Microservice + SQLite</option><option value="FastAPI + RapidOCR/ONNX Adapter">FastAPI + RapidOCR/ONNX Adapter</option><option value="Full Intake API + Excel Audit Exporter">Full Intake API + Excel Audit Exporter</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Daily Volume &amp; OCR Engine Preference" data-t-zh="日均单量与部署环境要求" data-t-ar="حجم الطلبات اليومي وبيئة الاستضافة">Daily Volume &amp; OCR Engine Preference</span>
-            <input id="inq-volume" type="text" value="500–5,000 docs/day on Linux VPS or local server" />
+            <span data-t-en="Daily Volume &amp; Hosting Target" data-t-zh="日均文档量与部署环境" data-t-ar="حجم الطلبات اليومي وبيئة التشغيل">Daily Volume &amp; Hosting Target</span>
+            <input id="inq-volume" type="text" value="500–5,000 docs/day on Linux VPS / Docker" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -142,8 +172,8 @@
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Required Attachments &amp; Schema Notes" data-t-zh="必备附件（样例字段/接口规范）" data-t-ar="المرفقات المطلوبة ومخطط البيانات">Required Attachments &amp; Schema Notes</span>
-          <textarea id="inq-specs" rows="3">Please attach 1–2 redacted sample document templates, target JSON fields, and authentication/IP whitelist rules.</textarea>
+          <span data-t-en="Reference Materials (Document Templates &amp; JSON Schema)" data-t-zh="请附参考资料（样本文书结构、JSON 字段要求与鉴权规范）" data-t-ar="المواد المرجعية (نماذج المستندات وهيكلة JSON)">Reference Materials (Document Templates &amp; JSON Schema)</span>
+          <textarea id="inq-specs" rows="3">Attach 1–2 redacted document templates + target database fields and IP/Bearer security requirements.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -167,22 +197,36 @@
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">document-ocr-intake-api</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/document-ocr-intake-api" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Request Scope & Quote ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">SQLite</span><span class="stack-tag">Pillow</span><span class="stack-tag">ISO 7064 Mod 11-2</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

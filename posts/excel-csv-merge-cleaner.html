@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench | Raymond Hu</title>
-  <meta name="description" content="Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside.">
+  <meta name="description" content="Merges split regional exports into one clean workbook, repairs UTF-8 encoding &amp; mixed currency strings, normalizes ISO dates, builds an Audit Summary sheet, and embeds a live CSV diff lab.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -55,66 +55,89 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Excel Lab" data-t-zh="可交互清洗台" data-t-ar="مختبر Excel التفاعلي">Interactive Excel Lab</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Excel Lab" data-t-zh="可交互清洗台" data-t-ar="مختبر Excel التفاعلي">Interactive Excel Lab</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench" data-t-zh="多表 CSV/Excel 合并去重、乱码修复与实时 Diff 实验室" data-t-ar="دمج وتنظيف ملفات CSV و Excel مع مختبر مقارنة تفاعلي">Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench</h1>
-            <p class="post-lead" data-t-en="Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside." data-t-zh="把几十份格式各异的分部报表合并为 1 份防乱码成品工作簿，统一日期与美元数值并生成 Audit Summary 页签；下方可直接上传本地 CSV 在线体验！" data-t-ar="دمج الملفات المتفرقة وإصلاح الترميز والعملات والتواريخ مع تجربة محلية مباشرة داخل الصفحة.">Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside.</p>
+            <p class="post-lead" data-t-en="Merges split regional exports into one clean workbook, repairs UTF-8 encoding &amp; mixed currency strings, normalizes ISO dates, builds an Audit Summary sheet, and embeds a live CSV diff lab." data-t-zh="将数十份脏乱分部 CSV/XLSX 一键合为防乱码成品总表，统一日期与美元格式并附带 Audit Summary 稽核页签；下方支持上传本地 CSV 实时测试！" data-t-ar="دمج الملفات المتفرقة وإصلاح الترميز والعملات والتواريخ مع تجربة محلية مباشرة أدناه.">Merges split regional exports into one clean workbook, repairs UTF-8 encoding &amp; mixed currency strings, normalizes ISO dates, builds an Audit Summary sheet, and embeds a live CSV diff lab.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">4 hrs → 12s</div><div class="benchmark-label" data-t-en="Multi-file merge speed" data-t-zh="多文件合并耗时骤降" data-t-ar="تسريع دمج الملفات">Multi-file merge speed</div></div><div class="benchmark-tile"><div class="benchmark-val">ISO Dates</div><div class="benchmark-label" data-t-en="Mixed US/EU date fix" data-t-zh="欧美混杂日期自动归一" data-t-ar="توحيد التواريخ لـ ISO">Mixed US/EU date fix</div></div><div class="benchmark-tile"><div class="benchmark-val">Audit Tab</div><div class="benchmark-label" data-t-en="Summary metrics sheet" data-t-zh="内置数据清洗审计汇总页" data-t-ar="ورقة ملخص التدقيق">Summary metrics sheet</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/excel-csv-merge-cleaner/preview.png" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/excel-csv-merge-cleaner/demo.gif" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Combining monthly exports from regional offices chokes desktop Excel: inconsistent names (&#x27;  jo** D** &#x27;), mixed US/EU dates, currency text (&#x27;USD 1,450&#x27;), blank spacer rows, and duplicate leads." data-t-zh="合并各个区域或月份导出的几十份表格极易让 Excel 卡死，且存在首尾空格、大小写混杂、美式/欧式日期混合、空行坏行（--- / ERR）与重复客户记录。" data-t-ar="دمج ملفات الفروع يبطئ Excel ويترك فراغات وتواريخ غير متسقة وعملات مختلطة وتكرارات.">Combining monthly exports from regional offices chokes desktop Excel: inconsistent names (&#x27;  jo** D** &#x27;), mixed US/EU dates, currency text (&#x27;USD 1,450&#x27;), blank spacer rows, and duplicate leads.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/excel-csv-merge-cleaner/preview.png" data-zoom-alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench — Interface Overview">
+                <img src="../assets/repos/excel-csv-merge-cleaner/preview.png" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Broken Regional CSV Rows" data-t-zh="1. 杂乱分表与坏行输入" data-t-ar="1. صفوف CSV غير منظمة">1. Broken Regional CSV Rows</h3><p data-t-en="Contains whitespace, mixed dates (&#x27;12/3/26&#x27; vs &#x27;03-24-2026&#x27;), &#x27;USD 1,450.00&#x27;, and &#x27;ERR&#x27; rows." data-t-zh="含前后空格、混杂日期格式、带货币前缀文本与空/错误行。" data-t-ar="يحتوي على مسافات وتواريخ مختلطة وأسطر تالفة.">Contains whitespace, mixed dates (&#x27;12/3/26&#x27; vs &#x27;03-24-2026&#x27;), &#x27;USD 1,450.00&#x27;, and &#x27;ERR&#x27; rows.</p><pre class="stage-sample">&#x27;  jo** D** &#x27;, jo**@ac**.co, 12/3/26, &#x27;$1,200 &#x27; | &#x27;N/A&#x27;, &#x27;&#x27;, &#x27;ERR&#x27;</pre></div><div class="stage-card"><h3 data-t-en="2. Deterministic Cleaning Rules" data-t-zh="2. 规范化清洗与去重处理" data-t-ar="2. قواعد التنظيف المحددة">2. Deterministic Cleaning Rules</h3><p data-t-en="Drops 2 corrupt rows, title-cases names, normalizes dates -&gt; 2026-03-12, and removes duplicate emails." data-t-zh="剔除 2 条坏行，规范大小写与 ISO 日期，按邮箱+日期精准去重。" data-t-ar="حذف التالف، توحيد الأسماء والتواريخ وإزالة التكرار.">Drops 2 corrupt rows, title-cases names, normalizes dates -&gt; 2026-03-12, and removes duplicate emails.</p><pre class="stage-sample">Dropped=2 corrupt | Normalized=&#x27;Jo** D**&#x27;, &#x27;2026-03-12&#x27;, 1200.00 | Dropped 1 dupe</pre></div><div class="stage-card"><h3 data-t-en="3. Audited Master Workbook" data-t-zh="3. 主表 + Audit Summary 交付件" data-t-ar="3. ملف Excel النهائي وورقة التدقيق">3. Audited Master Workbook</h3><p data-t-en="Outputs cleaned_master.xlsx (Cleaned Data + Audit Summary) alongside utf-8-sig CSV." data-t-zh="产出带格式主表与审计汇总页签的 cleaned_master.xlsx 及防乱码 CSV。" data-t-ar="ملف cleaned_master.xlsx كامل مع CSV آمن.">Outputs cleaned_master.xlsx (Cleaned Data + Audit Summary) alongside utf-8-sig CSV.</p><pre class="stage-sample">cleaned_master.xlsx -&gt; 5 verified rows + Audit Summary (Raw: 8 | Dropped: 2 | Dupes: 1)</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Loads directory CSV/XLSX streams, drops empty/error sentinels, title-cases entities, parses mixed date formats into ISO YYYY-MM-DD, casts currencies to numeric floats, deduplicates on composite keys, and adds an Audit Summary worksheet." data-t-zh="批量扫描目录下全部表格 → 剔除坏行空行 → 实体名称标准化 → 多格式日期解析与金额数值化 → 复合键去重 → 输出主表与审计总结双页签工作簿。" data-t-ar="قراءة الملفات، حذف الأسطر التالفة، توحيد الأسماء والتواريخ والأرقام، إزالة التكرار وتوليد ورقة التدقيق.">Loads directory CSV/XLSX streams, drops empty/error sentinels, title-cases entities, parses mixed date formats into ISO YYYY-MM-DD, casts currencies to numeric floats, deduplicates on composite keys, and adds an Audit Summary worksheet.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">encoding</td><td class="spec-code-cell">utf-8-sig</td><td><span data-t-en="Reads legacy UTF-8/CP1252 safely and exports BOM CSV" data-t-zh="自动兼容多编码读取并统一导出防乱码 BOM" data-t-ar="معالجة الترميز بأمان">Reads legacy UTF-8/CP1252 safely and exports BOM CSV</span></td></tr><tr><td class="spec-code-cell">subset</td><td class="spec-code-cell">[&#x27;email&#x27;, &#x27;date&#x27;]</td><td><span data-t-en="Composite deduplication columns" data-t-zh="合并去重联合判定键" data-t-ar="أعمدة منع التكرار">Composite deduplication columns</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Merging dozens of monthly CSVs crashes Excel while leading zeroes, mixed currency symbols ($1,200 vs USD 850), and duplicate rows break pivot tables." data-t-zh="几十万行分散报表合并让 Excel 卡死，各种货币写法与乱码符号还会毁掉透视表统计。" data-t-ar="دمج عشرات الملفات يسبب بطء Excel وتلف الأرقام والترميز عند اختلاف التنسيقات.">Merging dozens of monthly CSVs crashes Excel while leading zeroes, mixed currency symbols ($1,200 vs USD 850), and duplicate rows break pivot tables.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Schema normalizer -&gt; whitespace/title-case cleaner -&gt; ISO date + currency parser -&gt; composite dedup -&gt; styled openpyxl workbook + Audit Summary." data-t-zh="全链路可开关 Pandas 规则流水线 + utf-8-sig 防乱码导出 + 自动审计汇总页签。" data-t-ar="معالجة قواعد التنظيف وإخراج Excel بترميز BOM وورقة تدقيق شاملة.">Schema normalizer -&gt; whitespace/title-case cleaner -&gt; ISO date + currency parser -&gt; composite dedup -&gt; styled openpyxl workbook + Audit Summary.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Cuts 4-hour manual Excel merges to ~12 seconds; upload a local CSV in the interactive diff workbench below to test live." data-t-zh="将 4 小时手工合表压缩至 12 秒内完成；下方工作台支持直接导入你的本地 CSV 查看 Diff 与自动生成 Pandas 代码。" data-t-ar="تقليص 4 ساعات عمل يدوي إلى 12 ثانية مع إمكانية اختبار ملف CSV محلياً أدناه.">Cuts 4-hour manual Excel merges to ~12 seconds; upload a local CSV in the interactive diff workbench below to test live.</p>
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Repeatable pipeline turning messy spreadsheets into pivot-ready Excel masters—try toggling live rules or uploading your own CSV below." data-t-zh="可重复运行的一键合表管线；下方内置实时交互台，可直接开关清洗规则或上传你的本地 CSV 查看前后 Diff 与生成脚本。" data-t-ar="أتمتة كاملة مع مختبر تفاعلي أدناه لتجربة قواعد التنظيف ورفع ملف CSV محلي.">Repeatable pipeline turning messy spreadsheets into pivot-ready Excel masters—try toggling live rules or uploading your own CSV below.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/excel-csv-merge-cleaner/demo.gif" data-zoom-alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench — Animated Execution Walkthrough">
+                <img src="../assets/repos/excel-csv-merge-cleaner/demo.gif" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">Sheet 1: Cleaned Data</td><td class="spec-code-cell">Frozen Table</td><td><span data-t-en="Title-cased, ISO-dated, deduplicated master rows" data-t-zh="去重标准化后的主数据总表" data-t-ar="البيانات الموحدة المنظفة">Title-cased, ISO-dated, deduplicated master rows</span></td></tr><tr><td class="spec-code-cell">Sheet 2: Audit Summary</td><td class="spec-code-cell">Metrics Tab</td><td><span data-t-en="Counts of raw rows, corrupt drops, and duplicates removed" data-t-zh="原始行数、坏行剔除与去重统计报告" data-t-ar="إحصائيات التنظيف">Counts of raw rows, corrupt drops, and duplicates removed</span></td></tr></tbody>
+              </table>
             </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Explicitly isolates and counts dropped corrupt rows inside Audit Summary rather than silently losing data." data-t-zh="所有被剔除的空行与异常行数量全部记录进 Audit Summary 页签供审计。" data-t-ar="تسجيل عدد الصفوف المحذوفة في ورقة التدقيق.">Explicitly isolates and counts dropped corrupt rows inside Audit Summary rather than silently losing data.</div><div class="info-tile" data-t-en="Formats amount cells with Excel $#,##0.00 numeric types so formulas work immediately." data-t-zh="数字货币字段写入真正浮点类型，直接支持透视表求和。" data-t-ar="تنسيق المبالغ كأرقام فعلية لـ Excel.">Formats amount cells with Excel $#,##0.00 numeric types so formulas work immediately.</div></div>
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>df[&quot;date&quot;] = df[&quot;date&quot;].apply(to_iso_date)
-df[&quot;amount_usd&quot;] = df[&quot;amount&quot;].astype(str).str.replace(r&quot;[^0-9.]&quot;, &quot;&quot;, regex=True).astype(float)
-df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date&quot;], keep=&quot;first&quot;)</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>excel-csv-merge-cleaner — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">df = pd.concat(frames, ignore_index=True)
+df = df[~df[&quot;customer&quot;].astype(str).str.strip().isin([&quot;&quot;, &quot;N/A&quot;, &quot;---&quot;, &quot;ERR&quot;])]
+df[&quot;customer&quot;] = df[&quot;customer&quot;].astype(str).str.strip().str.title()
+df[&quot;date_iso&quot;] = df[&quot;date&quot;].apply(normalize_date_to_iso)
+df[&quot;amount_usd&quot;] = df[&quot;amount&quot;].apply(parse_numeric_currency)
+df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date_iso&quot;], keep=&quot;first&quot;)</code></pre>
+            </div>
+            <pre class="cli-box">python clean_spreadsheets.py --input-dir sample_data
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies corrupt row removal, date/currency normalization, email deduplication, and 2-sheet .xlsx export." data-t-zh="测试坏行清理、日期货币归一、去重及双页签 Excel 生成。" data-t-ar="اختبار التنظيف الكامل وإنتاج ورقتي Excel.">Verifies corrupt row removal, date/currency normalization, email deduplication, and 2-sheet .xlsx export.</div></div>
           </section>
 
-          <section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2><section class="section demo-section demo-excel-theme" id="demo-excel">
+          <section class="post-section"><h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2><section class="section demo-section demo-excel-theme" id="demo-excel">
       <div class="container">
         <header class="demo-header reveal-item">
           <div>
@@ -261,6 +284,11 @@ df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date&quot;], keep=&quot
         </div>
       </div>
     </section></section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Consolidating weekly multi-branch POS / sales CSV exports into executive dashboards" data-t-zh="多门店/多平台销售周报自动汇总与清洗脚本" data-t-ar="دمج مبيعات الفروع في لوحة قيادة">Consolidating weekly multi-branch POS / sales CSV exports into executive dashboards</div><div class="info-tile info-tile--usecase" data-t-en="HubSpot / Salesforce CRM lead-list hygiene (phone, domain, title-case &amp; dedup)" data-t-zh="HubSpot / Salesforce 客户线索池导入前批量清洗去重" data-t-ar="تنظيف قوائم العملاء قبل الاستيراد لـ CRM">HubSpot / Salesforce CRM lead-list hygiene (phone, domain, title-case &amp; dedup)</div><div class="info-tile info-tile--usecase" data-t-en="Survey / HR / payroll multi-sheet workbook standardization &amp; validation" data-t-zh="问卷/人事/薪资多表格汇总与异常值稽核导出" data-t-ar="توحيد جداول الاستبيانات والموارد البشرية">Survey / HR / payroll multi-sheet workbook standardization &amp; validation</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -276,8 +304,8 @@ df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date&quot;], keep=&quot
             <select id="inq-output"><option value="Formatted Master Excel (.xlsx)">Formatted Master Excel (.xlsx)</option><option value="UTF-8-SIG Cleaned CSV + Audit Summary">UTF-8-SIG Cleaned CSV + Audit Summary</option><option value="Cleaned Data + Reusable Pandas Script">Cleaned Data + Reusable Pandas Script</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Files Count / Total Rows" data-t-zh="待合并文件数 / 总行数" data-t-ar="عدد الملفات وإجمالي الصفوف">Files Count / Total Rows</span>
-            <input id="inq-volume" type="text" value="Free 20-row cleaned preview from 1–2 messy spreadsheets" />
+            <span data-t-en="Files Count &amp; Estimated Rows" data-t-zh="表格文件数与总行数" data-t-ar="عدد الملفات والصفوف">Files Count &amp; Estimated Rows</span>
+            <input id="inq-volume" type="text" value="Free 20-row cleaned preview from 1–2 messy files" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -286,8 +314,8 @@ df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date&quot;], keep=&quot
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Attach Sample Spreadsheets &amp; Cleaning Rules in Email" data-t-zh="请随邮件附上 1–2 份脱敏表格样例并写明清洗规则" data-t-ar="أرفق 1-2 ملف عينة مع قواعد التنظيف المطلوبة">Attach Sample Spreadsheets &amp; Cleaning Rules in Email</span>
-          <textarea id="inq-specs" rows="3">Attach 1–2 sample CSV/XLSX files + required dedup keys, date format, currency normalization, and target columns.</textarea>
+          <span data-t-en="Attach 1–2 Sample Spreadsheets &amp; Cleaning Rules in Email" data-t-zh="请随邮件附上 1–2 份脱敏表格样例并写明去重与清洗要求" data-t-ar="أرفق 1-2 ملف عينة مع قواعد التنظيف">Attach 1–2 Sample Spreadsheets &amp; Cleaning Rules in Email</span>
+          <textarea id="inq-specs" rows="3">Attach 1–2 sample CSV/XLSX files + required dedup keys, date format, currency rules, and output schema.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -311,22 +339,36 @@ df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date&quot;], keep=&quot
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">excel-csv-merge-cleaner</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/excel-csv-merge-cleaner" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">pandas</span><span class="stack-tag">openpyxl</span><span class="stack-tag">UTF-8 BOM</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

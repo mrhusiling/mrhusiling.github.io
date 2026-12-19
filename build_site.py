@@ -1,4 +1,4 @@
-"""Static site generator for Raymond Hu's Trilingual Blog Portfolio (index.html + 14 standalone posts).
+"""Static site generator for Raymond Hu's Trilingual Portfolio (2-column index + 14 deep case pages).
 
 Run:
     python build_site.py
@@ -21,7 +21,7 @@ def _esc(s: str) -> str:
     return html.escape(str(s), quote=True)
 
 
-def _trilingual_span(t_dict: dict[str, str], tag: str = "span", cls: str = "") -> str:
+def _trilingual(t_dict: dict[str, str], tag: str = "span", cls: str = "") -> str:
     cls_attr = f' class="{cls}"' if cls else ""
     return (
         f'<{tag}{cls_attr} '
@@ -79,7 +79,7 @@ def render_header(prefix: str = "") -> str:
 def render_footer() -> str:
     return f"""  <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:{EMAIL}">{EMAIL}</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
@@ -100,16 +100,17 @@ def render_index_html() -> str:
         )
         lab_badge = ""
         if post.get("interactive_lab") or post.get("has_video"):
-            txt = "Video + Pipeline" if post.get("has_video") else "Interactive Lab Inside"
-            zh_txt = "含 MP4 成片演示" if post.get("has_video") else "内置交互体验"
+            txt = "Video + Pipeline" if post.get("has_video") else "Interactive Lab"
+            zh_txt = "含 MP4 演示" if post.get("has_video") else "内置交互体验"
             ar_txt = "يتضمن فيديو MP4" if post.get("has_video") else "مختبر تفاعلي"
             lab_badge = f'<span class="badge-pill badge-interactive" data-t-en="{txt}" data-t-zh="{zh_txt}" data-t-ar="{ar_txt}">{txt}</span>'
 
-        cat_pill = f'<span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="{_esc(post["badge_en"])}" data-t-zh="{_esc(post["badge_zh"])}" data-t-ar="{_esc(post["badge_ar"])}">{_esc(post["badge_en"])}</span>'
+        cat_pill = _trilingual(post["badge"], tag="span", cls="badge-pill")
+        cat_pill = cat_pill.replace('class="badge-pill"', 'class="badge-pill" style="background:#F1F5F9;color:#334155;"')
         stack_html = "".join(f'<span class="stack-tag">{_esc(s)}</span>' for s in post["stack"][:4])
         post_href = f"./posts/{slug}.html"
 
-        cards_html.append(f"""        <article class="masonry-card" data-cat="{post["category"]}">
+        cards_html.append(f"""        <article class="case-card-item" data-cat="{post["category"]}">
           <a class="card-thumb-link" href="{post_href}" data-post-link>
             <img src="assets/repos/{slug}/preview.png" alt="{_esc(post["title"]["en"])}" loading="lazy" width="1280" height="820">
           </a>
@@ -119,11 +120,11 @@ def render_index_html() -> str:
               {mode_badge}
               {lab_badge}
             </div>
-            <h2><a href="{post_href}" data-post-link>{_trilingual_span(post["title"])}</a></h2>
-            {_trilingual_span(post["excerpt"], tag="p", cls="card-excerpt")}
+            <h2><a href="{post_href}" data-post-link>{_trilingual(post["title"])}</a></h2>
+            {_trilingual(post["excerpt"], tag="p", cls="card-excerpt")}
             <div class="card-stack">{stack_html}</div>
             <div class="card-footer">
-              <a class="read-more-link" href="{post_href}" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="{post_href}" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="{post["repo_url"]}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
@@ -134,8 +135,8 @@ def render_index_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raymond Hu | Python Automation, Vision AI &amp; Data Engineering Blog</title>
-  <meta name="description" content="Trilingual engineering case study blog by Raymond Hu: 14 open-source Python automation repositories, real NDA-masked UI walkthroughs, and interactive labs.">
+  <title>Raymond Hu | Python Automation, AI Vision &amp; Data Engineering</title>
+  <meta name="description" content="Production Python automation case studies, real UI walkthroughs, and open-source starters by Raymond Hu.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="blog.css">
@@ -147,28 +148,26 @@ def render_index_html() -> str:
   <main>
     <section class="blog-hero">
       <div class="blog-hero-inner">
-        <p class="eyebrow" data-i18n="hero_eyebrow">PYTHON AUTOMATION, AI VISION &amp; DATA ENGINEERING BLOG</p>
-        <h1 data-i18n="hero_title">Production Automation Case Studies, Real UI Walkthroughs &amp; Open-Source Starters</h1>
-        <p data-i18n="hero_sub">14 tested repositories &amp; interactive labs — ordered newest first. All client identifiers are NDA-masked (**). Inspect any workflow or reach out directly at mr.husiling@gmail.com.</p>
+        <h1 class="hero-main-title" data-i18n="hero_title">PYTHON AUTOMATION, AI VISION &amp; DATA ENGINEERING</h1>
+        <p class="hero-sub-lead" data-i18n="hero_sub">Production Automation Case Studies, Real UI Walkthroughs &amp; Open-Source Starters</p>
         <div class="blog-hero-meta">
-          <span class="meta-chip">14 Tested Repos • CI Passing</span>
-          <span class="meta-chip">NDA Masked (**)</span>
+          <span class="meta-chip" data-i18n="chip_ci">Tested Repositories • CI Passing</span>
           <a class="meta-chip" href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
         </div>
       </div>
     </section>
 
-    <section class="feed-section" aria-label="Case study feed">
+    <section class="feed-section" aria-label="Case study catalog">
       <div class="feed-toolbar">
         <div class="filter-pills" role="group" aria-label="Filter case studies">
-          <button type="button" class="cat-pill" data-cat-filter="all" aria-pressed="true" data-i18n="cat_all">All Cases (14)</button>
-          <button type="button" class="cat-pill" data-cat-filter="data_scraping" aria-pressed="false" data-i18n="cat_data">Data, PDF &amp; Scraping (8)</button>
-          <button type="button" class="cat-pill" data-cat-filter="vision_stem" aria-pressed="false" data-i18n="cat_vision">Vision, OCR &amp; STEM (3)</button>
-          <button type="button" class="cat-pill" data-cat-filter="infra_media" aria-pressed="false" data-i18n="cat_infra">API, Media &amp; Daemon (3)</button>
+          <button type="button" class="cat-pill" data-cat-filter="all" aria-pressed="true" data-i18n="cat_all">All Cases</button>
+          <button type="button" class="cat-pill" data-cat-filter="data_scraping" aria-pressed="false" data-i18n="cat_data">Data, PDF &amp; Scraping</button>
+          <button type="button" class="cat-pill" data-cat-filter="vision_stem" aria-pressed="false" data-i18n="cat_vision">Vision, OCR &amp; STEM</button>
+          <button type="button" class="cat-pill" data-cat-filter="infra_media" aria-pressed="false" data-i18n="cat_infra">API, Media &amp; Daemon</button>
         </div>
       </div>
 
-      <div class="masonry-grid" id="masonry-grid">
+      <div class="cards-grid" id="cards-grid">
 {chr(10).join(cards_html)}
       </div>
     </section>
@@ -185,43 +184,47 @@ def render_embedded_lab(post: dict) -> str:
     if not lab:
         return ""
     if lab == "pdf":
-        return f'<section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2>{WORKBENCHES["demo-pdf"]}</section>'
+        return f'<section class="post-section"><h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>{WORKBENCHES["demo-pdf"]}</section>'
     if lab == "scraper":
-        return f'<section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2>{WORKBENCHES["demo-scraper"]}</section>'
+        return f'<section class="post-section"><h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>{WORKBENCHES["demo-scraper"]}</section>'
     if lab == "excel":
-        return f'<section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2>{WORKBENCHES["demo-excel"]}</section>'
+        return f'<section class="post-section"><h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>{WORKBENCHES["demo-excel"]}</section>'
     if lab == "whitener":
-        return """<section class="mini-lab-panel">
-          <h2 data-i18n="sec_lab">Interactive Browser Lab</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-            <label style="font-size:0.85rem;">Upload Diagram <input id="mini-whitener-file" type="file" accept="image/*" /></label>
-            <label style="font-size:0.85rem;">White Point (<span id="mini-wp-val">205</span>) <input id="mini-wp" type="range" min="145" max="245" value="205" /></label>
-            <label style="font-size:0.85rem;">Contrast (<span id="mini-ct-val">1.35</span>) <input id="mini-ct" type="range" min="1.0" max="2.4" step="0.05" value="1.35" /></label>
-          </div>
-          <div class="mini-lab-grid">
-            <div><div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">BEFORE (SHADOWED SCAN)</div><canvas id="mini-whitener-before" width="520" height="320"></canvas></div>
-            <div><div style="font-size:0.78rem;color:#6EE7B7;margin-bottom:6px;">AFTER (#FFFFFF PRINTABLE)</div><canvas id="mini-whitener-after" width="520" height="320"></canvas></div>
+        return """<section class="post-section">
+          <h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>
+          <div class="mini-lab-panel">
+            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+              <label style="font-size:0.85rem;">Upload Diagram <input id="mini-whitener-file" type="file" accept="image/*" /></label>
+              <label style="font-size:0.85rem;">White Point (<span id="mini-wp-val">205</span>) <input id="mini-wp" type="range" min="145" max="245" value="205" /></label>
+              <label style="font-size:0.85rem;">Contrast (<span id="mini-ct-val">1.35</span>) <input id="mini-ct" type="range" min="1.0" max="2.4" step="0.05" value="1.35" /></label>
+            </div>
+            <div class="mini-lab-grid">
+              <div><div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">BEFORE (SHADOWED SCAN)</div><canvas id="mini-whitener-before" width="520" height="320"></canvas></div>
+              <div><div style="font-size:0.78rem;color:#6EE7B7;margin-bottom:6px;">AFTER (#FFFFFF PRINTABLE)</div><canvas id="mini-whitener-after" width="520" height="320"></canvas></div>
+            </div>
           </div>
         </section>"""
     if lab == "katex":
-        return """<section class="mini-lab-panel">
-          <h2 data-i18n="sec_lab">Interactive Browser Lab</h2>
-          <div class="mini-lab-grid">
-            <div>
-              <div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">RAW MESSY OCR / LATEX INPUT (EDIT LIVE)</div>
-              <textarea id="mini-katex-raw">Roots of 𝑥^2 - 5𝑥 + 6 = 0 when $a < b$
+        return """<section class="post-section">
+          <h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>
+          <div class="mini-lab-panel">
+            <div class="mini-lab-grid">
+              <div>
+                <div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">RAW MESSY OCR / LATEX INPUT (EDIT LIVE)</div>
+                <textarea id="mini-katex-raw">Roots of 𝑥^2 - 5𝑥 + 6 = 0 when $a < b$
 \\ce{2H2 + O2 -> 2H2O} at 25° | △ABC with AB ⊥ CD</textarea>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div><div style="font-size:0.78rem;color:#DDD6FE;margin-bottom:4px;">TOKEN-ISOLATED KATEX OUTPUT</div><pre id="mini-katex-safe" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
-              <div><div style="font-size:0.78rem;color:#34D399;margin-bottom:4px;">EXCEL PLAIN UNICODE EXPORT</div><pre id="mini-katex-unicode" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div><div style="font-size:0.78rem;color:#DDD6FE;margin-bottom:4px;">TOKEN-ISOLATED KATEX OUTPUT</div><pre id="mini-katex-safe" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
+                <div><div style="font-size:0.78rem;color:#34D399;margin-bottom:4px;">EXCEL PLAIN UNICODE EXPORT</div><pre id="mini-katex-unicode" style="background:#020617;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:0.82rem;margin:0;"></pre></div>
+              </div>
             </div>
           </div>
         </section>"""
     return ""
 
 
-def render_bottom_form(post: dict) -> str:
+def render_bottom_form(post: dict) -> tuple[str, str]:
     mode = post["form_mode"]
     is_sample = mode == "free_sample"
     sec_cls = "bottom-inquiry-section--sample" if is_sample else "bottom-inquiry-section--quote"
@@ -232,7 +235,7 @@ def render_bottom_form(post: dict) -> str:
     cfg = post["form_config"]
     options_html = "".join(f'<option value="{_esc(o)}">{_esc(o)}</option>' for o in cfg["outputs"])
 
-    return f"""    <section class="bottom-inquiry-section {sec_cls}" id="inquiry-box">
+    html_block = f"""    <section class="bottom-inquiry-section {sec_cls}" id="inquiry-box">
       <h2 data-i18n="{title_key}">{"Request a Free Sample Preview" if is_sample else "Project Scope Assessment & Quote"}</h2>
       <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="{sub_key}"></p>
 
@@ -245,7 +248,7 @@ def render_bottom_form(post: dict) -> str:
             <select id="inq-output">{options_html}</select>
           </label>
           <label class="inquiry-field">
-            {_trilingual_span(cfg["volume_label"])}
+            {_trilingual(cfg["volume_label"])}
             <input id="inq-volume" type="text" value="{_esc(cfg["volume_default"])}" />
           </label>
           <label class="inquiry-field">
@@ -255,7 +258,7 @@ def render_bottom_form(post: dict) -> str:
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          {_trilingual_span(cfg["specs_label"])}
+          {_trilingual(cfg["specs_label"])}
           <textarea id="inq-specs" rows="3">{_esc(cfg["specs_default"])}</textarea>
         </label>
 
@@ -271,7 +274,8 @@ def render_bottom_form(post: dict) -> str:
         </div>
         <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
       </form>
-    </section>""", jump_key
+    </section>"""
+    return html_block, jump_key
 
 
 def render_post_html(post: dict) -> str:
@@ -282,17 +286,39 @@ def render_post_html(post: dict) -> str:
         if is_sample
         else '<span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>'
     )
-    video_tab = (
-        '<button type="button" class="media-tab-btn" data-media-target="video" aria-pressed="false" data-i18n="tab_video">Rendered MP4 Sample</button>'
-        if post.get("has_video")
-        else ""
-    )
-    video_panel = (
-        f'<div data-media-panel="video" hidden><video controls playsinline muted preload="metadata" poster="../assets/repos/{slug}/preview.png"><source src="../assets/repos/{slug}/demo_clip.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>'
-        if post.get("has_video")
-        else ""
-    )
+    badge_cat = _trilingual(post["badge"], tag="span", cls="badge-pill").replace('class="badge-pill"', 'class="badge-pill" style="background:#F1F5F9;color:#334155;"')
     stack_html = "".join(f'<span class="stack-tag">{_esc(s)}</span>' for s in post["stack"])
+
+    benchmarks_html = "".join(
+        f'<div class="benchmark-tile"><div class="benchmark-val">{_esc(b["val"])}</div>{_trilingual(b["label"], tag="div", cls="benchmark-label")}</div>'
+        for b in post["benchmarks"]
+    )
+
+    stages_html = "".join(
+        f'<div class="stage-card">{_trilingual(st["stage"], tag="h3")}{_trilingual(st["detail"], tag="p")}<pre class="stage-sample">{_esc(st["sample"])}</pre></div>'
+        for st in post["pipeline_stages"]
+    )
+
+    params_rows = "".join(
+        f'<tr><td class="spec-code-cell">{_esc(pm["name"])}</td><td class="spec-code-cell">{_esc(pm["default"])}</td><td>{_trilingual(pm["desc"])}</td></tr>'
+        for pm in post["params"]
+    )
+
+    schema_rows = "".join(
+        f'<tr><td class="spec-code-cell">{_esc(sc["field"])}</td><td class="spec-code-cell">{_esc(sc["fmt"])}</td><td>{_trilingual(sc["note"])}</td></tr>'
+        for sc in post["schema"]
+    )
+
+    safeguards_html = "".join(_trilingual(sg, tag="div", cls="info-tile") for sg in post["safeguards"])
+    tests_html = "".join(_trilingual(ts, tag="div", cls="info-tile") for ts in post["tests"])
+    usecases_html = "".join(_trilingual(uc, tag="div", cls="info-tile info-tile--usecase") for uc in post["similar_use_cases"])
+
+    video_html = (
+        f'<div class="video-embed-box"><video controls playsinline muted preload="metadata" poster="../assets/repos/{slug}/preview.png"><source src="../assets/repos/{slug}/demo_clip.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>'
+        if post.get("has_video")
+        else ""
+    )
+
     embedded_lab = render_embedded_lab(post)
     bottom_form_html, jump_key = render_bottom_form(post)
     needs_app_js = post.get("interactive_lab") in ("pdf", "scraper", "excel")
@@ -314,64 +340,88 @@ def render_post_html(post: dict) -> str:
 {render_header("../")}
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="{_esc(post["badge_en"])}" data-t-zh="{_esc(post["badge_zh"])}" data-t-ar="{_esc(post["badge_ar"])}">{_esc(post["badge_en"])}</span>
-              {mode_badge}
-            </div>
-            {_trilingual_span(post["title"], tag="h1")}
-            {_trilingual_span(post["excerpt"], tag="p", cls="post-lead")}
+            <div class="card-badges">{badge_cat} {mode_badge}</div>
+            {_trilingual(post["title"], tag="h1")}
+            {_trilingual(post["excerpt"], tag="p", cls="post-lead")}
+            <div class="benchmarks-strip">{benchmarks_html}</div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                {video_tab}
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/{slug}/preview.png" alt="{_esc(post["title"]["en"])} preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/{slug}/demo.gif" alt="{_esc(post["title"]["en"])} animation" loading="lazy">
-                </div>
-                {video_panel}
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            {_trilingual(post["challenge"], tag="p")}
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/{slug}/preview.png" data-zoom-alt="{_esc(post["title"]["en"])} — Interface Overview">
+                <img src="../assets/repos/{slug}/preview.png" alt="{_esc(post["title"]["en"])} preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid">{stages_html}</div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            {_trilingual(post["architecture"], tag="p")}
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody>{params_rows}</tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                {_trilingual_span(post["challenge"], tag="p")}
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                {_trilingual_span(post["architecture"], tag="p")}
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                {_trilingual_span(post["result"], tag="p")}
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            {_trilingual(post["result"], tag="p")}
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/{slug}/demo.gif" data-zoom-alt="{_esc(post["title"]["en"])} — Animated Execution Walkthrough">
+                <img src="../assets/repos/{slug}/demo.gif" alt="{_esc(post["title"]["en"])} animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            {video_html}
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>{_esc(post["code"])}</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody>{schema_rows}</tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid">{safeguards_html}</div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>{_esc(slug)} — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">{_esc(post["code"])}</code></pre>
+            </div>
+            <pre class="cli-box">{_esc(post["cli_cmd"])}</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid">{tests_html}</div>
           </section>
 
           {embedded_lab}
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid">{usecases_html}</div>
+          </section>
         </article>
 
         {bottom_form_html}
@@ -383,18 +433,32 @@ def render_post_html(post: dict) -> str:
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">{_esc(slug)}</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="{post["repo_url"]}" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="{jump_key}">{"Jump to Free Sample Brief ↓" if is_sample else "Jump to Scope & Quote ↓"}</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="{jump_key}">{"Request Free Sample ↓" if is_sample else "Request Scope & Quote ↓"}</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack">{stack_html}</div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         </div>
       </aside>
     </div>
   </main>
+
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
 
 {render_footer()}
 </body>
@@ -408,7 +472,7 @@ def main() -> None:
     (ROOT / "index.html").write_text(render_index_html(), encoding="utf-8")
     for post in POSTS:
         (posts_dir / f"{post['slug']}.html").write_text(render_post_html(post), encoding="utf-8")
-    print(f"[BUILD OK] index.html + {len(POSTS)} standalone post pages generated.")
+    print(f"[BUILD OK] index.html + {len(POSTS)} detailed standalone pages generated.")
 
 
 if __name__ == "__main__":

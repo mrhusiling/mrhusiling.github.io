@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper | Raymond Hu</title>
-  <meta name="description" content="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely.">
+  <meta name="description" content="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, preserves fine strokes with MORPH_BLACKHAT, stretches paper background to pure #FFFFFF, and parses Vision box_2d safely.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,78 +54,107 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive OpenCV Lab" data-t-zh="可交互 OpenCV 漂白" data-t-ar="مختبر OpenCV التفاعلي">Interactive OpenCV Lab</span>
-              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive OpenCV Lab" data-t-zh="可交互 OpenCV 漂白" data-t-ar="مختبر OpenCV التفاعلي">Interactive OpenCV Lab</span> <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span></div>
             <h1 data-t-en="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper" data-t-zh="OpenCV 文档与工程配图光照漂白及 box_2d 裁剪实验室" data-t-ar="مختبر تبييض إضاءة المخططات والوثائق عبر OpenCV">OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper</h1>
-            <p class="post-lead" data-t-en="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely." data-t-zh="通过形态学闭运算光照除法彻底抹除斜射阴影，结合黑帽算子加深细小线条与文字，导出 95%+ 纯白 #FFFFFF 打印级线稿，并内置下方实时 Canvas 滑块对比。" data-t-ar="إزالة الظلال عبر قسمة الإضاءة المورفولوجية للوصول إلى خلفية #FFFFFF نقية مع مختبر تفاعلي مباشر.">Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely.</p>
+            <p class="post-lead" data-t-en="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, preserves fine strokes with MORPH_BLACKHAT, stretches paper background to pure #FFFFFF, and parses Vision box_2d safely." data-t-zh="通过形态学闭运算光照除法抹除手机斜射阴影与纸底发灰，结合黑帽算子保留细小标注线条，还原 95%+ 纯白 #FFFFFF 打印图并安全裁剪 box_2d 区域。" data-t-ar="إزالة الظلال عبر قسمة الإضاءة المورفولوجية للوصول إلى خلفية #FFFFFF نقية مع مختبر تفاعلي.">Neutralizes diagonal shadows via MORPH_CLOSE illumination division, preserves fine strokes with MORPH_BLACKHAT, stretches paper background to pure #FFFFFF, and parses Vision box_2d safely.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">194 → 255</div><div class="benchmark-label" data-t-en="Paper background luma" data-t-zh="纸底亮度拉伸至纯白" data-t-ar="تبييض سطوع الخلفية">Paper background luma</div></div><div class="benchmark-tile"><div class="benchmark-val">96.8%</div><div class="benchmark-label" data-t-en="Pure #FFFFFF coverage" data-t-zh="成片纯白背景占比" data-t-ar="نسبة البياض النقي">Pure #FFFFFF coverage</div></div><div class="benchmark-tile"><div class="benchmark-val">box_2d Safe</div><div class="benchmark-label" data-t-en="0–1000 Vision grounding crop" data-t-zh="视觉大模型坐标防越界裁剪" data-t-ar="قص إحداثيات آمن">0–1000 Vision grounding crop</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/document-diagram-whitener-lab/preview.png" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/document-diagram-whitener-lab/demo.gif" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Simple global thresholding ruins photos taken under uneven desk lamps: either shaded corners turn black or thin ink lines vanish on bright areas." data-t-zh="普通全局二值化面对桌面台灯斜射阴影必然翻车——暗处阴影变成大片黑块，亮处细线条却被漂没掉；同时打印还会疯狂费墨。" data-t-ar="العتبة الثابتة تفشل مع الإضاءة غير المتساوية: إما أن تسود الزوايا أو تختفي الخطوط الدقيقة.">Simple global thresholding ruins photos taken under uneven desk lamps: either shaded corners turn black or thin ink lines vanish on bright areas.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/document-diagram-whitener-lab/preview.png" data-zoom-alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper — Interface Overview">
+                <img src="../assets/repos/document-diagram-whitener-lab/preview.png" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Shadowed Photo + Grounding JSON" data-t-zh="1. 阴影原图与视觉定位输出" data-t-ar="1. صورة مظللة وإحداثيات">1. Shadowed Photo + Grounding JSON</h3><p data-t-en="720x480 diagram carries a diagonal gradient (194.2 background luma) and fenced Vision grounding box_2d." data-t-zh="原图受灯光倾斜影响，80 分位底色亮度仅 194.2，附带大模型 markdown 围栏框坐标。" data-t-ar="خلفية رمادية بدرجة سطوع 194.2 وإحداثيات box_2d غير منقحة.">720x480 diagram carries a diagonal gradient (194.2 background luma) and fenced Vision grounding box_2d.</p><pre class="stage-sample">Before 80th-pct Luma = 194.2 | Raw: ```json {&quot;box_2d&quot;: [-12, 92, 895, 1020]} ```</pre></div><div class="stage-card"><h3 data-t-en="2. Illumination Division + Blackhat" data-t-zh="2. 光照除法与黑帽笔画保护" data-t-ar="2. قسمة الإضاءة وتعزيز الخطوط">2. Illumination Division + Blackhat</h3><p data-t-en="Background illumination map divides out shadows evenly while 15x15 blackhat clamps ink pixels &lt;= 150." data-t-zh="光照除法彻底消除阴影梯度，同时 15x15 黑帽算子将细文字/几何线像素锁定在深色区不失真。" data-t-ar="إزالة التدرج الظلي مع حماية الحبر الداكن.">Background illumination map divides out shadows evenly while 15x15 blackhat clamps ink pixels &lt;= 150.</p><pre class="stage-sample">divided = (gray / bg_illum) * 255 | box_2d clamped -&gt; [0, 92, 895, 1000]</pre></div><div class="stage-card"><h3 data-t-en="3. Pure #FFFFFF PNG + Audit Excel" data-t-zh="3. 纯白打印 PNG 与质检 Excel" data-t-ar="3. صورة #FFFFFF وتقرير Excel">3. Pure #FFFFFF PNG + Audit Excel</h3><p data-t-en="Outputs print-ready grayscale-preserved PNG (96.8% #FFFFFF) and logs before/after metrics to whitening_audit.xlsx." data-t-zh="导出保留抗锯齿灰度的纯白打印图（96.8% 像素 ≥250）并生成前后指标对比工作簿。" data-t-ar="إنتاج صورة صافية بنسبة 96.8% بياض مع سجل whitening_audit.xlsx.">Outputs print-ready grayscale-preserved PNG (96.8% #FFFFFF) and logs before/after metrics to whitening_audit.xlsx.</p><pre class="stage-sample">After 80th-pct Luma = 255.0 (96.8% #FFFFFF) | Status = Print-Ready</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Applies 3x3 medianBlur fiber denoise, estimates smooth local illumination with 31x31 elliptical MORPH_CLOSE + 45x45 GaussianBlur, divides foreground by background, extracts fine stroke mask with 15x15 MORPH_BLACKHAT, and stretches the 80th-percentile paper floor to pure #FFFFFF." data-t-zh="3x3 中值滤除纸纹噪点 → 31x31 椭圆闭运算 + 45x45 高斯估计局部光场 → 前景除以背景拉平阴影 → 15x15 黑帽保护细线笔画 → 80 分位白场自适应拉伸输出纯白 PNG。" data-t-ar="إزالة تشويش الورق، تقدير خريطة الإضاءة وقسمتها، تعزيز الخطوط بـ BLACKHAT، ثم سحب الخلفية للأبيض النقي.">Applies 3x3 medianBlur fiber denoise, estimates smooth local illumination with 31x31 elliptical MORPH_CLOSE + 45x45 GaussianBlur, divides foreground by background, extracts fine stroke mask with 15x15 MORPH_BLACKHAT, and stretches the 80th-percentile paper floor to pure #FFFFFF.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">white_point</td><td class="spec-code-cell">220</td><td><span data-t-en="Adaptive upper white-floor cutoff coupled with 80th-percentile sampling" data-t-zh="结合 80 分位采样动态下探的纯白门限阈值" data-t-ar="نقطة البياض التكيفية">Adaptive upper white-floor cutoff coupled with 80th-percentile sampling</span></td></tr><tr><td class="spec-code-cell">contrast</td><td class="spec-code-cell">1.3</td><td><span data-t-en="Power gamma curve strengthening faded pencil/printer ink" data-t-zh="加深淡墨迹与铅笔线条的伽马对比曲线" data-t-ar="منحنى التباين للخطوط الباهتة">Power gamma curve strengthening faded pencil/printer ink</span></td></tr><tr><td class="spec-code-cell">stroke_deepen</td><td class="spec-code-cell">1.2</td><td><span data-t-en="MORPH_BLACKHAT weight preserving sub-pixel diagram ticks" data-t-zh="黑帽算子细笔画增强权重" data-t-ar="وزن تعزيز الخطوط الدقيقة">MORPH_BLACKHAT weight preserving sub-pixel diagram ticks</span></td></tr><tr><td class="spec-code-cell">preserve_gray</td><td class="spec-code-cell">True</td><td><span data-t-en="Anti-aliased smooth print gray vs hard binary threshold" data-t-zh="开启保留抗锯齿灰度平滑度，关闭则输出纯黑白二值" data-t-ar="الحفاظ على تنعيم الحواف الرمادية">Anti-aliased smooth print gray vs hard binary threshold</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Phone photos of worksheets and technical diagrams suffer from dark lamp shadows that turn printed copies grey and smear fine labels." data-t-zh="手机翻拍配图带有的大面积底灰与灯光阴影，直接打印既费墨又让细小标注模糊不清。" data-t-ar="الصور الملتقطة بالهاتف تحمل ظلال إضاءة تجعل الطباعة داكنة وتطمس التفاصيل.">Phone photos of worksheets and technical diagrams suffer from dark lamp shadows that turn printed copies grey and smear fine labels.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="medianBlur denoise -&gt; 31x31 elliptical MORPH_CLOSE + Gaussian illumination map -&gt; division -&gt; 15x15 MORPH_BLACKHAT ink preservation -&gt; 80th-percentile white-point stretch." data-t-zh="中值降噪 → 31x31 椭圆闭运算估计背景光场 → 光照除法归一化 → 15x15 黑帽保笔画 → 80 分位白场自适应拉伸至纯白。" data-t-ar="تقدير خريطة الإضاءة وقسمتها مع الحفاظ على الخطوط الدقيقة عبر MORPH_BLACKHAT.">medianBlur denoise -&gt; 31x31 elliptical MORPH_CLOSE + Gaussian illumination map -&gt; division -&gt; 15x15 MORPH_BLACKHAT ink preservation -&gt; 80th-percentile white-point stretch.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Turns shaded 194-luma paper floors into 96.8% pure #FFFFFF print-ready PNGs; test the live Canvas whitener directly inside this post." data-t-zh="灰暗纸底（亮度 194）一键洗净为 96.8% 纯白（255）打印成片，下方可直接拖动体验实时漂白对比。" data-t-ar="تحويل الخلفيات الرمادية إلى 96.8% أبيض نقي #FFFFFF مع أداة تجربة مباشرة أدناه.">Turns shaded 194-luma paper floors into 96.8% pure #FFFFFF print-ready PNGs; test the live Canvas whitener directly inside this post.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Consistently produces toner-saving pure-white print deliverables with deep legible ink lines, audited via whitening_audit.xlsx and testable live below." data-t-zh="批量产出省墨清晰、白底黑字的出版级配图，每张处理前后亮度自动记入审计 Excel；下方可上传图片实时拖动滑块体验。" data-t-ar="نتائج جاهزة للطباعة بنقاء كامل مع تقرير تدقيق ومختبر تفاعلي مباشر أدناه.">Consistently produces toner-saving pure-white print deliverables with deep legible ink lines, audited via whitening_audit.xlsx and testable live below.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/document-diagram-whitener-lab/demo.gif" data-zoom-alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper — Animated Execution Walkthrough">
+                <img src="../assets/repos/document-diagram-whitener-lab/demo.gif" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>bg = cv2.morphologyEx(clean_gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">*_whitened.png</td><td class="spec-code-cell">Lossless PNG</td><td><span data-t-en="Pure #FFFFFF print-ready diagram output" data-t-zh="背景纯白可用于直接印刷排版的 PNG" data-t-ar="صورة PNG جاهزة للطباعة">Pure #FFFFFF print-ready diagram output</span></td></tr><tr><td class="spec-code-cell">before / after_bg_luma</td><td class="spec-code-cell">Float (0.0)</td><td><span data-t-en="Quantified 80th-percentile background brightness shift" data-t-zh="处理前后纸底亮度量化对比" data-t-ar="مقياس السطوع قبل وبعد">Quantified 80th-percentile background brightness shift</span></td></tr><tr><td class="spec-code-cell">pure_white_pct</td><td class="spec-code-cell">0.0%</td><td><span data-t-en="Percentage of canvas achieving &gt;=250 white floor" data-t-zh="达到纯白背景标准的画布百分比" data-t-ar="نسبة المساحة البيضاء النقية">Percentage of canvas achieving &gt;=250 white floor</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Adaptive white_point clamps to (80th_percentile - 5) on darker sheets so shadowed paper never turns grey." data-t-zh="自适应白场会根据纸底实际 80 分位亮度动态调整，防止偏暗照片洗不白。" data-t-ar="ضبط نقطة البياض تلقائياً حسب سطوع الورقة الفعلي.">Adaptive white_point clamps to (80th_percentile - 5) on darker sheets so shadowed paper never turns grey.</div><div class="info-tile" data-t-en="parse_bounding_box_safe() validates [0..1000] bounds and rejects inverted boxes (ymax &lt;= ymin) cleanly." data-t-zh="box_2d 解析器自动钳位越界坐标并拦截退化倒置框。" data-t-ar="تقييد إحداثيات box_2d ورفض الصناديق المعكوسة.">parse_bounding_box_safe() validates [0..1000] bounds and rejects inverted boxes (ymax &lt;= ymin) cleanly.</div><div class="info-tile" data-t-en="Applies ImageOps.exif_transpose() prior to NumPy conversion so rotated phone scans process upright." data-t-zh="转 NumPy 前先做 EXIF 摆正，保证手机竖拍横向不出错。" data-t-ar="تطبيق exif_transpose قبل المعالجة.">Applies ImageOps.exif_transpose() prior to NumPy conversion so rotated phone scans process upright.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>document-diagram-whitener-lab — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block"># Illumination division + Blackhat stroke deepening + 80th percentile white stretch
+bg = cv2.morphologyEx(clean_gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
 bg = cv2.GaussianBlur(bg, (45, 45), 0)
 divided = np.clip((gray.astype(np.float32) / np.maximum(bg.astype(np.float32), 1.0)) * 255.0, 0, 255)
-blackhat = cv2.morphologyEx(clean_gray, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15))).astype(np.float32)</code></pre>
+blackhat = cv2.morphologyEx(clean_gray, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15))).astype(np.float32)
+detail = cv2.bilateralFilter(np.clip(divided - blackhat * (stroke_deepen * 0.45), 0, 255).astype(np.uint8), 5, 25, 25)</code></pre>
+            </div>
+            <pre class="cli-box">python diagram_whitener.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Generates synthetic diagonal-shadowed diagram and asserts after_bg_luma &gt;= 250 while strokes stay &lt; 100." data-t-zh="用合成斜射阴影图验证背景亮度被拉至 &gt;=250 且线条依然深黑 &lt;100。" data-t-ar="التحقق من تبييض الخلفية مع بقاء الخطوط داكنة.">Generates synthetic diagonal-shadowed diagram and asserts after_bg_luma &gt;= 250 while strokes stay &lt; 100.</div><div class="info-tile" data-t-en="Tests parse_bounding_box_safe() on markdown fences, out-of-range [-12..1045] clamping, and inverted boxes." data-t-zh="测试安全框解析器对围栏格式、负数/超界钳位与非法框过滤。" data-t-ar="اختبار محلل إحداثيات box_2d.">Tests parse_bounding_box_safe() on markdown fences, out-of-range [-12..1045] clamping, and inverted boxes.</div><div class="info-tile" data-t-en="Verifies normalized crop_normalized_box() dimensions &amp; elastic padding." data-t-zh="验证归一化安全裁切输出尺寸准确。" data-t-ar="اختبار دقة القص النسبي.">Verifies normalized crop_normalized_box() dimensions &amp; elastic padding.</div></div>
           </section>
 
-          <section class="mini-lab-panel">
-          <h2 data-i18n="sec_lab">Interactive Browser Lab</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-            <label style="font-size:0.85rem;">Upload Diagram <input id="mini-whitener-file" type="file" accept="image/*" /></label>
-            <label style="font-size:0.85rem;">White Point (<span id="mini-wp-val">205</span>) <input id="mini-wp" type="range" min="145" max="245" value="205" /></label>
-            <label style="font-size:0.85rem;">Contrast (<span id="mini-ct-val">1.35</span>) <input id="mini-ct" type="range" min="1.0" max="2.4" step="0.05" value="1.35" /></label>
-          </div>
-          <div class="mini-lab-grid">
-            <div><div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">BEFORE (SHADOWED SCAN)</div><canvas id="mini-whitener-before" width="520" height="320"></canvas></div>
-            <div><div style="font-size:0.78rem;color:#6EE7B7;margin-bottom:6px;">AFTER (#FFFFFF PRINTABLE)</div><canvas id="mini-whitener-after" width="520" height="320"></canvas></div>
+          <section class="post-section">
+          <h2 class="post-section-title" data-i18n="sec_lab">Interactive Browser Playground</h2>
+          <div class="mini-lab-panel">
+            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+              <label style="font-size:0.85rem;">Upload Diagram <input id="mini-whitener-file" type="file" accept="image/*" /></label>
+              <label style="font-size:0.85rem;">White Point (<span id="mini-wp-val">205</span>) <input id="mini-wp" type="range" min="145" max="245" value="205" /></label>
+              <label style="font-size:0.85rem;">Contrast (<span id="mini-ct-val">1.35</span>) <input id="mini-ct" type="range" min="1.0" max="2.4" step="0.05" value="1.35" /></label>
+            </div>
+            <div class="mini-lab-grid">
+              <div><div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">BEFORE (SHADOWED SCAN)</div><canvas id="mini-whitener-before" width="520" height="320"></canvas></div>
+              <div><div style="font-size:0.78rem;color:#6EE7B7;margin-bottom:6px;">AFTER (#FFFFFF PRINTABLE)</div><canvas id="mini-whitener-after" width="520" height="320"></canvas></div>
+            </div>
           </div>
         </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Exam worksheet &amp; textbook diagram cleaning pipelines for EdTech print-on-demand platforms" data-t-zh="教育科技试卷、教辅插图批量去阴影漂白印刷流水线" data-t-ar="تنظيف رسومات أوراق العمل والكتب التعليمية">Exam worksheet &amp; textbook diagram cleaning pipelines for EdTech print-on-demand platforms</div><div class="info-tile info-tile--usecase" data-t-en="Contract, receipt &amp; handwritten-form background whitening prior to archival PDF/A conversion" data-t-zh="合同、回执与档案扫描件归档前纯白清晰化预处理" data-t-ar="تبييض العقود والإيصالات قبل الأرشفة">Contract, receipt &amp; handwritten-form background whitening prior to archival PDF/A conversion</div><div class="info-tile info-tile--usecase" data-t-en="Blueprint / CAD schematic mobile photo enhancement for field engineering apps" data-t-zh="现场施工图纸手机翻拍增强与标注清晰化接口" data-t-ar="تحسين صور المخططات الهندسية الميدانية">Blueprint / CAD schematic mobile photo enhancement for field engineering apps</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
@@ -138,10 +167,10 @@ blackhat = cv2.morphologyEx(clean_gray, cv2.MORPH_BLACKHAT, cv2.getStructuringEl
         <div class="inquiry-grid">
           <label class="inquiry-field">
             <span data-i18n="lbl_output">Preferred Deliverable Format</span>
-            <select id="inq-output"><option value="Batch OpenCV Python CLI + Excel Audit">Batch OpenCV Python CLI + Excel Audit</option><option value="FastAPI Image Cleaning Endpoint">FastAPI Image Cleaning Endpoint</option><option value="Vision box_2d Auto-Crop + Whitener Pipeline">Vision box_2d Auto-Crop + Whitener Pipeline</option></select>
+            <select id="inq-output"><option value="Batch OpenCV Python CLI + Audit Excel">Batch OpenCV Python CLI + Audit Excel</option><option value="FastAPI Image Cleaning Endpoint">FastAPI Image Cleaning Endpoint</option><option value="Vision box_2d Auto-Crop + Whitener Pipeline">Vision box_2d Auto-Crop + Whitener Pipeline</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Image Batch Size &amp; Resolution" data-t-zh="图片批次数量与分辨率要求" data-t-ar="حجم الدفعة ودقة الصور">Image Batch Size &amp; Resolution</span>
+            <span data-t-en="Image Batch Size &amp; Print Target" data-t-zh="图片批次规模与打印/清晰度要求" data-t-ar="حجم الدفعة ودقة الطباعة">Image Batch Size &amp; Print Target</span>
             <input id="inq-volume" type="text" value="100–2,000 scanned diagrams/photos per batch (300 DPI print)" />
           </label>
           <label class="inquiry-field">
@@ -151,8 +180,8 @@ blackhat = cv2.morphologyEx(clean_gray, cv2.MORPH_BLACKHAT, cv2.getStructuringEl
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Required Attachments (2–3 Representative Scans)" data-t-zh="必备附件（请附 2–3 张有代表性的带阴影原图）" data-t-ar="المرفقات المطلوبة (2-3 صور تجريبية بها ظلال)">Required Attachments (2–3 Representative Scans)</span>
-          <textarea id="inq-specs" rows="3">Please attach 2–3 raw shadowed scans/diagrams plus target output mode (grayscale preserve vs binary print).</textarea>
+          <span data-t-en="Reference Materials (Attach 2–3 Sample Scans)" data-t-zh="必备参考素材（请附 2–3 张带典型阴影的原图）" data-t-ar="المواد المرجعية (أرفق 2-3 صور تجريبية)">Reference Materials (Attach 2–3 Sample Scans)</span>
+          <textarea id="inq-specs" rows="3">Attach 2–3 shadowed scan/photo examples + preferred mode (grayscale-preserved vs crisp binary).</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -176,22 +205,36 @@ blackhat = cv2.morphologyEx(clean_gray, cv2.MORPH_BLACKHAT, cv2.getStructuringEl
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">document-diagram-whitener-lab</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/document-diagram-whitener-lab" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Request Scope & Quote ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">OpenCV</span><span class="stack-tag">NumPy</span><span class="stack-tag">Pillow</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

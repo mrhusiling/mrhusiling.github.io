@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raymond Hu | Python Automation, Vision AI &amp; Data Engineering Blog</title>
-  <meta name="description" content="Trilingual engineering case study blog by Raymond Hu: 14 open-source Python automation repositories, real NDA-masked UI walkthroughs, and interactive labs.">
+  <title>Raymond Hu | Python Automation, AI Vision &amp; Data Engineering</title>
+  <meta name="description" content="Production Python automation case studies, real UI walkthroughs, and open-source starters by Raymond Hu.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="blog.css">
@@ -56,29 +56,27 @@
   <main>
     <section class="blog-hero">
       <div class="blog-hero-inner">
-        <p class="eyebrow" data-i18n="hero_eyebrow">PYTHON AUTOMATION, AI VISION &amp; DATA ENGINEERING BLOG</p>
-        <h1 data-i18n="hero_title">Production Automation Case Studies, Real UI Walkthroughs &amp; Open-Source Starters</h1>
-        <p data-i18n="hero_sub">14 tested repositories &amp; interactive labs — ordered newest first. All client identifiers are NDA-masked (**). Inspect any workflow or reach out directly at mr.husiling@gmail.com.</p>
+        <h1 class="hero-main-title" data-i18n="hero_title">PYTHON AUTOMATION, AI VISION &amp; DATA ENGINEERING</h1>
+        <p class="hero-sub-lead" data-i18n="hero_sub">Production Automation Case Studies, Real UI Walkthroughs &amp; Open-Source Starters</p>
         <div class="blog-hero-meta">
-          <span class="meta-chip">14 Tested Repos • CI Passing</span>
-          <span class="meta-chip">NDA Masked (**)</span>
+          <span class="meta-chip" data-i18n="chip_ci">Tested Repositories • CI Passing</span>
           <a class="meta-chip" href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
         </div>
       </div>
     </section>
 
-    <section class="feed-section" aria-label="Case study feed">
+    <section class="feed-section" aria-label="Case study catalog">
       <div class="feed-toolbar">
         <div class="filter-pills" role="group" aria-label="Filter case studies">
-          <button type="button" class="cat-pill" data-cat-filter="all" aria-pressed="true" data-i18n="cat_all">All Cases (14)</button>
-          <button type="button" class="cat-pill" data-cat-filter="data_scraping" aria-pressed="false" data-i18n="cat_data">Data, PDF &amp; Scraping (8)</button>
-          <button type="button" class="cat-pill" data-cat-filter="vision_stem" aria-pressed="false" data-i18n="cat_vision">Vision, OCR &amp; STEM (3)</button>
-          <button type="button" class="cat-pill" data-cat-filter="infra_media" aria-pressed="false" data-i18n="cat_infra">API, Media &amp; Daemon (3)</button>
+          <button type="button" class="cat-pill" data-cat-filter="all" aria-pressed="true" data-i18n="cat_all">All Cases</button>
+          <button type="button" class="cat-pill" data-cat-filter="data_scraping" aria-pressed="false" data-i18n="cat_data">Data, PDF &amp; Scraping</button>
+          <button type="button" class="cat-pill" data-cat-filter="vision_stem" aria-pressed="false" data-i18n="cat_vision">Vision, OCR &amp; STEM</button>
+          <button type="button" class="cat-pill" data-cat-filter="infra_media" aria-pressed="false" data-i18n="cat_infra">API, Media &amp; Daemon</button>
         </div>
       </div>
 
-      <div class="masonry-grid" id="masonry-grid">
-        <article class="masonry-card" data-cat="infra_media">
+      <div class="cards-grid" id="cards-grid">
+        <article class="case-card-item" data-cat="infra_media">
           <a class="card-thumb-link" href="./posts/resilient-browser-daemon.html" data-post-link>
             <img src="assets/repos/resilient-browser-daemon/preview.png" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor" loading="lazy" width="1280" height="820">
           </a>
@@ -89,15 +87,15 @@
               
             </div>
             <h2><a href="./posts/resilient-browser-daemon.html" data-post-link><span data-t-en="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor" data-t-zh="高可靠跨平台 CDP 浏览器守护循环与并发锁管理器" data-t-ar="مراقب متصفح CDP مقاوم للأعطال مع قفل التزامن وإيقاف آمن">Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor</span></a></h2>
-            <p class="card-excerpt" data-t-en="Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown." data-t-zh="专为长时间无人值守自动化打造：CDP 探活复用、Win32/POSIX 文件锁防双开、禁崩溃弹窗与 .daemon.stop 优雅停机。" data-t-ar="يضمن استقرار الأتمتة الليلية عبر فحص /json/version وأقفال الملفات وإيقاف التشغيل الآمن.">Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown.</p>
+            <p class="card-excerpt" data-t-en="Keeps unattended browser automation stable overnight via /json/version probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop shutdown." data-t-zh="专为长时间无人值守自动化打造：CDP 探活复用既有窗口、Win32/POSIX 并发锁防双开、禁崩溃气泡，支持 .daemon.stop 安全退出。" data-t-ar="يضمن استقرار الأتمتة الليلية عبر فحص /json/version وأقفال الملفات وإيقاف التشغيل الآمن.">Keeps unattended browser automation stable overnight via /json/version probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop shutdown.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Chromium CDP</span><span class="stack-tag">msvcrt / fcntl</span><span class="stack-tag">openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/resilient-browser-daemon.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/resilient-browser-daemon.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/resilient-browser-daemon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="infra_media">
+        <article class="case-card-item" data-cat="infra_media">
           <a class="card-thumb-link" href="./posts/ffmpeg-tts-video-assembler.html" data-post-link>
             <img src="assets/repos/ffmpeg-tts-video-assembler/preview.png" alt="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer" loading="lazy" width="1280" height="820">
           </a>
@@ -105,18 +103,18 @@
             <div class="card-badges">
               <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="MP4 Pipeline" data-t-zh="视频合成" data-t-ar="مونتاج FFmpeg">MP4 Pipeline</span>
               <span class="badge-pill badge-quote" data-t-en="Scope &amp; Quote" data-t-zh="需求评估报价" data-t-ar="تقييم وعرض سعر">Scope &amp; Quote</span>
-              <span class="badge-pill badge-interactive" data-t-en="Video + Pipeline" data-t-zh="含 MP4 成片演示" data-t-ar="يتضمن فيديو MP4">Video + Pipeline</span>
+              <span class="badge-pill badge-interactive" data-t-en="Video + Pipeline" data-t-zh="含 MP4 演示" data-t-ar="يتضمن فيديو MP4">Video + Pipeline</span>
             </div>
             <h2><a href="./posts/ffmpeg-tts-video-assembler.html" data-post-link><span data-t-en="Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer" data-t-zh="三阶段模块化 FFmpeg + TTS 配音视频自动合成与混音引擎" data-t-ar="محرك تجميع الفيديو ثلاثي المراحل عبر FFmpeg و TTS">Modular 3-Stage FFmpeg + TTS Video Assembler &amp; Multi-Track Mixer</span></a></h2>
-            <p class="card-excerpt" data-t-en="Generates exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s." data-t-zh="Stage 1 自动计算配音时间轴与 .srt 字幕，Stage 2 渲染章节卡与 Ken Burns 运镜，Stage 3 实现三轨混音快启 MP4 与 QC 抽帧。" data-t-ar="بناء الخط الزمني وملفات الترجمة .srt وحركة Ken Burns مع مزج 3 طبقات صوتية في فيديو MP4.">Generates exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s.</p>
+            <p class="card-excerpt" data-t-en="Builds exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s." data-t-zh="Stage 1 自动计算配音时间轴与 .srt 字幕，Stage 2 渲染章节卡与 Ken Burns 运镜，Stage 3 三轨混音输出快启 MP4 与 QC 抽帧。" data-t-ar="بناء الخط الزمني وملفات .srt وحركة Ken Burns مع مزج 3 طبقات صوتية في فيديو MP4.">Builds exact timeline.json &amp; .srt captions from TTS audio, renders Ken Burns zoompan scenes, and mixes voice + ducked BGM + timed SFX into +faststart MP4s.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">FFmpeg</span><span class="stack-tag">Pillow</span><span class="stack-tag">openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/ffmpeg-tts-video-assembler.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/ffmpeg-tts-video-assembler.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/ffmpeg-tts-video-assembler" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/web-crawl-to-api-pipeline.html" data-post-link>
             <img src="assets/repos/web-crawl-to-api-pipeline/preview.png" alt="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync" loading="lazy" width="1280" height="820">
           </a>
@@ -127,15 +125,15 @@
               
             </div>
             <h2><a href="./posts/web-crawl-to-api-pipeline.html" data-post-link><span data-t-en="Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync" data-t-zh="公开网页增量采集、SHA-256 哈希判重与指数退避入库管线" data-t-ar="زحف الويب وكشف التغييرات بـ SHA-256 والمزامنة مع API">Public HTML Crawl, SHA-256 Change Detection &amp; Backoff API Sync</span></a></h2>
-            <p class="card-excerpt" data-t-en="Zero C-dependency HTMLParser strips noise, prioritizes same-host product/service pages, skips unchanged SHA-256 hashes in SQLite, and pushes diffs with 429/5xx backoff." data-t-zh="纯标准库 HTMLParser 自动去除脚本噪音与外部广告链接，SQLite 哈希比对跳过未修改页面，支持 429/5xx 指数退避重试与 Excel 同步台账。" data-t-ar="تحليل HTML خفيف مع تتبع تغييرات SHA-256 في SQLite وتجاهل الصفحات غير المتغيرة مع إعادة المحاولة.">Zero C-dependency HTMLParser strips noise, prioritizes same-host product/service pages, skips unchanged SHA-256 hashes in SQLite, and pushes diffs with 429/5xx backoff.</p>
+            <p class="card-excerpt" data-t-en="Zero-C-dependency HTMLParser strips scripts/ads, prioritizes same-host product routes, skips unchanged SHA-256 pages in SQLite, and retries 429/5xx pushes automatically." data-t-zh="纯标准库 HTMLParser 自动剔除脚本与外站广告链接，SQLite 比对内容 SHA-256 跳过未变更页面，遇 429/503 自动指数退避重试。" data-t-ar="تحليل HTML خفيف مع تتبع تغييرات SHA-256 في SQLite وتجاهل الصفحات الثابتة مع إعادة المحاولة.">Zero-C-dependency HTMLParser strips scripts/ads, prioritizes same-host product routes, skips unchanged SHA-256 pages in SQLite, and retries 429/5xx pushes automatically.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">HTMLParser</span><span class="stack-tag">SQLite SHA-256</span><span class="stack-tag">httpx</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/web-crawl-to-api-pipeline.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/web-crawl-to-api-pipeline.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/web-crawl-to-api-pipeline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/chrome-mv3-sidepanel-scraper.html" data-post-link>
             <img src="assets/repos/chrome-mv3-sidepanel-scraper/preview.png" alt="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault" loading="lazy" width="1280" height="820">
           </a>
@@ -146,15 +144,15 @@
               
             </div>
             <h2><a href="./posts/chrome-mv3-sidepanel-scraper.html" data-post-link><span data-t-en="Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault" data-t-zh="Chrome MV3 侧边栏只读 DOM 采集插件与 AES-GCM 密钥保险箱" data-t-ar="إضافة Chrome MV3 بلوحة جانبية لاستخراج الجداول وخزنة AES-GCM">Chrome Manifest V3 Side-Panel DOM Scraper &amp; AES-GCM Vault</span></a></h2>
-            <p class="card-excerpt" data-t-en="Persistent MV3 side panel extracts public tab tables with 4-field deduplication, encrypts user tokens in IndexedDB via AES-256-GCM, and exports BOM CSV + Excel." data-t-zh="采用 MV3 原生侧边栏（翻页不关闭），IndexedDB WebCrypto 非导出密钥加密配置，4 字段去重导出 utf-8-sig CSV 与 Python 成品 .xlsx。" data-t-ar="لوحة جانبية ثابتة تستخرج الجداول مع منع التكرار وتشفير التوكن عبر WebCrypto AES-GCM.">Persistent MV3 side panel extracts public tab tables with 4-field deduplication, encrypts user tokens in IndexedDB via AES-256-GCM, and exports BOM CSV + Excel.</p>
+            <p class="card-excerpt" data-t-en="Persistent MV3 side panel extracts active-tab tables with 4-field deduplication, secures API settings inside IndexedDB WebCrypto AES-GCM, and exports BOM CSV + Excel." data-t-zh="符合 MV3 规范的持久化侧边栏插件，支持翻页不关闭抓取、IndexedDB WebCrypto 不可导出密钥加密存储，以及配套 Python 成品 Excel 转换器。" data-t-ar="لوحة جانبية ثابتة تستخرج الجداول مع منع التكرار وتشفير المفاتيح عبر WebCrypto AES-GCM.">Persistent MV3 side panel extracts active-tab tables with 4-field deduplication, secures API settings inside IndexedDB WebCrypto AES-GCM, and exports BOM CSV + Excel.</p>
             <div class="card-stack"><span class="stack-tag">Chrome MV3</span><span class="stack-tag">Side Panel API</span><span class="stack-tag">WebCrypto AES-GCM</span><span class="stack-tag">Python openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/chrome-mv3-sidepanel-scraper.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/chrome-mv3-sidepanel-scraper.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/chrome-mv3-sidepanel-scraper" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="infra_media">
+        <article class="case-card-item" data-cat="infra_media">
           <a class="card-thumb-link" href="./posts/document-ocr-intake-api.html" data-post-link>
             <img src="assets/repos/document-ocr-intake-api/preview.png" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service" loading="lazy" width="1280" height="820">
           </a>
@@ -165,15 +163,15 @@
               
             </div>
             <h2><a href="./posts/document-ocr-intake-api.html" data-post-link><span data-t-en="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service" data-t-zh="FastAPI 文档结构化 OCR 接入、四字段去重与合规审计服务" data-t-ar="خدمة FastAPI لاستقبال مستندات OCR والتحقق ومنع التكرار">FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service</span></a></h2>
-            <p class="card-excerpt" data-t-en="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export." data-t-zh="包含 1280px 自适应降采样、18 位证件号 Mod 11-2 校验码验证、4 字段 SQLite 幂等去重、每日频次限流与 hmac Bearer + CIDR 鉴权。" data-t-ar="نقطة نهاية FastAPI آمنة مع فحص Mod 11-2 وتقليص الصور وتصدير Excel.">Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.</p>
+            <p class="card-excerpt" data-t-en="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID checksum validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export." data-t-zh="文档入库 API 骨架：EXIF 摆正与 1280px 自适应降采样、18 位证件号 Mod 11-2 校验码验证、4 字段 SQLite 去重、每日频次限流与 hmac Bearer + CIDR 鉴权。" data-t-ar="نقطة نهاية FastAPI آمنة مع فحص Mod 11-2 وتقليص الصور وتصدير Excel.">Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID checksum validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.</p>
             <div class="card-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">SQLite</span><span class="stack-tag">Pillow</span><span class="stack-tag">ISO 7064 Mod 11-2</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/document-ocr-intake-api.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/document-ocr-intake-api.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/document-ocr-intake-api" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="vision_stem">
+        <article class="case-card-item" data-cat="vision_stem">
           <a class="card-thumb-link" href="./posts/latex-katex-stem-renderer.html" data-post-link>
             <img src="assets/repos/latex-katex-stem-renderer/preview.png" alt="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer" loading="lazy" width="1280" height="820">
           </a>
@@ -181,18 +179,18 @@
             <div class="card-badges">
               <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive STEM Lab" data-t-zh="可交互公式实验室" data-t-ar="مختبر KaTeX التفاعلي">Interactive STEM Lab</span>
               <span class="badge-pill badge-quote" data-t-en="Scope &amp; Quote" data-t-zh="需求评估报价" data-t-ar="تقييم وعرض سعر">Scope &amp; Quote</span>
-              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab Inside" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab Inside</span>
+              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab</span>
             </div>
             <h2><a href="./posts/latex-katex-stem-renderer.html" data-post-link><span data-t-en="AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer" data-t-zh="LaTeX / KaTeX / mhchem 令牌隔离归一化与 Unicode 转写引擎" data-t-ar="محرك تطبيع صيغ LaTeX و KaTeX و mhchem مع عزل الرموز">AST Token-Isolated LaTeX, KaTeX &amp; mhchem Normalizer</span></a></h2>
-            <p class="card-excerpt" data-t-en="Fixes U+1D400–U+1D7FF math tofu boxes, isolates $a &lt; b$ inequalities from HTML escaping, upgrades geometry glyphs, and converts equations into Excel-readable Unicode." data-t-zh="修复数学字母豆腐块乱码，通过四阶段 Token 隔离防止 html.escape 破坏 $a &lt; b$ 不等式，并能将化学式与分式转成 Excel 可读 Unicode。" data-t-ar="إصلاح الرموز الرياضية المشوهة وحماية المتباينات أثناء تنسيق HTML وتصدير Unicode لـ Excel.">Fixes U+1D400–U+1D7FF math tofu boxes, isolates $a &lt; b$ inequalities from HTML escaping, upgrades geometry glyphs, and converts equations into Excel-readable Unicode.</p>
+            <p class="card-excerpt" data-t-en="Fixes U+1D400–U+1D7FF math tofu glyphs, protects $a &lt; b$ inequalities during HTML escaping via 4-phase token isolation, and exports clean Unicode formulas to Excel." data-t-zh="修复数学字体方块乱码，通过四阶段 AST Token 隔离保护不等式与化学式不被 HTML 转义破坏，同时产出网页 KaTeX 代码与 Excel 可读 Unicode 文本。" data-t-ar="إصلاح الرموز الرياضية المشوهة وحماية المتباينات أثناء تنسيق HTML وتصدير Unicode لـ Excel.">Fixes U+1D400–U+1D7FF math tofu glyphs, protects $a &lt; b$ inequalities during HTML escaping via 4-phase token isolation, and exports clean Unicode formulas to Excel.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">KaTeX</span><span class="stack-tag">mhchem</span><span class="stack-tag">Unicode AST</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/latex-katex-stem-renderer.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/latex-katex-stem-renderer.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/latex-katex-stem-renderer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="vision_stem">
+        <article class="case-card-item" data-cat="vision_stem">
           <a class="card-thumb-link" href="./posts/viewfinder-crop-llm-extractor.html" data-post-link>
             <img src="assets/repos/viewfinder-crop-llm-extractor/preview.png" alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor" loading="lazy" width="1280" height="820">
           </a>
@@ -203,15 +201,15 @@
               
             </div>
             <h2><a href="./posts/viewfinder-crop-llm-extractor.html" data-post-link><span data-t-en="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor" data-t-zh="取景框逆矩阵精准裁剪与 Vision LLM 结构化提取器" data-t-ar="خوارزمية قص عدسة الكاميرا بالمصفوفة العكسية واستخراج Vision LLM">FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor</span></a></h2>
-            <p class="card-excerpt" data-t-en="Inverse-projects 9:16 mobile viewfinder selections onto 4:3 rotated sensor bitmaps with a 7% (min 28px) margin, optimizes JPEGs, and enforces strict JSON output." data-t-zh="精确将 9:16 预览框选区反算回 4:3 传感器原图物理像素（含 7%/28px 弹性防切边），EXIF 摆正压缩至 1600px 后调用大模型提取 JSON 写入 Excel。" data-t-ar="إسقاط عكسي دقيق لإطار الكاميرا مع هامش أمان 7% وتقليص EXIF ثم استخراج JSON إلى Excel.">Inverse-projects 9:16 mobile viewfinder selections onto 4:3 rotated sensor bitmaps with a 7% (min 28px) margin, optimizes JPEGs, and enforces strict JSON output.</p>
+            <p class="card-excerpt" data-t-en="Inverse-projects 9:16 mobile viewfinder boxes onto rotated 4:3 camera sensors with 7% (min 28px) margin, compresses via EXIF-safe LANCZOS, and enforces strict JSON to Excel." data-t-zh="精确把 9:16 手机预览框选区反算回 4:3 传感器物理像素（含 7%/28px 防切边边距），EXIF 摆正压缩后经开放视觉大模型抽成严格 JSON 写入 Excel。" data-t-ar="إسقاط عكسي دقيق لإطار الكاميرا مع هامش أمان 7% وتقليص EXIF ثم استخراج JSON إلى Excel.">Inverse-projects 9:16 mobile viewfinder boxes onto rotated 4:3 camera sensors with 7% (min 28px) margin, compresses via EXIF-safe LANCZOS, and enforces strict JSON to Excel.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Pillow</span><span class="stack-tag">httpx</span><span class="stack-tag">Vision LLM</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/viewfinder-crop-llm-extractor.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/viewfinder-crop-llm-extractor.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/viewfinder-crop-llm-extractor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="vision_stem">
+        <article class="case-card-item" data-cat="vision_stem">
           <a class="card-thumb-link" href="./posts/document-diagram-whitener-lab.html" data-post-link>
             <img src="assets/repos/document-diagram-whitener-lab/preview.png" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper" loading="lazy" width="1280" height="820">
           </a>
@@ -219,18 +217,18 @@
             <div class="card-badges">
               <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive OpenCV Lab" data-t-zh="可交互 OpenCV 漂白" data-t-ar="مختبر OpenCV التفاعلي">Interactive OpenCV Lab</span>
               <span class="badge-pill badge-quote" data-t-en="Scope &amp; Quote" data-t-zh="需求评估报价" data-t-ar="تقييم وعرض سعر">Scope &amp; Quote</span>
-              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab Inside" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab Inside</span>
+              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab</span>
             </div>
             <h2><a href="./posts/document-diagram-whitener-lab.html" data-post-link><span data-t-en="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper" data-t-zh="OpenCV 文档与工程配图光照漂白及 box_2d 裁剪实验室" data-t-ar="مختبر تبييض إضاءة المخططات والوثائق عبر OpenCV">OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper</span></a></h2>
-            <p class="card-excerpt" data-t-en="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely." data-t-zh="通过形态学闭运算光照除法彻底抹除斜射阴影，结合黑帽算子加深细小线条与文字，导出 95%+ 纯白 #FFFFFF 打印级线稿，并内置下方实时 Canvas 滑块对比。" data-t-ar="إزالة الظلال عبر قسمة الإضاءة المورفولوجية للوصول إلى خلفية #FFFFFF نقية مع مختبر تفاعلي مباشر.">Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely.</p>
+            <p class="card-excerpt" data-t-en="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, preserves fine strokes with MORPH_BLACKHAT, stretches paper background to pure #FFFFFF, and parses Vision box_2d safely." data-t-zh="通过形态学闭运算光照除法抹除手机斜射阴影与纸底发灰，结合黑帽算子保留细小标注线条，还原 95%+ 纯白 #FFFFFF 打印图并安全裁剪 box_2d 区域。" data-t-ar="إزالة الظلال عبر قسمة الإضاءة المورفولوجية للوصول إلى خلفية #FFFFFF نقية مع مختبر تفاعلي.">Neutralizes diagonal shadows via MORPH_CLOSE illumination division, preserves fine strokes with MORPH_BLACKHAT, stretches paper background to pure #FFFFFF, and parses Vision box_2d safely.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">OpenCV</span><span class="stack-tag">NumPy</span><span class="stack-tag">Pillow</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/document-diagram-whitener-lab.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/document-diagram-whitener-lab.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/document-diagram-whitener-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/api-to-sheets-etl-starter.html" data-post-link>
             <img src="assets/repos/api-to-sheets-etl-starter/preview.png" alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline" loading="lazy" width="1280" height="820">
           </a>
@@ -241,15 +239,15 @@
               
             </div>
             <h2><a href="./posts/api-to-sheets-etl-starter.html" data-post-link><span data-t-en="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline" data-t-zh="分页 REST JSON 接口拉取、SQLite 幂等入库与 Excel 同步器" data-t-ar="سحب JSON متعدد الصفحات ومزامنته مع SQLite و Excel">Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline</span></a></h2>
-            <p class="card-excerpt" data-t-en="Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs." data-t-zh="自动遍历分页嵌套 JSON 接口，利用 SQLite 唯一主键幂等更新（不产生重复行），同步导出格式化 .xlsx 与 utf-8-sig .csv。" data-t-ar="تفكيك استجابات JSON وتحديث SQLite بدون تكرار مع تصدير Excel احترافي.">Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs.</p>
+            <p class="card-excerpt" data-t-en="Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs." data-t-zh="自动遍历分页嵌套 JSON 接口，通过 SQLite 唯一键幂等更新（不产生重复行），同步导出货币格式 .xlsx 与 utf-8-sig .csv。" data-t-ar="تفكيك استجابات JSON وتحديث SQLite بدون تكرار مع تصدير Excel احترافي.">Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">JSON ETL</span><span class="stack-tag">SQLite Upsert</span><span class="stack-tag">openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/api-to-sheets-etl-starter.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/api-to-sheets-etl-starter.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/api-to-sheets-etl-starter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/bank-invoice-reconciler.html" data-post-link>
             <img src="assets/repos/bank-invoice-reconciler/preview.png" alt="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window)" loading="lazy" width="1280" height="820">
           </a>
@@ -260,15 +258,15 @@
               
             </div>
             <h2><a href="./posts/bank-invoice-reconciler.html" data-post-link><span data-t-en="3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window)" data-t-zh="银行流水与账单自动对账引擎（3 页签输出 + ±3 天到账容差）" data-t-ar="أداة مطابقة كشوف الحساب البنكية والفواتير في 3 أوراق Excel">3-Tab Bank Statement &amp; Invoice Reconciler (±3 Day Settlement Window)</span></a></h2>
-            <p class="card-excerpt" data-t-en="Matches bank transactions against issued invoices within a ±3 day settlement lag, splitting Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded Excel sheets." data-t-zh="自动匹配考虑 ±3 天银行结算时差的流水与发票，精确分拆为 Matched / Mismatch / Unmatched 三个彩色页签，让财务一眼定位坏账与差额。" data-t-ar="مطابقة تلقائية ضمن هامش ±3 أيام مع تقسيم النتائج إلى Matched و Mismatch و Unmatched.">Matches bank transactions against issued invoices within a ±3 day settlement lag, splitting Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded Excel sheets.</p>
+            <p class="card-excerpt" data-t-en="Matches bank transactions against issued invoices across ±3 day wire delays, isolating Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded sheets." data-t-zh="解决跨行到账 1–3 天时差无法用 VLOOKUP 直匹的痛点，自动分拆 Matched / Mismatch / Unmatched 三个彩色审计页签，差额一眼定位。" data-t-ar="مطابقة تلقائية ضمن هامش ±3 أيام مع تقسيم النتائج إلى Matched و Mismatch و Unmatched.">Matches bank transactions against issued invoices across ±3 day wire delays, isolating Verified Matches, Amount Mismatches, and Unmatched exceptions into 3 color-coded sheets.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">openpyxl</span><span class="stack-tag">Bookkeeping Diff</span><span class="stack-tag">±3d Window</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/bank-invoice-reconciler.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/bank-invoice-reconciler.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/bank-invoice-reconciler" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/ecommerce-price-stock-monitor.html" data-post-link>
             <img src="assets/repos/ecommerce-price-stock-monitor/preview.png" alt="E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor" loading="lazy" width="1280" height="820">
           </a>
@@ -279,15 +277,15 @@
               
             </div>
             <h2><a href="./posts/ecommerce-price-stock-monitor.html" data-post-link><span data-t-en="E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor" data-t-zh="跨境电商价格波动、缺货下架监控与差异告警管线" data-t-ar="مراقب تغيّر أسعار المتاجر ونفاد المخزون عبر مقارنة اللقطات">E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor</span></a></h2>
-            <p class="card-excerpt" data-t-en="Diffs daily catalog snapshots against yesterday&#x27;s baseline to highlight exact price drops, hikes, restocks, and stockouts in dual-tab Excel &amp; webhook JSON." data-t-zh="每日自动比对前后两期商品目录快照，精准捕获降价、涨价、补货与缺货 SKU，生成双页签差异报告与 Webhook 告警 JSON。" data-t-ar="مقارنة يومية للقطات الأسعار والمخزون مع تنبيهات فورية في Excel و Webhook JSON.">Diffs daily catalog snapshots against yesterday&#x27;s baseline to highlight exact price drops, hikes, restocks, and stockouts in dual-tab Excel &amp; webhook JSON.</p>
+            <p class="card-excerpt" data-t-en="Compares daily product catalog snapshots against baseline prices and stock flags, isolating exact drops, hikes, restocks, and stockouts into dual-tab Excel &amp; webhook JSON." data-t-zh="每日自动比对商品目录前后两期快照，精准定位降价、涨价、补货与缺货 SKU，生成重点告警工作簿与 Webhook 通知载荷。" data-t-ar="مقارنة يومية للقطات الأسعار والمخزون مع تنبيهات فورية في Excel و Webhook JSON.">Compares daily product catalog snapshots against baseline prices and stock flags, isolating exact drops, hikes, restocks, and stockouts into dual-tab Excel &amp; webhook JSON.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Snapshot Diff</span><span class="stack-tag">Webhook JSON</span><span class="stack-tag">openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/ecommerce-price-stock-monitor.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/ecommerce-price-stock-monitor.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/ecommerce-price-stock-monitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/excel-csv-merge-cleaner.html" data-post-link>
             <img src="assets/repos/excel-csv-merge-cleaner/preview.png" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench" loading="lazy" width="1280" height="820">
           </a>
@@ -295,18 +293,18 @@
             <div class="card-badges">
               <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Excel Lab" data-t-zh="可交互清洗台" data-t-ar="مختبر Excel التفاعلي">Interactive Excel Lab</span>
               <span class="badge-pill badge-sample" data-t-en="Free Sample" data-t-zh="免费试样" data-t-ar="عينة مجانية">Free Sample</span>
-              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab Inside" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab Inside</span>
+              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab</span>
             </div>
             <h2><a href="./posts/excel-csv-merge-cleaner.html" data-post-link><span data-t-en="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench" data-t-zh="多表 CSV/Excel 合并去重、乱码修复与实时 Diff 实验室" data-t-ar="دمج وتنظيف ملفات CSV و Excel مع مختبر مقارنة تفاعلي">Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench</span></a></h2>
-            <p class="card-excerpt" data-t-en="Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside." data-t-zh="把几十份格式各异的分部报表合并为 1 份防乱码成品工作簿，统一日期与美元数值并生成 Audit Summary 页签；下方可直接上传本地 CSV 在线体验！" data-t-ar="دمج الملفات المتفرقة وإصلاح الترميز والعملات والتواريخ مع تجربة محلية مباشرة داخل الصفحة.">Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside.</p>
+            <p class="card-excerpt" data-t-en="Merges split regional exports into one clean workbook, repairs UTF-8 encoding &amp; mixed currency strings, normalizes ISO dates, builds an Audit Summary sheet, and embeds a live CSV diff lab." data-t-zh="将数十份脏乱分部 CSV/XLSX 一键合为防乱码成品总表，统一日期与美元格式并附带 Audit Summary 稽核页签；下方支持上传本地 CSV 实时测试！" data-t-ar="دمج الملفات المتفرقة وإصلاح الترميز والعملات والتواريخ مع تجربة محلية مباشرة أدناه.">Merges split regional exports into one clean workbook, repairs UTF-8 encoding &amp; mixed currency strings, normalizes ISO dates, builds an Audit Summary sheet, and embeds a live CSV diff lab.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">pandas</span><span class="stack-tag">openpyxl</span><span class="stack-tag">UTF-8 BOM</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/excel-csv-merge-cleaner.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/excel-csv-merge-cleaner.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/excel-csv-merge-cleaner" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/public-web-scraper-starter.html" data-post-link>
             <img src="assets/repos/public-web-scraper-starter/preview.png" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline" loading="lazy" width="1280" height="820">
           </a>
@@ -314,18 +312,18 @@
             <div class="card-badges">
               <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Scraper IDE" data-t-zh="可交互采集台" data-t-ar="منصة استخراج حية">Interactive Scraper IDE</span>
               <span class="badge-pill badge-sample" data-t-en="Free Sample" data-t-zh="免费试样" data-t-ar="عينة مجانية">Free Sample</span>
-              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab Inside" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab Inside</span>
+              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab</span>
             </div>
             <h2><a href="./posts/public-web-scraper-starter.html" data-post-link><span data-t-en="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline" data-t-zh="公开网页目录分页采集、域名去重与 Playwright 实操控制台" data-t-ar="مستخرج أدلة الويب العامة مع إزالة التكرار والتجربة التفاعلية">Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline</span></a></h2>
-            <p class="card-excerpt" data-t-en="Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside." data-t-zh="针对公开目录站点礼貌限流翻页抓取并按域名去重导出成品表格；文章内嵌 Dark Telemetry 交互采集控制台可动态选列并生成 Playwright 代码。" data-t-ar="استخراج الصفحات العامة وتنظيف النطاقات المكررة مع وحدة تحكم تفاعلية متكاملة.">Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside.</p>
+            <p class="card-excerpt" data-t-en="Politely scrapes paginated public listings with domain-level deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE below." data-t-zh="针对公开目录站点礼貌翻页采集并按域名自动去重合并，支持详情页深采与成品 Excel 输出；下方内置 Telemetry 交互控制台可动态增删列实时跑一遍！" data-t-ar="استخراج الصفحات العامة مع إزالة النطاقات المكررة ووحدة تحكم تفاعلية متكاملة أدناه.">Politely scrapes paginated public listings with domain-level deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE below.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Playwright</span><span class="stack-tag">BeautifulSoup</span><span class="stack-tag">openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/public-web-scraper-starter.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/public-web-scraper-starter.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/public-web-scraper-starter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
         </article>
-        <article class="masonry-card" data-cat="data_scraping">
+        <article class="case-card-item" data-cat="data_scraping">
           <a class="card-thumb-link" href="./posts/pdf-to-excel-extractor.html" data-post-link>
             <img src="assets/repos/pdf-to-excel-extractor/preview.png" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel" loading="lazy" width="1280" height="820">
           </a>
@@ -333,13 +331,13 @@
             <div class="card-badges">
               <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive PDF Studio" data-t-zh="可交互 PDF 工作台" data-t-ar="استوديو PDF تفاعلي">Interactive PDF Studio</span>
               <span class="badge-pill badge-sample" data-t-en="Free Sample" data-t-zh="免费试样" data-t-ar="عينة مجانية">Free Sample</span>
-              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab Inside" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab Inside</span>
+              <span class="badge-pill badge-interactive" data-t-en="Interactive Lab" data-t-zh="内置交互体验" data-t-ar="مختبر تفاعلي">Interactive Lab</span>
             </div>
             <h2><a href="./posts/pdf-to-excel-extractor.html" data-post-link><span data-t-en="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel" data-t-zh="多页供应商发票与账单 PDF 提取到成品对账 Excel 工作台" data-t-ar="استخراج فواتير وكشوف PDF متعددة الصفحات إلى Excel منسق">Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel</span></a></h2>
-            <p class="card-excerpt" data-t-en="Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio." data-t-zh="解析混排多页供应商发票与海关清单，自动统一日期格式与美元数值，异常缺税号标黄提醒；下方可直接粘贴文本或传 .txt 实时提取体验！" data-t-ar="تحليل فواتير PDF وتوحيد التواريخ والعملات وتمييز النواقص مع أداة تجربة حية بالصفحة.">Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio.</p>
+            <p class="card-excerpt" data-t-en="Parses messy multi-page vendor PDFs via layout anchors, normalizes mixed dates to ISO, casts USD amounts, flags missing tax IDs, and embeds the live PDF Studio below." data-t-zh="解析不同排版的多页供应商发票与海关清单，统一日期为 ISO 并转成数字金额，缺失税号自动标黄预警；下方可直接粘贴文本或上传 .txt 在线提取！" data-t-ar="تحليل فواتير PDF وتوحيد التواريخ والعملات وتمييز النواقص مع أداة تجربة حية بالصفحة.">Parses messy multi-page vendor PDFs via layout anchors, normalizes mixed dates to ISO, casts USD amounts, flags missing tax IDs, and embeds the live PDF Studio below.</p>
             <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">pdfplumber</span><span class="stack-tag">Regex Anchors</span><span class="stack-tag">openpyxl</span></div>
             <div class="card-footer">
-              <a class="read-more-link" href="./posts/pdf-to-excel-extractor.html" data-post-link data-i18n="read_more">Read Case Study →</a>
+              <a class="read-more-link" href="./posts/pdf-to-excel-extractor.html" data-post-link data-i18n="read_more">Explore Case Study →</a>
               <a class="repo-mini-link" href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
@@ -350,7 +348,7 @@
 
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

@@ -54,68 +54,94 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="API → Excel ETL" data-t-zh="接口入库 ETL" data-t-ar="مزامنة API">API → Excel ETL</span>
-              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="API → Excel ETL" data-t-zh="接口入库 ETL" data-t-ar="مزامنة API">API → Excel ETL</span> <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span></div>
             <h1 data-t-en="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline" data-t-zh="分页 REST JSON 接口拉取、SQLite 幂等入库与 Excel 同步器" data-t-ar="سحب JSON متعدد الصفحات ومزامنته مع SQLite و Excel">Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline</h1>
-            <p class="post-lead" data-t-en="Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs." data-t-zh="自动遍历分页嵌套 JSON 接口，利用 SQLite 唯一主键幂等更新（不产生重复行），同步导出格式化 .xlsx 与 utf-8-sig .csv。" data-t-ar="تفكيك استجابات JSON وتحديث SQLite بدون تكرار مع تصدير Excel احترافي.">Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs.</p>
+            <p class="post-lead" data-t-en="Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs." data-t-zh="自动遍历分页嵌套 JSON 接口，通过 SQLite 唯一键幂等更新（不产生重复行），同步导出货币格式 .xlsx 与 utf-8-sig .csv。" data-t-ar="تفكيك استجابات JSON وتحديث SQLite بدون تكرار مع تصدير Excel احترافي.">Flattens nested paginated JSON API feeds, deduplicates via SQLite ON CONFLICT DO UPDATE, and exports typed currency Excel workbooks &amp; BOM CSVs.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">ON CONFLICT</div><div class="benchmark-label" data-t-en="Idempotent SQLite upsert" data-t-zh="重复拉取幂等零冗余" data-t-ar="تحديث بدون تكرار">Idempotent SQLite upsert</div></div><div class="benchmark-tile"><div class="benchmark-val">$#,##0.00</div><div class="benchmark-label" data-t-en="Typed currency workbooks" data-t-zh="数值货币格式支持求和" data-t-ar="تنسيق عملات رقمي">Typed currency workbooks</div></div><div class="benchmark-tile"><div class="benchmark-val">UTF-8-SIG</div><div class="benchmark-label" data-t-en="BOM-safe Excel CSV" data-t-zh="双击打开零乱码编码" data-t-ar="توافق أحرف Excel">BOM-safe Excel CSV</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/api-to-sheets-etl-starter/preview.png" alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/api-to-sheets-etl-starter/demo.gif" alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="Operations analysts waste hours manually clicking through paginated admin APIs or overwriting CSV snapshots that drop updated records and corrupt multi-byte characters." data-t-zh="运营同学人工翻页导出 REST API JSON 极其繁琐，每天覆盖 CSV 既容易丢历史增量状态，又经常在 Excel 里打开变成乱码。" data-t-ar="التصدير اليدوي لصفحات API المتعددة يضيع الوقت ويفقد سجل التحديثات ويفسد الترميز.">Operations analysts waste hours manually clicking through paginated admin APIs or overwriting CSV snapshots that drop updated records and corrupt multi-byte characters.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/api-to-sheets-etl-starter/preview.png" data-zoom-alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline — Interface Overview">
+                <img src="../assets/repos/api-to-sheets-etl-starter/preview.png" alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Paginated Nested JSON Feed" data-t-zh="1. 分页嵌套 JSON 原始输入" data-t-ar="1. تدفق JSON المتعدد">1. Paginated Nested JSON Feed</h3><p data-t-en="API pages return nested objects (customer.name, meta.amount_str) with overlapping records across page boundaries." data-t-zh="API 按页返回深层嵌套 JSON（含重复跨页数据与字符串金额）。" data-t-ar="استجابات API متداخلة مع تكرار عبر الصفحات.">API pages return nested objects (customer.name, meta.amount_str) with overlapping records across page boundaries.</p><pre class="stage-sample">{&quot;page&quot;: 1, &quot;items&quot;: [{&quot;id&quot;: &quot;TXN-90**&quot;, &quot;client&quot;: {&quot;name&quot;: &quot;Ac** Su****&quot;}, &quot;total&quot;: &quot;$1,240.00&quot;}]}</pre></div><div class="stage-card"><h3 data-t-en="2. Flatten &amp; SQLite Upsert" data-t-zh="2. 字段展平与 SQLite 幂等更新" data-t-ar="2. التسطيح وتحديث SQLite">2. Flatten &amp; SQLite Upsert</h3><p data-t-en="Flattens fields, strips currency formatting to float, and upserts on record_id so re-runs update rather than duplicate." data-t-zh="展平嵌套字段转浮点数值后写入 SQLite 主键，重复 ID 自动刷新字段而非新增重复行。" data-t-ar="تحويل الأرقام وتحديث السجلات القائمة بالمعرف الفريد.">Flattens fields, strips currency formatting to float, and upserts on record_id so re-runs update rather than duplicate.</p><pre class="stage-sample">INSERT ... ON CONFLICT(record_id) DO UPDATE SET total_usd=1240.00</pre></div><div class="stage-card"><h3 data-t-en="3. Styled Workbook &amp; BOM CSV" data-t-zh="3. 成品工作簿与防乱码 CSV" data-t-ar="3. تصدير Excel و CSV">3. Styled Workbook &amp; BOM CSV</h3><p data-t-en="Exports frozen top row, typed $#,##0.00 columns, and utf-8-sig CSV." data-t-zh="产出首行冻结、数值金额格式化 .xlsx 与带 BOM CSV。" data-t-ar="ملف .xlsx منسق مع تجميد العناوين و CSV آمن.">Exports frozen top row, typed $#,##0.00 columns, and utf-8-sig CSV.</p><pre class="stage-sample">etl_master.xlsx: TXN-90** | Ac** Su**** | 2026-12-10 | $1,240.00 | Active</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Fetches paginated JSON envelopes, extracts and flattens nested attributes cleanly, upserts records into SQLite via primary key ON CONFLICT DO UPDATE, and formats frozen-header Excel workbooks." data-t-zh="分页抓取器解析嵌套载荷 → 字段标准化展平 → SQLite 唯一索引冲突更新 → 自动冻结表头与自适应列宽导出 Excel。" data-t-ar="جلب الصفحات وتسطيح الحقول وتحديث SQLite ثم تصدير ملفات Excel منسقة.">Fetches paginated JSON envelopes, extracts and flattens nested attributes cleanly, upserts records into SQLite via primary key ON CONFLICT DO UPDATE, and formats frozen-header Excel workbooks.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">page_size</td><td class="spec-code-cell">50 / 100</td><td><span data-t-en="Records fetched per pagination request" data-t-zh="单页分页拉取条数上限" data-t-ar="عدد السجلات لكل صفحة">Records fetched per pagination request</span></td></tr><tr><td class="spec-code-cell">ON CONFLICT</td><td class="spec-code-cell">record_id</td><td><span data-t-en="Deterministic upsert key preventing duplicate rows" data-t-zh="SQLite 幂等防重复主键" data-t-ar="مفتاح التفرد والتحديث">Deterministic upsert key preventing duplicate rows</span></td></tr><tr><td class="spec-code-cell">encoding</td><td class="spec-code-cell">utf-8-sig</td><td><span data-t-en="Ensures zero-garble CSV opening in Microsoft Excel" data-t-zh="Excel 双击不乱码的 BOM 编码" data-t-ar="ترميز متوافق مع Excel">Ensures zero-garble CSV opening in Microsoft Excel</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Teams manually export paginated JSON endpoints or lose update history when overwriting CSV snapshots daily." data-t-zh="人工翻页导出 API JSON 费时易漏，每天全量覆盖表格又难以追踪历史增量变更。" data-t-ar="التصدير اليدوي من واجهات API متعب ويفقد سجل التحديثات المتكررة.">Teams manually export paginated JSON endpoints or lose update history when overwriting CSV snapshots daily.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Cursor/page-number fetcher -&gt; nested JSON flattener -&gt; idempotent SQLite upsert -&gt; styled openpyxl master workbook." data-t-zh="分页采集器 → 嵌套字段展平 → SQLite ON CONFLICT DO UPDATE → 自动列宽货币格式 Excel 输出。" data-t-ar="ساحب صفحات API وتسطيح JSON وتحديث SQLite وتصدير جدول منسق.">Cursor/page-number fetcher -&gt; nested JSON flattener -&gt; idempotent SQLite upsert -&gt; styled openpyxl master workbook.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Zero duplicate records across repeated sync runs and ready-to-share client workbooks." data-t-zh="多次重跑零重复记录，直接输出客户可用的规范财务/运营工作簿。" data-t-ar="صفر تكرارات عبر المزامنة المتكررة مع ملفات جاهزة للإدارة.">Zero duplicate records across repeated sync runs and ready-to-share client workbooks.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Repeatable one-command sync producing clean relational history in SQLite plus ready-to-share .xlsx &amp; BOM .csv files." data-t-zh="一条命令反复重跑始终保持零重复行，兼顾本地历史库留痕与可直接发老板的成品表。" data-t-ar="تشغيل متكرر بدون تكرارات مع ملفات Excel جاهزة للمشاركة.">Repeatable one-command sync producing clean relational history in SQLite plus ready-to-share .xlsx &amp; BOM .csv files.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/api-to-sheets-etl-starter/demo.gif" data-zoom-alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline — Animated Execution Walkthrough">
+                <img src="../assets/repos/api-to-sheets-etl-starter/demo.gif" alt="Paginated REST API to SQLite Upsert &amp; Excel Sync Pipeline animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>conn.execute(&quot;&quot;&quot;
-    INSERT INTO etl_records (record_id, client, date_iso, total_usd)
-    VALUES (?, ?, ?, ?)
-    ON CONFLICT(record_id) DO UPDATE SET client=excluded.client, total_usd=excluded.total_usd
-&quot;&quot;&quot;, (rec[&quot;id&quot;], rec[&quot;client&quot;], rec[&quot;date&quot;], rec[&quot;amount&quot;]))</code></pre>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">record_id</td><td class="spec-code-cell">Primary Key</td><td><span data-t-en="Deterministic external API object ID" data-t-zh="源接口唯一主键编号" data-t-ar="المعرف الرئيسي">Deterministic external API object ID</span></td></tr><tr><td class="spec-code-cell">total_usd</td><td class="spec-code-cell">$#,##0.00</td><td><span data-t-en="Numeric float formatted for accounting pivots" data-t-zh="强类型美元数值列" data-t-ar="القيمة الرقمية">Numeric float formatted for accounting pivots</span></td></tr><tr><td class="spec-code-cell">synced_at</td><td class="spec-code-cell">ISO Timestamp</td><td><span data-t-en="UTC synchronization timestamp" data-t-zh="UTC 最后同步时间戳" data-t-ar="وقت المزامنة">UTC synchronization timestamp</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Explicitly closes SQLite handles cleanly with contextlib.closing() across repeated sync loops." data-t-zh="严格关闭 SQLite 连接句柄，杜绝定时任务文件占用冲突。" data-t-ar="إغلاق اتصالات قاعدة البيانات بأمان.">Explicitly closes SQLite handles cleanly with contextlib.closing() across repeated sync loops.</div><div class="info-tile" data-t-en="Handles missing optional nested JSON keys gracefully with safe defaults instead of KeyError." data-t-zh="深层字段缺失提供安全默认值，不因单条缺项整批崩溃。" data-t-ar="معالجة آمنة للحقول الاختيارية المفقودة.">Handles missing optional nested JSON keys gracefully with safe defaults instead of KeyError.</div><div class="info-tile" data-t-en="Casts currency strings into numeric Excel cells so SUM/Pivot formulas work natively." data-t-zh="金额统一转为真正数字类型而非带引号文本。" data-t-ar="تحويل المبالغ إلى أرقام قابلة للجمع في Excel.">Casts currency strings into numeric Excel cells so SUM/Pivot formulas work natively.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>api-to-sheets-etl-starter — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">conn.execute(&quot;&quot;&quot;
+    INSERT INTO etl_records (record_id, counterparty, date_iso, total_usd, status)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(record_id) DO UPDATE SET
+        counterparty=excluded.counterparty, total_usd=excluded.total_usd, status=excluded.status
+&quot;&quot;&quot;, (rec[&quot;id&quot;], rec[&quot;counterparty&quot;], rec[&quot;date&quot;], rec[&quot;amount&quot;], rec[&quot;status&quot;]))</code></pre>
+            </div>
+            <pre class="cli-box">python etl_sync.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Verifies multi-page JSON ingestion + idempotent SQLite re-sync yields exact unique row count + valid .xlsx." data-t-zh="测试分页 JSON 多次重跑写入 SQLite 不产生重复行并产出 .xlsx。" data-t-ar="اختبار تعدد الصفحات ومنع التكرار.">Verifies multi-page JSON ingestion + idempotent SQLite re-sync yields exact unique row count + valid .xlsx.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Stripe / Shopify / HubSpot REST API nightly sync to local reporting Excel sheets" data-t-zh="Stripe / Shopify / CRM 接口夜间自动拉取汇总 Excel" data-t-ar="مزامنة تقارير Stripe و Shopify الليلية">Stripe / Shopify / HubSpot REST API nightly sync to local reporting Excel sheets</div><div class="info-tile info-tile--usecase" data-t-en="SaaS webhook queue archive into SQLite + weekly finance export" data-t-zh="业务系统 Webhook 队列落库与周度财务导出" data-t-ar="أرشفة Webhook وتصديرها مالياً">SaaS webhook queue archive into SQLite + weekly finance export</div><div class="info-tile info-tile--usecase" data-t-en="Public GraphQL/REST open-data catalog flattening into clean analyst CSVs" data-t-zh="公开行业开放接口数据展平并清洗为分析表格" data-t-ar="تبسيط بيانات API العامة للتحليل">Public GraphQL/REST open-data catalog flattening into clean analyst CSVs</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
@@ -131,8 +157,8 @@
             <select id="inq-output"><option value="Formatted Excel (.xlsx) + SQLite DB">Formatted Excel (.xlsx) + SQLite DB</option><option value="UTF-8-SIG CSV + Sync Summary">UTF-8-SIG CSV + Sync Summary</option><option value="Reusable Python ETL Sync Script">Reusable Python ETL Sync Script</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Pages / Endpoints / Sample Size" data-t-zh="接口页数 / 试做样例行数" data-t-ar="عدد الصفحات وحجم العينة">Pages / Endpoints / Sample Size</span>
-            <input id="inq-volume" type="text" value="Free 20-row sample flattened from your sample JSON/API endpoint" />
+            <span data-t-en="Endpoints / Monthly Records" data-t-zh="接口数量 / 试做样例行数" data-t-ar="عدد النقاط وحجم العينة">Endpoints / Monthly Records</span>
+            <input id="inq-volume" type="text" value="Free 20-row sample flattened from your API/JSON sample" />
           </label>
           <label class="inquiry-field">
             <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
@@ -141,8 +167,8 @@
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="API Docs / Sample JSON &amp; Columns (Attach in Email)" data-t-zh="请随邮件附上样例 JSON 或公开接口文档与目标列名" data-t-ar="أرفق عينة JSON أو وثائق API والأعمدة المطلوبة">API Docs / Sample JSON &amp; Columns (Attach in Email)</span>
-          <textarea id="inq-specs" rows="3">Attach a redacted JSON payload or public API endpoint docs + target spreadsheet columns.</textarea>
+          <span data-t-en="Attach Sample JSON / API Docs &amp; Target Columns" data-t-zh="请随邮件附上样例 JSON 或接口文档及目标列名" data-t-ar="أرفق عينة JSON أو وثائق API والأعمدة المطلوبة">Attach Sample JSON / API Docs &amp; Target Columns</span>
+          <textarea id="inq-specs" rows="3">Attach a redacted JSON payload or public API docs + desired spreadsheet columns.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -166,22 +192,36 @@
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">api-to-sheets-etl-starter</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/api-to-sheets-etl-starter" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Request Free Sample ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">JSON ETL</span><span class="stack-tag">SQLite Upsert</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

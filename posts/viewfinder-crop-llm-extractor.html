@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor | Raymond Hu</title>
-  <meta name="description" content="Inverse-projects 9:16 mobile viewfinder selections onto 4:3 rotated sensor bitmaps with a 7% (min 28px) margin, optimizes JPEGs, and enforces strict JSON output.">
+  <meta name="description" content="Inverse-projects 9:16 mobile viewfinder boxes onto rotated 4:3 camera sensors with 7% (min 28px) margin, compresses via EXIF-safe LANCZOS, and enforces strict JSON to Excel.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog.css">
@@ -54,68 +54,95 @@
   </header>
 
   <main class="post-shell">
-    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← Back to All Case Studies</a>
 
     <div class="post-layout">
       <div class="post-main">
         <article class="post-article">
           <div class="post-title-area">
-            <div class="card-badges">
-              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Camera &amp; LLM" data-t-zh="取景裁剪 + AI" data-t-ar="رؤية LLM">Camera &amp; LLM</span>
-              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
-            </div>
+            <div class="card-badges"><span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Camera &amp; LLM" data-t-zh="取景裁剪 + AI" data-t-ar="رؤية LLM">Camera &amp; LLM</span> <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span></div>
             <h1 data-t-en="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor" data-t-zh="取景框逆矩阵精准裁剪与 Vision LLM 结构化提取器" data-t-ar="خوارزمية قص عدسة الكاميرا بالمصفوفة العكسية واستخراج Vision LLM">FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor</h1>
-            <p class="post-lead" data-t-en="Inverse-projects 9:16 mobile viewfinder selections onto 4:3 rotated sensor bitmaps with a 7% (min 28px) margin, optimizes JPEGs, and enforces strict JSON output." data-t-zh="精确将 9:16 预览框选区反算回 4:3 传感器原图物理像素（含 7%/28px 弹性防切边），EXIF 摆正压缩至 1600px 后调用大模型提取 JSON 写入 Excel。" data-t-ar="إسقاط عكسي دقيق لإطار الكاميرا مع هامش أمان 7% وتقليص EXIF ثم استخراج JSON إلى Excel.">Inverse-projects 9:16 mobile viewfinder selections onto 4:3 rotated sensor bitmaps with a 7% (min 28px) margin, optimizes JPEGs, and enforces strict JSON output.</p>
+            <p class="post-lead" data-t-en="Inverse-projects 9:16 mobile viewfinder boxes onto rotated 4:3 camera sensors with 7% (min 28px) margin, compresses via EXIF-safe LANCZOS, and enforces strict JSON to Excel." data-t-zh="精确把 9:16 手机预览框选区反算回 4:3 传感器物理像素（含 7%/28px 防切边边距），EXIF 摆正压缩后经开放视觉大模型抽成严格 JSON 写入 Excel。" data-t-ar="إسقاط عكسي دقيق لإطار الكاميرا مع هامش أمان 7% وتقليص EXIF ثم استخراج JSON إلى Excel.">Inverse-projects 9:16 mobile viewfinder boxes onto rotated 4:3 camera sensors with 7% (min 28px) margin, compresses via EXIF-safe LANCZOS, and enforces strict JSON to Excel.</p>
+            <div class="benchmarks-strip"><div class="benchmark-tile"><div class="benchmark-val">FILL_CENTER</div><div class="benchmark-label" data-t-en="Exact inverse matrix math" data-t-zh="严格按预览缩放居中反算" data-t-ar="حساب عكسي دقيق">Exact inverse matrix math</div></div><div class="benchmark-tile"><div class="benchmark-val">7% / 28px</div><div class="benchmark-label" data-t-en="Elastic edge-safety margin" data-t-zh="防边界裁字弹性安全边距" data-t-ar="هامش أمان لمنع القطع">Elastic edge-safety margin</div></div><div class="benchmark-tile"><div class="benchmark-val">&lt;= 1600px</div><div class="benchmark-label" data-t-en="EXIF LANCZOS payload cap" data-t-zh="EXIF 摆正压缩降延迟" data-t-ar="ضغط ذكي مع تدوير EXIF">EXIF LANCZOS payload cap</div></div></div>
           </div>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
-            <div class="post-media-box">
-              <div class="media-tabs" role="group" aria-label="Visual media mode">
-                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
-                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
-                
-              </div>
-              <div class="media-stage">
-                <div data-media-panel="png">
-                  <img src="../assets/repos/viewfinder-crop-llm-extractor/preview.png" alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor preview">
-                </div>
-                <div data-media-panel="gif" hidden>
-                  <img src="../assets/repos/viewfinder-crop-llm-extractor/demo.gif" alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor animation" loading="lazy">
-                </div>
-                
-              </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_problem">1. Original Challenge &amp; Interface Overview</h2>
+            <p data-t-en="When a 4:3 sensor (2400x1800) fills a 9:16 phone preview (1080x1920), left and right edges are cropped off-screen. Applying normalized UI box ratios directly to the raw image clips invoice totals and creates misaligned OCR crops." data-t-zh="手机相机传感器（4:3）铺满竖屏取景器（9:16）时会发生居中裁边，如果直接拿 UI 框选比例去裁原始图片，不仅坐标全错位，贴边数字还会被一刀切掉。" data-t-ar="اختلاف نسبة شاشة الهاتف عن الحساس يقص الحواف عند تطبيق نسب الواجهة مباشرة على الصورة الأصلية.">When a 4:3 sensor (2400x1800) fills a 9:16 phone preview (1080x1920), left and right edges are cropped off-screen. Applying normalized UI box ratios directly to the raw image clips invoice totals and creates misaligned OCR crops.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/viewfinder-crop-llm-extractor/preview.png" data-zoom-alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor — Interface Overview">
+                <img src="../assets/repos/viewfinder-crop-llm-extractor/preview.png" alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor preview">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_preview">Interface Overview — Click image to enlarge</figcaption>
+            </figure>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_stages">2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)</h2>
+            <div class="stages-grid"><div class="stage-card"><h3 data-t-en="1. Mobile Viewfinder Selection" data-t-zh="1. 移动端 9:16 框选输入" data-t-ar="1. تحديد إطار الهاتف">1. Mobile Viewfinder Selection</h3><p data-t-en="User drags box (0.15, 0.14, 0.85, 0.84) inside 1080x1920 preview over rotated 2400x1800 photo." data-t-zh="用户在 1080x1920 竖屏框选目标区域，原图传感器实际尺寸为 2400x1800（含 EXIF 方向）。" data-t-ar="تحديد المستخدم لإطار المعاينة فوق صورة الحساس.">User drags box (0.15, 0.14, 0.85, 0.84) inside 1080x1920 preview over rotated 2400x1800 photo.</p><pre class="stage-sample">Sensor 1600x1200 inside 1080x1920 -&gt; scale=1.60, offset_x=740px</pre></div><div class="stage-card"><h3 data-t-en="2. Inverse Matrix Crop + Optimize" data-t-zh="2. 逆矩阵扩边裁切与压缩" data-t-ar="2. القص العكسي وضبط الحجم">2. Inverse Matrix Crop + Optimize</h3><p data-t-en="Maps UI pixels back to [462..1138, 300..900] with +7% elastic margin and optimizes to &lt;=1600px JPEG." data-t-zh="精准反算真实裁切矩形并四周外扩 7% 边距，压成体积友好的 JPEG Payload。" data-t-ar="تحويل الإحداثيات مع هامش 7% وضغط JPEG حتى 1600px.">Maps UI pixels back to [462..1138, 300..900] with +7% elastic margin and optimizes to &lt;=1600px JPEG.</p><pre class="stage-sample">viewfinder_cropped.jpg (EXIF upright, &lt;=1600px) -&gt; Vision LLM base64 payload</pre></div><div class="stage-card"><h3 data-t-en="3. Fence-Stripped JSON → Excel" data-t-zh="3. 清洗 JSON 围栏并写入 Excel" data-t-ar="3. تنظيف JSON وتصدير Excel">3. Fence-Stripped JSON → Excel</h3><p data-t-en="Strips ```json fences returned by models and writes typed currency summary + item counts to extracted_records.xlsx." data-t-zh="自动剥离模型附带的 ```json 代码块围栏与多余解释文字，输出格式化账单表。" data-t-ar="إزالة علامات Markdown وحفظ الإجماليات في extracted_records.xlsx.">Strips ```json fences returned by models and writes typed currency summary + item counts to extracted_records.xlsx.</p><pre class="stage-sample">#ORD-70** | Ac** Su**** Co. | 2026-12-11 | $725.00 | 2 line items</pre></div></div>
+            <h3 style="font-size:1rem;margin-top:8px;" data-i18n="sec_arch">Technical Architecture &amp; Configuration Parameters</h3>
+            <p data-t-en="Recomputes exact PreviewView FILL_CENTER scale = max(pw/rw, ph/rh) and center offsets, inversely maps UI coordinates onto rotated upright sensor pixels, pads 7% (min 28px), downscales to 1600px JPEG, and strips markdown fences from Vision LLM JSON responses." data-t-zh="先按 EXIF 旋转交换宽高，计算 FILL_CENTER 等比缩放与居中偏移量将 UI 选区逆向投射回真实像素；四周自动外扩 7%（不低于 28px）后高质量缩放至 1600px 送入通用 Vision LLM 并清洗入表。" data-t-ar="حساب معامل التحجيم والإزاحة عكسياً، إضافة الهامش، تقليص الصورة، ثم تنظيف مخرجات JSON وتصدير Excel.">Recomputes exact PreviewView FILL_CENTER scale = max(pw/rw, ph/rh) and center offsets, inversely maps UI coordinates onto rotated upright sensor pixels, pads 7% (min 28px), downscales to 1600px JPEG, and strips markdown fences from Vision LLM JSON responses.</p>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_param">Parameter</th><th data-i18n="th_default">Default</th><th data-i18n="th_purpose">Role in Pipeline</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">margin_ratio</td><td class="spec-code-cell">0.07</td><td><span data-t-en="7% elastic padding around cropped target box" data-t-zh="取景裁剪框四周外扩 7% 防截断安全余量" data-t-ar="هامش أمان بنسبة 7%">7% elastic padding around cropped target box</span></td></tr><tr><td class="spec-code-cell">min_margin_px</td><td class="spec-code-cell">28</td><td><span data-t-en="Minimum pixel padding for tight small selections" data-t-zh="极小选区时的保底像素边距（不低于 28px）" data-t-ar="الحد الأدنى للهامش بالبكسل">Minimum pixel padding for tight small selections</span></td></tr><tr><td class="spec-code-cell">max_dim</td><td class="spec-code-cell">1600</td><td><span data-t-en="Longest dimension before JPEG Vision upload" data-t-zh="发送视觉模型前的最长边尺寸限制" data-t-ar="أقصى أبعاد قبل الإرسال">Longest dimension before JPEG Vision upload</span></td></tr><tr><td class="spec-code-cell">LLM_API_KEY / BASE_URL</td><td class="spec-code-cell">env var</td><td><span data-t-en="Any OpenAI-compatible Vision endpoint (offline mock supported)" data-t-zh="支持任意 OpenAI 兼容视觉接口环境变量（含离线测试）" data-t-ar="متغيرات البيئة لمزود الرؤية">Any OpenAI-compatible Vision endpoint (offline mock supported)</span></td></tr></tbody>
+              </table>
             </div>
           </section>
 
-          <section>
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
-            <div class="pso-grid">
-              <div class="pso-card">
-                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
-                <p data-t-en="Naive percentage crops slice off invoice edges when preview aspect ratios differ from camera sensors, while raw 12MP uploads waste Vision LLM tokens." data-t-zh="直接按百分比裁剪会在屏幕与传感器宽高比不同时切掉边缘文字，原图直传也会拖慢多模态推理并浪费成本。" data-t-ar="القص بالنسبة المئوية المباشرة يقتطع الحواف عند اختلاف أبعاد الشاشة عن الحساس.">Naive percentage crops slice off invoice edges when preview aspect ratios differ from camera sensors, while raw 12MP uploads waste Vision LLM tokens.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
-                <p data-t-en="Calculates max(pw/rw, ph/rh) scale + center offset, maps UI coordinates inversely, applies LANCZOS resize + EXIF transpose, and strips markdown fences from JSON." data-t-zh="完整实现 FILL_CENTER 逆矩阵公式，自动处理 90°/270° 旋转交换与 7% 扩边，并使用 env 变量驱动开放视觉模型端点。" data-t-ar="حساب معامل التحجيم والإزاحة عكسياً مع تنظيف مخرجات JSON وتصدير Excel.">Calculates max(pw/rw, ph/rh) scale + center offset, maps UI coordinates inversely, applies LANCZOS resize + EXIF transpose, and strips markdown fences from JSON.</p>
-              </div>
-              <div class="pso-card">
-                <h3 data-i18n="lbl_result">Verified Outcome</h3>
-                <p data-t-en="Exact boundary preservation on mobile captures and deterministic JSON-to-.xlsx parsing tested in CI." data-t-zh="移动端框选裁切精度严格对齐，完整覆盖旋转与边框边界测试。" data-t-ar="دقة قص عالية للصور الميدانية مع اختبارات وحدة متكاملة.">Exact boundary preservation on mobile captures and deterministic JSON-to-.xlsx parsing tested in CI.</p>
-              </div>
-            </div>
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_demo">3. Live Execution Walkthrough</h2>
+            <p data-t-en="Eliminates clipped boundary characters on mobile scans and delivers structured line items directly into styled Excel spreadsheets." data-t-zh="彻底消除手机框选偏位与贴边切字问题，精准抽取出明细行并生成货币格式 Excel。" data-t-ar="قص دقيق بدون اقتطاع الحروف مع استخراج منظم للفواتير إلى Excel.">Eliminates clipped boundary characters on mobile scans and delivers structured line items directly into styled Excel spreadsheets.</p>
+            <figure class="zoom-figure">
+              <button type="button" class="zoom-trigger" data-zoom-src="../assets/repos/viewfinder-crop-llm-extractor/demo.gif" data-zoom-alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor — Animated Execution Walkthrough">
+                <img src="../assets/repos/viewfinder-crop-llm-extractor/demo.gif" alt="FILL_CENTER Camera Viewfinder Inverse Crop &amp; Vision LLM Extractor animated walkthrough" loading="lazy">
+                <span class="zoom-hint-badge" data-i18n="zoom_hint">Click to Zoom</span>
+              </button>
+              <figcaption class="zoom-caption" data-i18n="cap_gif">Step-by-Step Pipeline Execution — Click animation to enlarge</figcaption>
+            </figure>
+            
           </section>
 
-          <section class="post-code-wrap">
-            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
-            <pre><code>scale = max(preview_width / float(rot_w), preview_height / float(rot_h))
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_contract">4. Deliverable Schema &amp; Production Safeguards</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead><tr><th data-i18n="th_field">Output Field / File</th><th data-i18n="th_fmt">Format / Type</th><th data-i18n="th_note">Specification</th></tr></thead>
+                <tbody><tr><td class="spec-code-cell">doc_ref / counterparty</td><td class="spec-code-cell">Text</td><td><span data-t-en="Extracted reference ID &amp; vendor name" data-t-zh="提取的单据编号与往来实体" data-t-ar="الرقم المرجعي واسم الجهة">Extracted reference ID &amp; vendor name</span></td></tr><tr><td class="spec-code-cell">currency_total</td><td class="spec-code-cell">$#,##0.00</td><td><span data-t-en="Typed numeric total rounded to 2 decimals" data-t-zh="强类型浮点金额（非纯文本）" data-t-ar="المبلغ المالي بصيغة رقمية">Typed numeric total rounded to 2 decimals</span></td></tr><tr><td class="spec-code-cell">line_items</td><td class="spec-code-cell">JSON Array</td><td><span data-t-en="Structured {sku, qty, unit_price} detail array" data-t-zh="包含 SKU、数量与单价的明细数组" data-t-ar="مصفوفة بنود الفاتورة">Structured {sku, qty, unit_price} detail array</span></td></tr></tbody>
+              </table>
+            </div>
+            <h3 style="font-size:1rem;margin-top:6px;" data-i18n="sub_safeguards">Production Edge Cases Handled</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Explicitly swaps sensor_width/height when rotation_degrees is 90 or 270 before computing scale factors." data-t-zh="90°/270° 旋转时严格交换传感器宽高后再计算 FILL_CENTER 比例。" data-t-ar="تبديل الطول والعرض تلقائياً عند التدوير 90/270 درجة.">Explicitly swaps sensor_width/height when rotation_degrees is 90 or 270 before computing scale factors.</div><div class="info-tile" data-t-en="Applies ImageOps.exif_transpose() so sideways phone JPEGs never arrive upside-down at Vision models." data-t-zh="强制执行 EXIF 自动摆正，避免侧拍照片识别率暴跌。" data-t-ar="ضبط اتجاه EXIF قبل إرسال الصورة للنموذج.">Applies ImageOps.exif_transpose() so sideways phone JPEGs never arrive upside-down at Vision models.</div><div class="info-tile" data-t-en="Rejects malformed non-JSON responses clearly with ValueError instead of crashing down-stream Excel writers." data-t-zh="遇到非规范模型返回明确抛出结构化异常，不污染下游工作簿。" data-t-ar="التعامل الآمن مع استجابات النموذج غير الصالحة.">Rejects malformed non-JSON responses clearly with ValueError instead of crashing down-stream Excel writers.</div></div>
+          </section>
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_code">5. Core Implementation &amp; Automated Verification</h2>
+            <div class="post-code-wrap">
+              <div class="code-head-bar">
+                <span>viewfinder-crop-llm-extractor — Core Logic</span>
+                <button type="button" class="code-copy-btn" id="code-copy-btn">Copy Code</button>
+              </div>
+              <pre><code id="core-code-block">scale = max(preview_width / float(rot_w), preview_height / float(rot_h))
 offset_x = (rot_w * scale - preview_width) / 2.0
 offset_y = (rot_h * scale - preview_height) / 2.0
 raw_left = (norm_l * preview_width + offset_x) / scale
-raw_right = (norm_r * preview_width + offset_x) / scale</code></pre>
+raw_right = (norm_r * preview_width + offset_x) / scale
+margin_x = max(float(min_margin_px), (raw_right - raw_left) * margin_ratio)
+left, right = max(0, int(round(raw_left - margin_x))), min(rot_w, int(round(raw_right + margin_x)))</code></pre>
+            </div>
+            <pre class="cli-box">python vision_extractor.py --output-dir out
+python -m unittest discover -s tests -v</pre>
+            <h3 style="font-size:1rem;" data-i18n="sub_tests">Automated Test Coverage</h3>
+            <div class="bullet-grid"><div class="info-tile" data-t-en="Mathematically verifies 4:3 sensor inside 9:16 portrait preview inverse projection within ±2px." data-t-zh="数学断言验证 4:3 传感器在 9:16 竖屏取景中的逆投影坐标精确到 ±2px。" data-t-ar="التحقق الرياضي من دقة الإسقاط العكسي.">Mathematically verifies 4:3 sensor inside 9:16 portrait preview inverse projection within ±2px.</div><div class="info-tile" data-t-en="Asserts optimize_image_for_ai() downscales 2400x1800 to exact max_dim=1200." data-t-zh="测试 2400x1800 原图正确压缩至 1200px。" data-t-ar="اختبار تقليص أبعاد الصورة.">Asserts optimize_image_for_ai() downscales 2400x1800 to exact max_dim=1200.</div><div class="info-tile" data-t-en="Tests markdown-fenced Vision JSON parsing + .xlsx and .csv deliverable export." data-t-zh="测试剥离 ```json 围栏与产出 Excel/CSV 文件。" data-t-ar="اختبار تنظيف مخرجات JSON وتصدير Excel.">Tests markdown-fenced Vision JSON parsing + .xlsx and .csv deliverable export.</div></div>
           </section>
 
           
+
+          <section class="post-section">
+            <h2 class="post-section-title" data-i18n="sec_usecases">6. Extensible Use Cases Built on This Architecture</h2>
+            <div class="bullet-grid"><div class="info-tile info-tile--usecase" data-t-en="Mobile field expense &amp; warehouse packing-slip scanner apps feeding accounting ERPs" data-t-zh="外勤发票、仓库装箱单手机框选拍照直入财务 ERP" data-t-ar="مسح فواتير المصروفات وقوائم الشحن ميدانياً">Mobile field expense &amp; warehouse packing-slip scanner apps feeding accounting ERPs</div><div class="info-tile info-tile--usecase" data-t-en="Logistics waybill / meter / nameplate photo-crop-and-OCR mobile backends" data-t-zh="电表读数、物流面单、设备铭牌移动端取景识别后端" data-t-ar="قراءة العدادات وبوالص الشحن بالكاميرا">Logistics waybill / meter / nameplate photo-crop-and-OCR mobile backends</div><div class="info-tile info-tile--usecase" data-t-en="EdTech / exam crop-and-solve apps needing crisp isolated region capture before LLM inference" data-t-zh="拍照搜题/批改类 App 高精度框选裁剪与模型预处理网关" data-t-ar="تطبيقات التصوير الميداني وتحليل المقاطع المحددة">EdTech / exam crop-and-solve apps needing crisp isolated region capture before LLM inference</div></div>
+          </section>
         </article>
 
             <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
@@ -128,10 +155,10 @@ raw_right = (norm_r * preview_width + offset_x) / scale</code></pre>
         <div class="inquiry-grid">
           <label class="inquiry-field">
             <span data-i18n="lbl_output">Preferred Deliverable Format</span>
-            <select id="inq-output"><option value="Python Backend Crop + Vision API Service">Python Backend Crop + Vision API Service</option><option value="Kotlin/Web Geometry Port + FastAPI Extractor">Kotlin/Web Geometry Port + FastAPI Extractor</option><option value="End-to-End JSON + Excel Output Pipeline">End-to-End JSON + Excel Output Pipeline</option></select>
+            <select id="inq-output"><option value="Python Crop + Vision API Backend">Python Crop + Vision API Backend</option><option value="Kotlin/Web Geometry Port + FastAPI Extractor">Kotlin/Web Geometry Port + FastAPI Extractor</option><option value="End-to-End JSON + Excel Output Pipeline">End-to-End JSON + Excel Output Pipeline</option></select>
           </label>
           <label class="inquiry-field">
-            <span data-t-en="Client Platform &amp; Expected Schema" data-t-zh="前端相机平台与目标提取字段" data-t-ar="منصة الكاميرا والمخرجات المطلوبة">Client Platform &amp; Expected Schema</span>
+            <span data-t-en="Client Platform &amp; Expected Schema" data-t-zh="前端相机平台与抽取字段" data-t-ar="منصة الكاميرا والمخرجات المطلوبة">Client Platform &amp; Expected Schema</span>
             <input id="inq-volume" type="text" value="Android CameraX / Web canvas viewfinder + OpenAI-compatible Vision LLM" />
           </label>
           <label class="inquiry-field">
@@ -141,8 +168,8 @@ raw_right = (norm_r * preview_width + offset_x) / scale</code></pre>
         </div>
 
         <label class="inquiry-field" style="margin-bottom:14px;">
-          <span data-t-en="Required Attachments (Sample Photos &amp; Target JSON)" data-t-zh="必备附件（请附原始拍照样本与目标 JSON 字段）" data-t-ar="المرفقات المطلوبة (صور تجريبية وهيكلة JSON)">Required Attachments (Sample Photos &amp; Target JSON)</span>
-          <textarea id="inq-specs" rows="3">Please attach 2–3 redacted camera photos + target JSON schema so I can scope accuracy and latency.</textarea>
+          <span data-t-en="Reference Materials (Attach Sample Captures &amp; Target JSON)" data-t-zh="请附参考素材（2–3 张真实拍照样本与目标 JSON 结构）" data-t-ar="المواد المرجعية (صور تجريبية وهيكلة JSON)">Reference Materials (Attach Sample Captures &amp; Target JSON)</span>
+          <textarea id="inq-specs" rows="3">Attach 2–3 representative camera captures + target JSON fields and latency expectations.</textarea>
         </label>
 
         <label class="inquiry-field">
@@ -166,22 +193,36 @@ raw_right = (norm_r * preview_width + offset_x) / scale</code></pre>
           <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">viewfinder-crop-llm-extractor</h2>
           <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
           <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/viewfinder-crop-llm-extractor" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
-          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Request Scope & Quote ↓</a>
         </div>
 
         <div class="sidebar-card">
-          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <h3 style="font-size:0.94rem;">Tech Stack</h3>
           <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Pillow</span><span class="stack-tag">httpx</span><span class="stack-tag">Vision LLM</span><span class="stack-tag">openpyxl</span></div>
-          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
-          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+          <h3 style="font-size:0.94rem;margin-top:8px;" data-i18n="side_deliverables">What You Receive</h3>
+          <ul class="deliverables-list">
+            <li data-i18n="deliv_1">• Documented Python / JS source code</li>
+            <li data-i18n="deliv_2">• Automated unit test suite &amp; CLI runner</li>
+            <li data-i18n="deliv_3">• Formatted Excel (.xlsx), CSV or JSON outputs</li>
+            <li data-i18n="deliv_4">• Setup instructions &amp; async support</li>
+          </ul>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:6px;">Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
         </div>
       </aside>
     </div>
   </main>
 
+  <dialog id="img-lightbox" aria-label="Image zoom lightbox">
+    <div class="lightbox-head">
+      <span id="lightbox-caption" style="font-size:0.9rem;font-weight:700;"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" alt="" />
+  </dialog>
+
   <footer class="blog-footer">
     <div class="blog-footer-inner">
-      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div><strong>Raymond Hu</strong> • Python Automation, AI Vision &amp; Data Engineering</div>
       <div>
         <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
         <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>

@@ -5,36 +5,51 @@
   const I18N = {
     en: {
       nav_home: 'Home',
-      hero_eyebrow: 'PYTHON AUTOMATION, AI VISION & DATA ENGINEERING BLOG',
-      hero_title: 'Production Automation Case Studies, Real UI Walkthroughs & Open-Source Starters',
-      hero_sub: '14 tested repositories & interactive labs — ordered newest first. All client identifiers are NDA-masked (**). Inspect any workflow or reach out directly at mr.husiling@gmail.com.',
-      cat_all: 'All Cases (14)',
-      cat_data: 'Data, PDF & Scraping (8)',
-      cat_vision: 'Vision, OCR & STEM (3)',
-      cat_infra: 'API, Media & Daemon (3)',
+      hero_title: 'PYTHON AUTOMATION, AI VISION & DATA ENGINEERING',
+      hero_sub: 'Production Automation Case Studies, Real UI Walkthroughs & Open-Source Starters',
+      chip_ci: 'Tested Repositories • CI Passing',
+      cat_all: 'All Cases',
+      cat_data: 'Data, PDF & Scraping',
+      cat_vision: 'Vision, OCR & STEM',
+      cat_infra: 'API, Media & Daemon',
       pop_title: 'Direct Contact — Raymond Hu',
       pop_gmail: 'Open in Gmail Web',
       pop_mailto: 'Open Default Mail App',
       pop_copy: 'Copy Email Address',
-      read_more: 'Read Case Study →',
-      back_home: '← All Case Studies',
-      sec_visual: 'Scenario-Authentic Visual Walkthrough (NDA Masked **)',
-      sec_pso: 'Architecture Breakdown',
-      lbl_challenge: 'Client Challenge',
-      lbl_arch: 'Engineering Architecture',
-      lbl_result: 'Verified Outcome',
-      sec_code: 'Core Implementation Highlight',
-      sec_lab: 'Interactive Browser Lab',
+      read_more: 'Explore Case Study →',
+      back_home: '← Back to All Case Studies',
+      sec_problem: '1. Original Challenge & Interface Overview',
+      sec_stages: '2. End-to-End Transformation Walkthrough (Input → Processing → Deliverable)',
+      sec_arch: 'Technical Architecture & Configuration Parameters',
+      th_param: 'Parameter',
+      th_default: 'Default',
+      th_purpose: 'Role in Pipeline',
+      sec_demo: '3. Live Execution Walkthrough',
+      sec_contract: '4. Deliverable Schema & Production Safeguards',
+      th_field: 'Output Field / File',
+      th_fmt: 'Format / Type',
+      th_note: 'Specification',
+      sub_safeguards: 'Production Edge Cases Handled',
+      sec_code: '5. Core Implementation & Automated Verification',
+      sub_tests: 'Automated Test Coverage',
+      sec_lab: 'Interactive Browser Playground',
+      sec_usecases: '6. Extensible Use Cases Built on This Architecture',
+      zoom_hint: 'Click to Zoom',
       side_github: 'Source Repository & CI',
       side_view_gh: 'View Repository on GitHub ↗',
       side_ci: 'GitHub Actions CI: Passing',
-      side_jump_sample: 'Jump to Free Sample Brief ↓',
-      side_jump_quote: 'Jump to Scope & Quote ↓',
+      side_jump_sample: 'Request Free Sample ↓',
+      side_jump_quote: 'Request Scope & Quote ↓',
+      side_deliverables: 'What You Receive',
+      deliv_1: '• Documented Python / JS source code',
+      deliv_2: '• Automated unit test suite & CLI runner',
+      deliv_3: '• Formatted Excel (.xlsx), CSV or JSON outputs',
+      deliv_4: '• Setup instructions & async support',
       form_title_sample: 'Request a Free Sample Preview',
-      form_sub_sample: 'Verify accuracy before committing. Fill out your target schema below and attach 1–2 NDA-safe sample files (or a public URL) in your email to mr.husiling@gmail.com.',
+      form_sub_sample: 'Verify accuracy on your real files first. Configure your target schema below and attach 1–2 sample files (or a public URL) in your email to mr.husiling@gmail.com.',
       form_attach_sample: 'Required in Email: Attach 1–2 sample PDFs/spreadsheets or paste your public target URL + desired output columns.',
       form_title_quote: 'Project Scope Assessment & Quote',
-      form_sub_quote: 'Custom vision, backend API, or media pipelines are scoped by complexity. Share your specs below and email reference files to mr.husiling@gmail.com for timeline & pricing.',
+      form_sub_quote: 'Custom vision, backend API, and media pipelines are scoped by input complexity. Share your environment and email reference files to mr.husiling@gmail.com for timeline & pricing.',
       form_attach_quote: 'Required in Email: Attach 2–3 representative sample inputs (scans, scripts, or specs) and describe your target environment.',
       lbl_output: 'Preferred Deliverable Format',
       lbl_email: 'Your Reply Email (Optional)',
@@ -42,95 +57,122 @@
       btn_gmail: 'Send via Gmail Web ↗',
       btn_mailto: 'Open Mail App (mailto:) ↗',
       btn_copy: 'Copy Brief & Email',
-      tab_png: 'Interface Screenshot',
-      tab_gif: 'Animated Walkthrough',
-      tab_video: 'Rendered MP4 Sample',
+      cap_preview: 'Interface Overview — Click image to enlarge',
+      cap_gif: 'Step-by-Step Pipeline Execution — Click animation to enlarge',
     },
     zh: {
       nav_home: '首页',
-      hero_eyebrow: 'PYTHON 自动化、AI 视觉与数据工程实战博客',
-      hero_title: '全栈自动化案例库、真实界面演示与开源工程样板',
-      hero_sub: '14 个经 CI 验证的开源项目与交互实验室（按最新时间倒序排列）。所有样例已按 NDA 规则用 ** 脱敏，欢迎直接联系 mr.husiling@gmail.com。',
-      cat_all: '全部项目 (14)',
-      cat_data: '数据清洗、PDF 与抓取 (8)',
-      cat_vision: '视觉 AI、OCR 与公式排版 (3)',
-      cat_infra: 'API、音视频与守护进程 (3)',
+      hero_title: 'PYTHON 自动化、AI 视觉与数据工程',
+      hero_sub: '生产级自动化案例研究、真实界面演示与开源工程样板',
+      chip_ci: '经自动化测试验证 • CI 通过',
+      cat_all: '全部案例',
+      cat_data: '数据清洗、PDF 与抓取',
+      cat_vision: '视觉 AI、OCR 与公式排版',
+      cat_infra: 'API、音视频与守护进程',
       pop_title: '直接联系 Raymond Hu',
       pop_gmail: '打开 Gmail 网页版写信',
       pop_mailto: '唤起本地默认邮件客户端',
       pop_copy: '复制联系邮箱',
-      read_more: '查看案例详情 →',
+      read_more: '查看深度案例详情 →',
       back_home: '← 返回全部案例首页',
-      sec_visual: '分场景脱敏界面演示（NDA ** 遮罩）',
-      sec_pso: '业务拆解与技术架构',
-      lbl_challenge: '业务痛点',
-      lbl_arch: '核心架构实现',
-      lbl_result: '可验证交付结果',
-      sec_code: '核心脱敏代码片段',
+      sec_problem: '一、原始业务需求、痛点与界面总览',
+      sec_stages: '二、全链路数据流转演示（原始输入 → 中间处理 → 成品输出）',
+      sec_arch: '实现架构与核心参数配置表',
+      th_param: '参数名称',
+      th_default: '默认值 / 策略',
+      th_purpose: '工程作用说明',
+      sec_demo: '三、动态运行过程实录',
+      sec_contract: '四、标准交付结构与生产边界防翻车机制',
+      th_field: '输出字段 / 交付文件',
+      th_fmt: '类型 / 格式',
+      th_note: '规范说明',
+      sub_safeguards: '真实生产环境防错设计',
+      sec_code: '五、真实核心代码与自动化测试覆盖',
+      sub_tests: '单元测试验证点',
       sec_lab: '在线交互体验区',
-      side_github: 'GitHub 源码与 CI 状态',
+      sec_usecases: '六、可直接扩展落地的相似业务场景',
+      zoom_hint: '点击放大看细节',
+      side_github: 'GitHub 源码与构建状态',
       side_view_gh: '前往 GitHub 仓库 ↗',
       side_ci: 'GitHub Actions 测试已通过',
-      side_jump_sample: '填写 Free Sample 试做表单 ↓',
-      side_jump_quote: '填写需求评估与报价单 ↓',
+      side_jump_sample: '填写 Free Sample 试做单 ↓',
+      side_jump_quote: '填写项目需求评估单 ↓',
+      side_deliverables: '标准交付清单',
+      deliv_1: '• 带注释的可复用 Python / JS 源码',
+      deliv_2: '• 自动化单元测试脚本与 CLI 启动命令',
+      deliv_3: '• 成品 .xlsx 工作簿 / BOM CSV / JSON',
+      deliv_4: '• 部署文档与高效书面异步支持',
       form_title_sample: '申请免费试做样例（Free Sample）',
-      form_sub_sample: '先看结果再决定合作。请在下方配置目标输出要求，并在发往 mr.husiling@gmail.com 的邮件中附上 1–2 份脱敏样例文件或公开目标网址。',
-      form_attach_sample: '邮件必填提醒：请务必附上 1–2 份样例文件（或公开目标网址）及所需输出字段要求，以便为您生成实测样例。',
+      form_sub_sample: '先看实测结果再决定合作。请配置目标输出要求，并在发往 mr.husiling@gmail.com 的邮件中附上 1–2 份样例文件或公开目标网址。',
+      form_attach_sample: '邮件必填提醒：请务必附上 1–2 份代表性样例文件（或公开目标网址）及所需输出字段要求，以便为您生成实测样例。',
       form_title_quote: '项目需求评估与报价（Scope & Quote）',
-      form_sub_quote: '视觉处理、API 接口与音视频管线需按输入复杂度评估。请在下方补充环境与规模并附上参考素材发往 mr.husiling@gmail.com，便于精准报价。',
-      form_attach_quote: '邮件必填提醒：请随邮件附上 2–3 份参考素材/原图/接口文档与预期验收标准，便于快速评估工期与报价。',
+      form_sub_quote: '视觉处理、API 接口与音视频管线需按实际复杂度评估。请补充环境与规模并附上参考素材发往 mr.husiling@gmail.com，便于精确评估工期与报价。',
+      form_attach_quote: '邮件必填提醒：请随邮件附上 2–3 份参考素材/原图/接口文档及运行环境要求，便于快速评估报价。',
       lbl_output: '期望交付形式',
       lbl_email: '您的回信邮箱（选填）',
       lbl_preview: '可直接发送的邮件正文（收件人：mr.husiling@gmail.com）',
       btn_gmail: '用 Gmail 网页版发送 ↗',
       btn_mailto: '用默认邮件客户端发送 ↗',
       btn_copy: '一键复制正文与邮箱',
-      tab_png: '真实界面截图',
-      tab_gif: '交互过程动图',
-      tab_video: '真实 MP4 成片预览',
+      cap_preview: '静态界面概览 — 点击图片可灯箱放大',
+      cap_gif: '动态执行过程演示 — 点击动图可灯箱放大',
     },
     ar: {
       nav_home: 'الرئيسية',
-      hero_eyebrow: 'مدونة أتمتة Python والرؤية الحاسوبية وهندسة البيانات',
-      hero_title: 'دراسات حالة عملية، واجهات حقيقية ومستودعات برمجية مختبرة',
-      hero_sub: '14 مشروعاً ومختبراً تفاعلياً مرتبة من الأحدث للأقدم. جميع العينات محمية بالرمز ** وفق NDA. تواصل مباشرة عبر mr.husiling@gmail.com.',
-      cat_all: 'كل المشاريع (14)',
-      cat_data: 'البيانات و PDF والاستخراج (8)',
-      cat_vision: 'الرؤية الحاسوبية و KaTeX (3)',
-      cat_infra: 'الخوادم والفيديو والأتمتة (3)',
+      hero_title: 'أتمتة PYTHON والرؤية الحاسوبية وهندسة البيانات',
+      hero_sub: 'دراسات حالة إنتاجية، عروض واجهات حقيقية ومستودعات برمجية مفتوحة المصدر',
+      chip_ci: 'مستودعات مختبرة • اختبارات CI ناجحة',
+      cat_all: 'كل المشاريع',
+      cat_data: 'البيانات و PDF والاستخراج',
+      cat_vision: 'الرؤية الحاسوبية و KaTeX',
+      cat_infra: 'الخوادم والفيديو والأتمتة',
       pop_title: 'تواصل مباشر — Raymond Hu',
       pop_gmail: 'فتح عبر Gmail الويب',
       pop_mailto: 'فتح تطبيق البريد الافتراضي',
       pop_copy: 'نسخ البريد الإلكتروني',
-      read_more: 'اقرأ تفاصيل المشروع ←',
-      back_home: '→ العودة لكل المشاريع',
-      sec_visual: 'معاينة الواجهة الحقيقية (بيانات محمية **)',
-      sec_pso: 'تحليل التحدي والبنية التقنية',
-      lbl_challenge: 'مشكلة العميل',
-      lbl_arch: 'البنية الهندسية',
-      lbl_result: 'النتيجة المتحققة',
-      sec_code: 'مقتطف الكود الأساسي',
-      sec_lab: 'مختبر تفاعلي مباشر',
+      read_more: 'استكشف دراسة الحالة ←',
+      back_home: '→ العودة لجميع المشاريع',
+      sec_problem: '1. التحدي الأصلي ونظرة عامة على الواجهة',
+      sec_stages: '2. مراحل التحويل التفصيلية (المدخلات ← المعالجة ← المخرجات)',
+      sec_arch: 'البنية التقنية وجدول المعاملات الأساسية',
+      th_param: 'المعامل',
+      th_default: 'القيمة الافتراضية',
+      th_purpose: 'الدور الهندسي',
+      sec_demo: '3. العرض المتحرك للتنفيذ الحي',
+      sec_contract: '4. هيكل المخرجات وضمانات الإنتاج',
+      th_field: 'الحقل / الملف الناتج',
+      th_fmt: 'النوع / الصيغة',
+      th_note: 'المواصفات',
+      sub_safeguards: 'معالجة الحالات الحدية في الإنتاج',
+      sec_code: '5. الكود الأساسي وتغطية الاختبارات الآلية',
+      sub_tests: 'حالات الاختبار المتحققة',
+      sec_lab: 'مختبر المتصفح التفاعلي',
+      sec_usecases: '6. حالات استخدام مشابهة قابلة للتوسيع',
+      zoom_hint: 'انقر للتكبير',
       side_github: 'المستودع البرمجي وحالة CI',
       side_view_gh: 'عرض المستودع على GitHub ↗',
       side_ci: 'اختبارات GitHub Actions ناجحة',
-      side_jump_sample: 'انتقل لنموذج العينة المجانية ↓',
-      side_jump_quote: 'انتقل لتقييم المتطلبات وعرض السعر ↓',
+      side_jump_sample: 'اطلب عينة مجانية ↓',
+      side_jump_quote: 'اطلب تقييم المشروع والسعر ↓',
+      side_deliverables: 'ما ستحصل عليه',
+      deliv_1: '• كود برمجي موثق بلغة Python / JS',
+      deliv_2: '• اختبارات وحدة آلية وأوامر تشغيل CLI',
+      deliv_3: '• مخرجات Excel (.xlsx) و CSV و JSON منسقة',
+      deliv_4: '• دليل إعداد وتواصل كتابي مرن',
       form_title_sample: 'اطلب معاينة عينة مجانية (Free Sample)',
-      form_sub_sample: 'تحقق من الدقة قبل الدفع. حدد المخرجات المطلوبة وأرفق 1–2 ملف عينة (أو رابطاً عاماً) في رسالتك إلى mr.husiling@gmail.com.',
+      form_sub_sample: 'تحقق من الدقة على بياناتك الفعلية أولاً. حدد المخرجات المطلوبة وأرفق 1–2 ملف عينة (أو رابطاً عاماً) عبر mr.husiling@gmail.com.',
       form_attach_sample: 'مطلوب في البريد: أرفق 1–2 ملف عينة أو الرابط العام مع أسماء الأعمدة المطلوبة.',
       form_title_quote: 'تقييم متطلبات المشروع وعرض السعر',
-      form_sub_quote: 'تعتمد مشاريع الرؤية والواجهات والفيديو على مواصفات التشغيل. شارك تفاصيلك وأرفق الملفات المرجعية عبر mr.husiling@gmail.com.',
-      form_attach_quote: 'مطلوب في البريد: أرفق 2–3 عينات مرجعية أو مواصفات البيئة التقنية لتقدير التكلفة والمدة بدقة.',
+      form_sub_quote: 'تُقدّر مشاريع الرؤية والواجهات والفيديو حسب التعقيد. شارك مواصفاتك وأرفق الملفات المرجعية عبر mr.husiling@gmail.com لتحديد التكلفة والمدة.',
+      form_attach_quote: 'مطلوب في البريد: أرفق 2–3 عينات مرجعية أو مواصفات البيئة التقنية.',
       lbl_output: 'صيغة التسليم المفضلة',
       lbl_email: 'بريدك الإلكتروني للرد (اختياري)',
       lbl_preview: 'نص البريد الجاهز للإرسال (إلى: mr.husiling@gmail.com)',
       btn_gmail: 'إرسال عبر Gmail الويب ↗',
       btn_mailto: 'فتح تطبيق البريد (mailto:) ↗',
       btn_copy: 'نسخ النص والبريد',
-      tab_png: 'لقطة الواجهة',
-      tab_gif: 'عرض متحرك GIF',
-      tab_video: 'مقطع فيديو MP4',
+      cap_preview: 'نظرة عامة على الواجهة — انقر للتكبير',
+      cap_gif: 'تنفيذ حي خطوة بخطوة — انقر للتكبير',
     },
   };
 
@@ -170,8 +212,6 @@
       a.dataset.baseHref = base;
       a.setAttribute('href', `${base}?lang=${lang}`);
     });
-
-    window.dispatchEvent(new CustomEvent('rh:langchange', { detail: { lang } }));
   }
 
   function initHeaderEmailPopover() {
@@ -191,9 +231,9 @@
     }
   }
 
-  function initMasonryFilters() {
+  function initGridFilters() {
     const pills = [...document.querySelectorAll('[data-cat-filter]')];
-    const cards = [...document.querySelectorAll('.masonry-card[data-cat]')];
+    const cards = [...document.querySelectorAll('.case-card-item[data-cat]')];
     if (!pills.length) return;
 
     pills.forEach((pill) => {
@@ -208,19 +248,39 @@
     });
   }
 
-  function initPostMediaTabs() {
-    const btns = [...document.querySelectorAll('[data-media-target]')];
-    const panels = [...document.querySelectorAll('[data-media-panel]')];
-    if (!btns.length) return;
+  function initLightbox() {
+    const dialog = document.getElementById('img-lightbox');
+    if (!dialog) return;
+    const imgEl = document.getElementById('lightbox-img');
+    const capEl = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
 
-    btns.forEach((btn) => {
+    document.querySelectorAll('[data-zoom-src]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.mediaTarget;
-        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        panels.forEach((p) => {
-          p.hidden = p.dataset.mediaPanel !== target;
-        });
+        imgEl.src = btn.dataset.zoomSrc;
+        imgEl.alt = btn.dataset.zoomAlt || '';
+        capEl.textContent = btn.dataset.zoomAlt || '';
+        dialog.showModal();
       });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  function initCodeCopy() {
+    const btn = document.getElementById('code-copy-btn');
+    const pre = document.getElementById('core-code-block');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        const old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch { /* ignore */ }
     });
   }
 
@@ -247,7 +307,7 @@
         ? `Hi Raymond,\n\nI would like to request a Free Sample for: ${projectTitle}`
         : `Hi Raymond,\n\nI would like a Project Scope & Quote assessment for: ${projectTitle}`;
       const attachLine = mode === 'free_sample'
-        ? '[Attachments included in this email: 1-2 redacted sample files or public URL]'
+        ? '[Attachments included in this email: 1-2 sample files or public URL]'
         : '[Attachments included in this email: reference scans/docs/environment specs]';
 
       const body = [
@@ -273,18 +333,16 @@
       el.addEventListener('change', rebuildLinks);
     });
 
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const text = `To: ${EMAIL}\nSubject: ${mode === 'free_sample' ? '[Free Sample]' : '[Scope & Quote]'} ${projectTitle}\n\n${previewBox.value}`;
-        try {
-          await navigator.clipboard.writeText(text);
-          statusEl.textContent = `Copied brief & ${EMAIL} to clipboard!`;
-        } catch {
-          previewBox.select();
-          statusEl.textContent = `Please copy above and send to ${EMAIL}.`;
-        }
-      });
-    }
+    copyBtn?.addEventListener('click', async () => {
+      const text = `To: ${EMAIL}\nSubject: ${mode === 'free_sample' ? '[Free Sample]' : '[Scope & Quote]'} ${projectTitle}\n\n${previewBox.value}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = `Copied brief & ${EMAIL} to clipboard!`;
+      } catch {
+        previewBox.select();
+        statusEl.textContent = `Please copy above and send to ${EMAIL}.`;
+      }
+    });
 
     rebuildLinks();
   }
@@ -355,21 +413,19 @@
 
     wpInput.addEventListener('input', applyFilter);
     ctInput.addEventListener('input', applyFilter);
-    if (fileInput) {
-      fileInput.addEventListener('change', (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        const img = new Image();
-        img.onload = () => {
-          beforeCanvas.width = Math.min(640, img.width);
-          beforeCanvas.height = Math.round(img.height * (beforeCanvas.width / img.width));
-          beforeCanvas.getContext('2d').drawImage(img, 0, 0, beforeCanvas.width, beforeCanvas.height);
-          applyFilter();
-          URL.revokeObjectURL(img.src);
-        };
-        img.src = URL.createObjectURL(f);
-      });
-    }
+    fileInput?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        beforeCanvas.width = Math.min(640, img.width);
+        beforeCanvas.height = Math.round(img.height * (beforeCanvas.width / img.width));
+        beforeCanvas.getContext('2d').drawImage(img, 0, 0, beforeCanvas.width, beforeCanvas.height);
+        applyFilter();
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(f);
+    });
     drawSample();
   }
 
@@ -411,8 +467,9 @@
     });
     applyLanguage(getSavedLang());
     initHeaderEmailPopover();
-    initMasonryFilters();
-    initPostMediaTabs();
+    initGridFilters();
+    initLightbox();
+    initCodeCopy();
     initInquiryWidget();
     initWhitenerMiniLab();
     initKatexMiniLab();
