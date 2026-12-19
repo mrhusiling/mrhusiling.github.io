@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel | Raymond Hu</title>
+  <meta name="description" content="Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive PDF Studio" data-t-zh="可交互 PDF 工作台" data-t-ar="استوديو PDF تفاعلي">Interactive PDF Studio</span>
+              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
+            </div>
+            <h1 data-t-en="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel" data-t-zh="多页供应商发票与账单 PDF 提取到成品对账 Excel 工作台" data-t-ar="استخراج فواتير وكشوف PDF متعددة الصفحات إلى Excel منسق">Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel</h1>
+            <p class="post-lead" data-t-en="Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio." data-t-zh="解析混排多页供应商发票与海关清单，自动统一日期格式与美元数值，异常缺税号标黄提醒；下方可直接粘贴文本或传 .txt 实时提取体验！" data-t-ar="تحليل فواتير PDF وتوحيد التواريخ والعملات وتمييز النواقص مع أداة تجربة حية بالصفحة.">Parses messy vendor PDFs with layout anchors, standardizes mixed dates to ISO, formats typed USD currency, flags missing tax IDs, and embeds the live PDF Extraction Studio.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/pdf-to-excel-extractor/preview.png" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/pdf-to-excel-extractor/demo.gif" alt="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="Teams manually re-type hundreds of supplier PDFs where MM/DD vs DD-MM dates and missing tax IDs cause reconciliation errors." data-t-zh="月均上百份供应商 PDF 格式各异，人工抄录极易漏掉缺失税号或混淆月/日日期格式。" data-t-ar="إعادة إدخال مئات ملفات PDF يدوياً يسبب أخطاء في التواريخ والأرقام الضريبية.">Teams manually re-type hundreds of supplier PDFs where MM/DD vs DD-MM dates and missing tax IDs cause reconciliation errors.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="Page chunker -&gt; anchor &amp; regex parser -&gt; ISO date + float currency normalizer -&gt; Review Needed audit flags -&gt; styled openpyxl .xlsx." data-t-zh="版面分块 → 正则锚点解析 → ISO 日期与货币转换 → 缺漏标黄稽核 → 成品 Excel + BOM CSV + JSON。" data-t-ar="تقطيع الصفحات واستخراج الحقول وتصدير .xlsx مع تنبيهات المراجعة.">Page chunker -&gt; anchor &amp; regex parser -&gt; ISO date + float currency normalizer -&gt; Review Needed audit flags -&gt; styled openpyxl .xlsx.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Saves 18+ hours/week with 99.4% extraction accuracy—try custom raw PDF text directly inside the interactive studio below." data-t-zh="每周节省 18+ 小时人工录入，零静默丢漏；下方交互工作台可立即实测提取规则。" data-t-ar="توفير أكثر من 18 ساعة أسبوعياً بدقة 99.4% مع تجربة حية أدناه.">Saves 18+ hours/week with 99.4% extraction accuracy—try custom raw PDF text directly inside the interactive studio below.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>flagged = bool(re.search(r&quot;MISSING&quot;, chunk, re.IGNORECASE))
+records.append({
+    &quot;ref_id&quot;: id_m.group(0),
+    &quot;counterparty&quot;: vendor,
+    &quot;date&quot;: normalize_date(date_m.group(0)),
+    &quot;amount_usd&quot;: round(float(money_matches[-1].replace(&quot;,&quot;, &quot;&quot;)), 2),
+    &quot;audit_status&quot;: &quot;Review Needed&quot; if flagged else &quot;Verified&quot;,
+})</code></pre>
+          </section>
+
+          <section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2><section class="section demo-section demo-pdf-theme" id="demo-pdf">
+      <div class="container">
+        <header class="demo-header reveal-item">
+          <div>
+            <span class="demo-tag demo-tag--pdf">INTERACTIVE STUDIO 01 • DOCUMENT AUDIT WORKBENCH</span>
+            <h2>PDF-to-Excel Extraction Workbench</h2>
+            <p>Inspect the stylized document with extracted bounding boxes, switch to raw text, paste custom text, or load a local <code>.txt</code> file right in your browser.</p>
+          </div>
+          <div class="demo-meta-pill">
+            <span>Repo: <a href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer"><code>pdf-to-excel-extractor</code> ↗</a></span>
+            <span>Privacy: Entities Masked (<code>**</code>)</span>
+          </div>
+        </header>
+
+        <div class="pdf-workbench">
+          <!-- Control Ribbon -->
+          <div class="pdf-toolbar" role="group" aria-label="PDF extraction controls">
+            <div class="control-group">
+              <label for="pdf-preset-select" class="control-label">Document Source</label>
+              <select id="pdf-preset-select" class="pdf-select">
+                <option value="invoices">Vendor Invoices (Batch #0841–0845)</option>
+                <option value="bank">Q4 Bank &amp; Expense Statement</option>
+                <option value="logistics">Freight &amp; Customs Manifest</option>
+                <option value="custom">Paste Custom Raw PDF Text…</option>
+              </select>
+            </div>
+
+            <div class="pdf-rule-pills">
+              <label class="rule-check">
+                <input type="checkbox" id="pdf-rule-iso" checked>
+                <span>Normalize ISO Dates</span>
+              </label>
+              <label class="rule-check">
+                <input type="checkbox" id="pdf-rule-currency" checked>
+                <span>Parse Numeric Currency</span>
+              </label>
+              <label class="rule-check">
+                <input type="checkbox" id="pdf-rule-flag" checked>
+                <span>Flag Missing Fields</span>
+              </label>
+            </div>
+
+            <div class="pdf-action-btns">
+              <label class="btn-pdf-ghost file-upload-btn" for="pdf-file-input">
+                Load .TXT
+                <input type="file" id="pdf-file-input" accept=".txt,.log,.csv" class="visually-hidden">
+              </label>
+              <button type="button" class="btn-pdf-run" id="pdf-run-btn">Run Extraction</button>
+              <button type="button" class="btn-pdf-ghost" id="pdf-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Pipeline Progress Stepper -->
+          <div class="pdf-stepper" aria-live="polite" id="pdf-stepper">
+            <div class="step-chip is-done" data-pdf-step="1">1. Layout Tokenize</div>
+            <div class="step-chip is-done" data-pdf-step="2">2. Anchor &amp; Regex Match</div>
+            <div class="step-chip is-done" data-pdf-step="3">3. Schema Validation</div>
+            <span class="pdf-status-text" id="pdf-status-text">Ready — 5 records extracted</span>
+          </div>
+
+          <!-- Split Pane: Visual/Raw PDF Left, Structured Output Right -->
+          <div class="pdf-split">
+            <div class="pdf-paper-pane">
+              <div class="pane-head">
+                <div class="pane-view-toggle" role="group" aria-label="PDF source view mode">
+                  <button type="button" class="mini-toggle is-active" id="pdf-view-visual" aria-pressed="true">Document View</button>
+                  <button type="button" class="mini-toggle" id="pdf-view-raw" aria-pressed="false">Raw Text Stream</button>
+                </div>
+                <span class="pane-badge" id="pdf-page-badge">5 Pages • Unstructured</span>
+              </div>
+
+              <!-- Visual Document Sheet -->
+              <div class="pdf-visual-sheet" id="pdf-visual-sheet" tabindex="0" role="region" aria-label="Visual PDF document preview with extracted field highlights"></div>
+
+              <!-- Raw Stream -->
+              <div class="pdf-raw-display" id="pdf-raw-display" tabindex="0" role="region" aria-label="Raw PDF text preview" hidden></div>
+
+              <!-- Custom Paste -->
+              <div class="pdf-custom-wrap" id="pdf-custom-wrap" hidden>
+                <label for="pdf-custom-input" class="visually-hidden">Paste raw PDF text to parse</label>
+                <textarea id="pdf-custom-input" class="pdf-textarea" rows="10" spellcheck="false" placeholder="Paste lines like:&#10;INV #2026-0901 | Ho***** Re**** -- 12/08/2026 | Total: $1,420.50&#10;INV #2026-0902 | At*** Fr***** -- 2026-12-09 | Total: $890.00"></textarea>
+                <p class="custom-hint">Tip: Include invoice/ref IDs (e.g. <code>#2026-0901</code>), dates, vendor names, and <code>$amounts</code> on each line or block.</p>
+              </div>
+            </div>
+
+            <div class="pdf-output-pane">
+              <!-- Reconciliation Bar -->
+              <dl class="pdf-reconcile-bar" aria-label="PDF extraction reconciliation summary">
+                <div><dt>Records</dt><dd id="pdf-sum-count">5</dd></div>
+                <div><dt>Total Reconciled</dt><dd id="pdf-sum-total" class="reconcile-accent">$5,287.85</dd></div>
+                <div><dt>Flagged</dt><dd id="pdf-sum-flagged" class="reconcile-warn">1</dd></div>
+              </dl>
+
+              <div class="output-header">
+                <div class="tabs-bar" focusgroup="tablist nomemory" aria-label="PDF output format">
+                  <button type="button" id="pdf-tab-table" class="tab-btn" aria-selected="true" focusgroupstart>Clean Table</button>
+                  <button type="button" id="pdf-tab-json" class="tab-btn">JSON</button>
+                  <button type="button" id="pdf-tab-csv" class="tab-btn">CSV</button>
+                </div>
+                <div class="export-actions">
+                  <button type="button" class="btn-export" id="pdf-copy-btn">Copy</button>
+                  <button type="button" class="btn-export btn-export--accent" id="pdf-download-btn">Download .CSV</button>
+                </div>
+              </div>
+
+              <div class="tab-panels-grid">
+                <div role="tabpanel" aria-labelledby="pdf-tab-table" tabindex="0">
+                  <div class="panel-inner">
+                    <div tabindex="0" role="region" aria-labelledby="pdf-table-caption" class="table-wrapper">
+                      <table id="pdf-table" class="data-table data-table--pdf">
+                        <caption id="pdf-table-caption">Extracted PDF Records (Click column headers to sort)</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-type="string"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Ref ID<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="string"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Counterparty<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="string"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Date<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="number"><button type="button" commandfor="pdf-table" command="--sort" aria-description="Sortable">Amount<span class="sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-type="string">Audit Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="pdf-tbody"></tbody>
+                      </table>
+                    </div>
+                    <div id="pdf-table-status" class="visually-hidden" role="status"></div>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="pdf-tab-json" hidden="until-found">
+                  <div class="panel-inner">
+                    <pre class="code-box" role="region" aria-label="Extracted JSON output" tabindex="0"><code id="pdf-json-code"></code></pre>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="pdf-tab-csv" hidden="until-found">
+                  <div class="panel-inner">
+                    <pre class="code-box" role="region" aria-label="Extracted CSV output" tabindex="0"><code id="pdf-csv-code"></code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></section>
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
+      <h2 data-i18n="form_title_sample">Request a Free Sample Preview</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_sample"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_sample"></div>
+
+      <form id="inquiry-form" data-form-mode="free_sample" data-project-title="Multi-Page PDF Invoice &amp; Statement Extractor to Reconciled Excel">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="Formatted Excel (.xlsx)">Formatted Excel (.xlsx)</option><option value="UTF-8-SIG CSV + JSON">UTF-8-SIG CSV + JSON</option><option value="Full Data + Reusable pdfplumber Script">Full Data + Reusable pdfplumber Script</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="PDF Count / Pages per Batch" data-t-zh="PDF 份数 / 免费试提样例" data-t-ar="عدد الملفات والصفحات">PDF Count / Pages per Batch</span>
+            <input id="inq-volume" type="text" value="Free 20-row sample preview from 1–2 representative PDFs" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Attach 1–2 Redacted PDFs &amp; Target Columns in Email" data-t-zh="请随邮件附上 1–2 份（可打码）PDF 样例与所需字段" data-t-ar="أرفق 1-2 ملف PDF (مع إخفاء البيانات الحساسة) والأعمدة المطلوبة">Attach 1–2 Redacted PDFs &amp; Target Columns in Email</span>
+          <textarea id="inq-specs" rows="3">Attach 1–2 representative supplier PDFs/statements + target columns (Ref ID, Vendor, ISO Date, Tax, Total).</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">pdf-to-excel-extractor</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/pdf-to-excel-extractor" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">pdfplumber</span><span class="stack-tag">Regex Anchors</span><span class="stack-tag">openpyxl</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

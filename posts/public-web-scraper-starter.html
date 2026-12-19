@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline | Raymond Hu</title>
+  <meta name="description" content="Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Scraper IDE" data-t-zh="可交互采集台" data-t-ar="منصة استخراج حية">Interactive Scraper IDE</span>
+              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
+            </div>
+            <h1 data-t-en="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline" data-t-zh="公开网页目录分页采集、域名去重与 Playwright 实操控制台" data-t-ar="مستخرج أدلة الويب العامة مع إزالة التكرار والتجربة التفاعلية">Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline</h1>
+            <p class="post-lead" data-t-en="Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside." data-t-zh="针对公开目录站点礼貌限流翻页抓取并按域名去重导出成品表格；文章内嵌 Dark Telemetry 交互采集控制台可动态选列并生成 Playwright 代码。" data-t-ar="استخراج الصفحات العامة وتنظيف النطاقات المكررة مع وحدة تحكم تفاعلية متكاملة.">Extracts paginated public listings politely with domain deduplication, detail-URL enrichment, styled Excel output, and includes the interactive Telemetry Scraper IDE inside.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/public-web-scraper-starter/preview.png" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/public-web-scraper-starter/demo.gif" alt="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="Manual copy-pasting from multi-page directories leaves duplicate branch offices and broken numeric quote columns." data-t-zh="人工翻上百页黄页/目录极其低效，同一公司多家分店重复出现且报价字段无法排序求和。" data-t-ar="النسخ اليدوي من مئات الصفحات يخلف تكرارات وأخطاء في الأرقام.">Manual copy-pasting from multi-page directories leaves duplicate branch offices and broken numeric quote columns.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="Polite paginated fetcher -&gt; HTML card parser -&gt; normalized domain dedup -&gt; currency parser -&gt; .xlsx / .csv / .json." data-t-zh="分页拉取器 → 卡片节点提取 → 域名归一去重 → 数值货币化导出，绝不绕过登录墙或验证码。" data-t-ar="استخلاص الصفحات العامة دون تجاوز أي قيود وصول مع تصدير نظيف.">Polite paginated fetcher -&gt; HTML card parser -&gt; normalized domain dedup -&gt; currency parser -&gt; .xlsx / .csv / .json.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Delivers clean, deduplicated B2B directories ready for CRM import—test column selection and logs interactively below." data-t-zh="直接输出可导入 CRM 的去重名录表；下方交互控制台支持增删抓取列并预览实时日志。" data-t-ar="بيانات نظيفة جاهزة للاستيراد في CRM مع تجربة تفاعلية أدناه.">Delivers clean, deduplicated B2B directories ready for CRM import—test column selection and logs interactively below.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>seen_domains = set()
+for card in soup.select(&quot;article.listing-card&quot;):
+    domain = card.select_one(&quot;.domain&quot;).get_text(strip=True).lower()
+    if domain not in seen_domains:
+        seen_domains.add(domain)
+        rows.append(parse_card(card))</code></pre>
+          </section>
+
+          <section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2><section class="section demo-section demo-scraper-theme" id="demo-scraper">
+      <div class="container">
+        <header class="demo-header demo-header--dark reveal-item">
+          <div>
+            <span class="demo-tag demo-tag--scraper">INTERACTIVE STUDIO 02 • LIVE TELEMETRY IDE</span>
+            <h2>Public Web Scraping &amp; Pagination Console</h2>
+            <p>Choose which fields to extract, toggle between worker logs and the live target HTML DOM inspector, and export structured results or Playwright code.</p>
+          </div>
+          <div class="demo-meta-pill demo-meta-pill--dark">
+            <span>Repo: <a href="https://github.com/mrhusiling/public-web-scraper-starter" target="_blank" rel="noopener noreferrer"><code>public-web-scraper-starter</code> ↗</a></span>
+            <span>Public Pages Only</span>
+          </div>
+        </header>
+
+        <div class="ide-shell">
+          <!-- IDE Window Chrome -->
+          <div class="ide-titlebar">
+            <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="ide-url-bar" aria-label="Simulated target URL">
+              <span class="http-badge" id="scraper-http-badge">200 OK</span>
+              <code id="scraper-url-text">https://directory.example.com/contractors?page=1</code>
+            </div>
+            <div class="ide-telemetry">
+              <span class="tele-chip">Latency: <strong>138ms</strong></span>
+              <span class="tele-chip">Rows: <strong id="scraper-row-count">0</strong></span>
+              <span class="tele-chip">Dupes Dropped: <strong id="scraper-dupe-count">0</strong></span>
+            </div>
+          </div>
+
+          <!-- IDE Controls -->
+          <div class="ide-controls">
+            <div class="ide-control-field">
+              <label for="scraper-preset-select">Public Site Preset</label>
+              <select id="scraper-preset-select" class="ide-select">
+                <option value="contractors">US B2B Contractor Directory</option>
+                <option value="ecommerce">SaaS &amp; Hardware Catalog</option>
+                <option value="jobs">Remote Engineering Job Board</option>
+              </select>
+            </div>
+
+            <div class="ide-control-field">
+              <label for="scraper-depth-select">Crawl Batch</label>
+              <select id="scraper-depth-select" class="ide-select">
+                <option value="8">Pages 1–2 (8 items)</option>
+                <option value="14" selected>Pages 1–4 (14 items)</option>
+                <option value="20">Full 20-Row Sample</option>
+              </select>
+            </div>
+
+            <div class="ide-toggles">
+              <label class="ide-check">
+                <input type="checkbox" id="scraper-opt-detail" checked>
+                <span>Follow Detail URLs</span>
+              </label>
+              <label class="ide-check">
+                <input type="checkbox" id="scraper-opt-dedupe" checked>
+                <span>Deduplicate Domains</span>
+              </label>
+            </div>
+
+            <div class="ide-run-wrap">
+              <button type="button" class="btn-ide-run" id="scraper-run-btn">▶ Run Live Scrape</button>
+              <button type="button" class="btn-ide-ghost" id="scraper-instant-btn">Instant Load</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Field Schema Picker -->
+          <div class="ide-schema-bar" id="scraper-schema-bar" role="group" aria-label="Select columns to scrape"></div>
+
+          <!-- IDE Main Grid: Logs/DOM + Output Tabs -->
+          <div class="ide-workspace">
+            <div class="ide-terminal-pane">
+              <div class="ide-pane-head">
+                <div class="pane-view-toggle pane-view-toggle--dark" role="group" aria-label="Left pane mode">
+                  <button type="button" class="mini-toggle mini-toggle--dark is-active" id="scraper-mode-log" aria-pressed="true">Worker Log</button>
+                  <button type="button" class="mini-toggle mini-toggle--dark" id="scraper-mode-dom" aria-pressed="false">Target DOM Cards</button>
+                </div>
+                <span class="ide-live-state" id="scraper-live-state">IDLE</span>
+              </div>
+              <pre class="ide-terminal" id="scraper-terminal" role="region" aria-label="Scraper execution logs" tabindex="0"><code id="scraper-log-code"></code></pre>
+              <div class="ide-dom-preview" id="scraper-dom-preview" role="region" aria-label="Simulated target HTML cards" tabindex="0" hidden></div>
+            </div>
+
+            <div class="ide-output-pane">
+              <div class="output-header output-header--dark">
+                <div class="tabs-bar tabs-bar--dark" focusgroup="tablist nomemory" aria-label="Scraper output format">
+                  <button type="button" id="scraper-tab-table" class="tab-btn" aria-selected="true" focusgroupstart>Structured Grid</button>
+                  <button type="button" id="scraper-tab-json" class="tab-btn">JSON Stream</button>
+                  <button type="button" id="scraper-tab-python" class="tab-btn">Playwright Script</button>
+                </div>
+                <div class="export-actions">
+                  <button type="button" class="btn-export btn-export--dark" id="scraper-copy-btn">Copy</button>
+                  <button type="button" class="btn-export btn-export--cyan" id="scraper-download-btn">Export .CSV</button>
+                </div>
+              </div>
+
+              <div class="tab-panels-grid">
+                <div role="tabpanel" aria-labelledby="scraper-tab-table" tabindex="0">
+                  <div class="panel-inner panel-inner--dark">
+                    <div tabindex="0" role="region" aria-labelledby="scraper-table-caption" class="table-wrapper table-wrapper--dark">
+                      <table id="scraper-table" class="data-table data-table--dark">
+                        <caption id="scraper-table-caption">Scraped Public Directory Output</caption>
+                        <thead id="scraper-thead"></thead>
+                        <tbody id="scraper-tbody"></tbody>
+                      </table>
+                    </div>
+                    <div id="scraper-table-status" class="visually-hidden" role="status"></div>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="scraper-tab-json" hidden="until-found">
+                  <div class="panel-inner panel-inner--dark">
+                    <pre class="code-box code-box--dark" role="region" aria-label="Scraped JSON stream" tabindex="0"><code id="scraper-json-code"></code></pre>
+                  </div>
+                </div>
+
+                <div role="tabpanel" aria-labelledby="scraper-tab-python" hidden="until-found">
+                  <div class="panel-inner panel-inner--dark">
+                    <pre class="code-box code-box--dark" role="region" aria-label="Reusable Python Playwright script" tabindex="0"><code id="scraper-python-code"></code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></section>
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
+      <h2 data-i18n="form_title_sample">Request a Free Sample Preview</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_sample"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_sample"></div>
+
+      <form id="inquiry-form" data-form-mode="free_sample" data-project-title="Public Web Directory Scraper &amp; Domain-Deduplicated Excel Pipeline">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="Formatted Excel (.xlsx)">Formatted Excel (.xlsx)</option><option value="UTF-8-SIG CSV + JSON">UTF-8-SIG CSV + JSON</option><option value="Dataset + Commented Playwright Python Script">Dataset + Commented Playwright Python Script</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="Pages / Estimated Rows" data-t-zh="预计抓取页数 / 行数" data-t-ar="عدد الصفحات والصفوف المتوقعة">Pages / Estimated Rows</span>
+            <input id="inq-volume" type="text" value="Free 20-row sample from your target public directory URL" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Public Target URL &amp; Desired Columns (Include in Email)" data-t-zh="请随邮件附上公开目标网址及需要的列字段" data-t-ar="أرفق الرابط العام والحقول المطلوب استخراجها">Public Target URL &amp; Desired Columns (Include in Email)</span>
+          <textarea id="inq-specs" rows="3">Public non-gated URL + required columns (Company, City, Website, Category, Price) and dedup rules.</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">public-web-scraper-starter</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/public-web-scraper-starter" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Playwright</span><span class="stack-tag">BeautifulSoup</span><span class="stack-tag">openpyxl</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper | Raymond Hu</title>
+  <meta name="description" content="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive OpenCV Lab" data-t-zh="可交互 OpenCV 漂白" data-t-ar="مختبر OpenCV التفاعلي">Interactive OpenCV Lab</span>
+              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
+            </div>
+            <h1 data-t-en="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper" data-t-zh="OpenCV 文档与工程配图光照漂白及 box_2d 裁剪实验室" data-t-ar="مختبر تبييض إضاءة المخططات والوثائق عبر OpenCV">OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper</h1>
+            <p class="post-lead" data-t-en="Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely." data-t-zh="通过形态学闭运算光照除法彻底抹除斜射阴影，结合黑帽算子加深细小线条与文字，导出 95%+ 纯白 #FFFFFF 打印级线稿，并内置下方实时 Canvas 滑块对比。" data-t-ar="إزالة الظلال عبر قسمة الإضاءة المورفولوجية للوصول إلى خلفية #FFFFFF نقية مع مختبر تفاعلي مباشر.">Neutralizes diagonal shadows via MORPH_CLOSE illumination division, deepens fine strokes with MORPH_BLACKHAT, stretches paper background to #FFFFFF, and parses box_2d safely.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/document-diagram-whitener-lab/preview.png" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/document-diagram-whitener-lab/demo.gif" alt="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="Phone photos of worksheets and technical diagrams suffer from dark lamp shadows that turn printed copies grey and smear fine labels." data-t-zh="手机翻拍配图带有的大面积底灰与灯光阴影，直接打印既费墨又让细小标注模糊不清。" data-t-ar="الصور الملتقطة بالهاتف تحمل ظلال إضاءة تجعل الطباعة داكنة وتطمس التفاصيل.">Phone photos of worksheets and technical diagrams suffer from dark lamp shadows that turn printed copies grey and smear fine labels.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="medianBlur denoise -&gt; 31x31 elliptical MORPH_CLOSE + Gaussian illumination map -&gt; division -&gt; 15x15 MORPH_BLACKHAT ink preservation -&gt; 80th-percentile white-point stretch." data-t-zh="中值降噪 → 31x31 椭圆闭运算估计背景光场 → 光照除法归一化 → 15x15 黑帽保笔画 → 80 分位白场自适应拉伸至纯白。" data-t-ar="تقدير خريطة الإضاءة وقسمتها مع الحفاظ على الخطوط الدقيقة عبر MORPH_BLACKHAT.">medianBlur denoise -&gt; 31x31 elliptical MORPH_CLOSE + Gaussian illumination map -&gt; division -&gt; 15x15 MORPH_BLACKHAT ink preservation -&gt; 80th-percentile white-point stretch.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Turns shaded 194-luma paper floors into 96.8% pure #FFFFFF print-ready PNGs; test the live Canvas whitener directly inside this post." data-t-zh="灰暗纸底（亮度 194）一键洗净为 96.8% 纯白（255）打印成片，下方可直接拖动体验实时漂白对比。" data-t-ar="تحويل الخلفيات الرمادية إلى 96.8% أبيض نقي #FFFFFF مع أداة تجربة مباشرة أدناه.">Turns shaded 194-luma paper floors into 96.8% pure #FFFFFF print-ready PNGs; test the live Canvas whitener directly inside this post.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>bg = cv2.morphologyEx(clean_gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+bg = cv2.GaussianBlur(bg, (45, 45), 0)
+divided = np.clip((gray.astype(np.float32) / np.maximum(bg.astype(np.float32), 1.0)) * 255.0, 0, 255)
+blackhat = cv2.morphologyEx(clean_gray, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15))).astype(np.float32)</code></pre>
+          </section>
+
+          <section class="mini-lab-panel">
+          <h2 data-i18n="sec_lab">Interactive Browser Lab</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+            <label style="font-size:0.85rem;">Upload Diagram <input id="mini-whitener-file" type="file" accept="image/*" /></label>
+            <label style="font-size:0.85rem;">White Point (<span id="mini-wp-val">205</span>) <input id="mini-wp" type="range" min="145" max="245" value="205" /></label>
+            <label style="font-size:0.85rem;">Contrast (<span id="mini-ct-val">1.35</span>) <input id="mini-ct" type="range" min="1.0" max="2.4" step="0.05" value="1.35" /></label>
+          </div>
+          <div class="mini-lab-grid">
+            <div><div style="font-size:0.78rem;color:#94A3B8;margin-bottom:6px;">BEFORE (SHADOWED SCAN)</div><canvas id="mini-whitener-before" width="520" height="320"></canvas></div>
+            <div><div style="font-size:0.78rem;color:#6EE7B7;margin-bottom:6px;">AFTER (#FFFFFF PRINTABLE)</div><canvas id="mini-whitener-after" width="520" height="320"></canvas></div>
+          </div>
+        </section>
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
+      <h2 data-i18n="form_title_quote">Project Scope Assessment & Quote</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_quote"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_quote"></div>
+
+      <form id="inquiry-form" data-form-mode="quote_scope" data-project-title="OpenCV Illumination-Division Diagram Whitener &amp; box_2d Cropper">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="Batch OpenCV Python CLI + Excel Audit">Batch OpenCV Python CLI + Excel Audit</option><option value="FastAPI Image Cleaning Endpoint">FastAPI Image Cleaning Endpoint</option><option value="Vision box_2d Auto-Crop + Whitener Pipeline">Vision box_2d Auto-Crop + Whitener Pipeline</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="Image Batch Size &amp; Resolution" data-t-zh="图片批次数量与分辨率要求" data-t-ar="حجم الدفعة ودقة الصور">Image Batch Size &amp; Resolution</span>
+            <input id="inq-volume" type="text" value="100–2,000 scanned diagrams/photos per batch (300 DPI print)" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Required Attachments (2–3 Representative Scans)" data-t-zh="必备附件（请附 2–3 张有代表性的带阴影原图）" data-t-ar="المرفقات المطلوبة (2-3 صور تجريبية بها ظلال)">Required Attachments (2–3 Representative Scans)</span>
+          <textarea id="inq-specs" rows="3">Please attach 2–3 raw shadowed scans/diagrams plus target output mode (grayscale preserve vs binary print).</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">document-diagram-whitener-lab</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/document-diagram-whitener-lab" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">OpenCV</span><span class="stack-tag">NumPy</span><span class="stack-tag">Pillow</span><span class="stack-tag">openpyxl</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

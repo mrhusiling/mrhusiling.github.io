@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor | Raymond Hu</title>
+  <meta name="description" content="Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="CDP Supervisor" data-t-zh="守护进程" data-t-ar="مراقب CDP">CDP Supervisor</span>
+              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
+            </div>
+            <h1 data-t-en="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor" data-t-zh="高可靠跨平台 CDP 浏览器守护循环与并发锁管理器" data-t-ar="مراقب متصفح CDP مقاوم للأعطال مع قفل التزامن وإيقاف آمن">Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor</h1>
+            <p class="post-lead" data-t-en="Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown." data-t-zh="专为长时间无人值守自动化打造：CDP 探活复用、Win32/POSIX 文件锁防双开、禁崩溃弹窗与 .daemon.stop 优雅停机。" data-t-ar="يضمن استقرار الأتمتة الليلية عبر فحص /json/version وأقفال الملفات وإيقاف التشغيل الآمن.">Keeps overnight browser automation stable via /json/version health probes, msvcrt/fcntl profile locks, crash-bubble suppression, and .daemon.stop graceful shutdown.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/resilient-browser-daemon/preview.png" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/resilient-browser-daemon/demo.gif" alt="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="Concurrent cron jobs racing the same Chromium profile crash browsers or spawn crash-restore dual windows when parent shells close." data-t-zh="并发脚本争抢同一浏览器配置目录易触发闪退、锁死，非正常退出后的崩溃恢复弹窗更会多弹窗口扰乱脚本。" data-t-ar="تزامن المهام على نفس ملف المتصفح يسبب أعطالاً ونوافذ استعادة مزدوجة تربك الأتمتة.">Concurrent cron jobs racing the same Chromium profile crash browsers or spawn crash-restore dual windows when parent shells close.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="Probes HTTP /json/version before launch, serializes startup with cross-platform file locks, detaches Win32/POSIX process groups, and alternates primary/secondary task queues." data-t-zh="启动前探活 /json/version 优先复用，跨平台文件锁序列化拉起，独立进程组脱离母终端，结合 history.json 交替轮转任务通道。" data-t-ar="فحص منفذ CDP قبل التشغيل مع قفل متزامن وعزل العمليات وتبديل المسارات تلقائياً.">Probes HTTP /json/version before launch, serializes startup with cross-platform file locks, detaches Win32/POSIX process groups, and alternates primary/secondary task queues.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Zero profile lock collisions across overnight unattended runs, clean Excel telemetry logs, and instant sentinel shutdown." data-t-zh="通宵无人值守运行零锁死冲突，支持随时放置 .daemon.stop 优雅停机并产出 Excel 运行台账。" data-t-ar="تشغيل مستقر دون تضارب في الأقفال مع تقارير Excel ومعدل استرداد ذاتي كامل.">Zero profile lock collisions across overnight unattended runs, clean Excel telemetry logs, and instant sentinel shutdown.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>def cdp_alive(port: int = 9222, host: str = &quot;127.0.0.1&quot;, timeout: float = 1.5) -&gt; bool:
+    try:
+        with urllib.request.urlopen(f&quot;http://{host}:{port}/json/version&quot;, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode(&quot;utf-8&quot;))
+            return isinstance(data, dict) and (&quot;Browser&quot; in data or &quot;webSocketDebuggerUrl&quot; in data)
+    except Exception:
+        return False</code></pre>
+          </section>
+
+          
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
+      <h2 data-i18n="form_title_quote">Project Scope Assessment & Quote</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_quote"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_quote"></div>
+
+      <form id="inquiry-form" data-form-mode="quote_scope" data-project-title="Resilient Cross-Platform CDP Browser Daemon &amp; Lock Supervisor">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="Custom Python Daemon + Lock Wrapper">Custom Python Daemon + Lock Wrapper</option><option value="Daemon + Playwright/CDP Worker Script">Daemon + Playwright/CDP Worker Script</option><option value="Docker/Windows Task Scheduler Setup">Docker/Windows Task Scheduler Setup</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="Target Browsers / Concurrency" data-t-zh="目标浏览器实例 / 并发规模" data-t-ar="عدد المتصفحات والتزامن">Target Browsers / Concurrency</span>
+            <input id="inq-volume" type="text" value="1–3 persistent Chrome/Edge CDP profiles on Windows/Linux" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Required Attachments &amp; Workflow Specs" data-t-zh="必备附件说明与稳定性要求" data-t-ar="المرفقات المطلوبة ومتطلبات التشغيل">Required Attachments &amp; Workflow Specs</span>
+          <textarea id="inq-specs" rows="3">Please describe target OS, existing Playwright/CDP script flow, and attach sample task queue JSON or error logs.</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">resilient-browser-daemon</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/resilient-browser-daemon" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Chromium CDP</span><span class="stack-tag">msvcrt / fcntl</span><span class="stack-tag">openpyxl</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

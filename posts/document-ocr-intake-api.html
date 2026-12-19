@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service | Raymond Hu</title>
+  <meta name="description" content="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="FastAPI OCR" data-t-zh="后端 API" data-t-ar="خادم FastAPI">FastAPI OCR</span>
+              <span class="badge-pill badge-quote" data-t-en="Custom Scope &amp; Quote" data-t-zh="按需评估报价" data-t-ar="تقييم وعرض سعر">Custom Scope &amp; Quote</span>
+            </div>
+            <h1 data-t-en="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service" data-t-zh="FastAPI 文档结构化 OCR 接入、四字段去重与合规审计服务" data-t-ar="خدمة FastAPI لاستقبال مستندات OCR والتحقق ومنع التكرار">FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service</h1>
+            <p class="post-lead" data-t-en="Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export." data-t-zh="包含 1280px 自适应降采样、18 位证件号 Mod 11-2 校验码验证、4 字段 SQLite 幂等去重、每日频次限流与 hmac Bearer + CIDR 鉴权。" data-t-ar="نقطة نهاية FastAPI آمنة مع فحص Mod 11-2 وتقليص الصور وتصدير Excel.">Production FastAPI ingestion endpoint featuring EXIF-safe 1280px downscaling, ISO 7064 Mod 11-2 ID validation, 4-field SQLite dedup, CIDR/Bearer guards, and Excel export.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/document-ocr-intake-api/preview.png" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/document-ocr-intake-api/demo.gif" alt="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="High-resolution mobile scans stall OCR workers while duplicate submissions and 1-digit ID OCR typos corrupt compliance ledgers." data-t-zh="超高清原图阻塞 CPU OCR 推理，重复上传与身份证/税号末位识别误差直接污染台账。" data-t-ar="الصور الضخمة تبطئ المعالجة كما أن تكرار الرفع وأخطاء الأرقام تفسد السجلات.">High-resolution mobile scans stall OCR workers while duplicate submissions and 1-digit ID OCR typos corrupt compliance ledgers.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="FastAPI APIRouter guarded by constant-time hmac Bearer &amp; CIDR allowlists, EXIF downscale, Mod 11-2 validator, and SQLite composite-key upsert." data-t-zh="FastAPI 路由整合恒定时间鉴权与网段白名单，前端限高宽压缩后经由 4 字段复合唯一键幂等落库。" data-t-ar="واجهة FastAPI محمية مع التحقق الرياضي وإدارة قاعدة بيانات SQLite.">FastAPI APIRouter guarded by constant-time hmac Bearer &amp; CIDR allowlists, EXIF downscale, Mod 11-2 validator, and SQLite composite-key upsert.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Verified via FastAPI TestClient across auth rejection, Mod 11-2 validation, rate limits, and styled Excel ledger generation." data-t-zh="完整通过 TestClient 鉴权、校验、日限流与 Excel 台账导出全链路测试。" data-t-ar="مختبرة بالكامل عبر TestClient للأمان ومنع التكرار وتصدير Excel.">Verified via FastAPI TestClient across auth rejection, Mod 11-2 validation, rate limits, and styled Excel ledger generation.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>def make_dedup_key(rec: dict[str, Any]) -&gt; str:
+    doc_no = str(rec.get(&quot;reg_no&quot;) or rec.get(&quot;doc_no&quot;) or &quot;&quot;).strip()
+    doc_type = str(rec.get(&quot;doc_type&quot;) or &quot;&quot;).strip()
+    issue_date = str(rec.get(&quot;issue_date&quot;) or &quot;&quot;).strip()
+    category = str(rec.get(&quot;category&quot;) or &quot;&quot;).strip()
+    return f&quot;{doc_no}|{doc_type}|{issue_date}|{category}&quot;</code></pre>
+          </section>
+
+          
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--quote" id="inquiry-box">
+      <h2 data-i18n="form_title_quote">Project Scope Assessment & Quote</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_quote"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_quote"></div>
+
+      <form id="inquiry-form" data-form-mode="quote_scope" data-project-title="FastAPI Structured Document OCR Intake, Dedup &amp; Audit Service">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="FastAPI Microservice + Docker/SQLite">FastAPI Microservice + Docker/SQLite</option><option value="FastAPI Router + RapidOCR/ONNX Adapter">FastAPI Router + RapidOCR/ONNX Adapter</option><option value="Full Intake API + Excel Audit Exporter">Full Intake API + Excel Audit Exporter</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="Daily Volume &amp; OCR Engine Preference" data-t-zh="日均单量与部署环境要求" data-t-ar="حجم الطلبات اليومي وبيئة الاستضافة">Daily Volume &amp; OCR Engine Preference</span>
+            <input id="inq-volume" type="text" value="500–5,000 docs/day on Linux VPS or local server" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Required Attachments &amp; Schema Notes" data-t-zh="必备附件（样例字段/接口规范）" data-t-ar="المرفقات المطلوبة ومخطط البيانات">Required Attachments &amp; Schema Notes</span>
+          <textarea id="inq-specs" rows="3">Please attach 1–2 redacted sample document templates, target JSON fields, and authentication/IP whitelist rules.</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">document-ocr-intake-api</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/document-ocr-intake-api" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_quote">Jump to Scope & Quote ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">SQLite</span><span class="stack-tag">Pillow</span><span class="stack-tag">ISO 7064 Mod 11-2</span><span class="stack-tag">openpyxl</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

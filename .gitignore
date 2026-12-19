@@ -3,3 +3,5 @@ Thumbs.db
 .wrangler/
 .env
 *.log
+__pycache__/
+*.pyc

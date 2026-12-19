@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench | Raymond Hu</title>
+  <meta name="description" content="Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Interactive Excel Lab" data-t-zh="可交互清洗台" data-t-ar="مختبر Excel التفاعلي">Interactive Excel Lab</span>
+              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
+            </div>
+            <h1 data-t-en="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench" data-t-zh="多表 CSV/Excel 合并去重、乱码修复与实时 Diff 实验室" data-t-ar="دمج وتنظيف ملفات CSV و Excel مع مختبر مقارنة تفاعلي">Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench</h1>
+            <p class="post-lead" data-t-en="Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside." data-t-zh="把几十份格式各异的分部报表合并为 1 份防乱码成品工作簿，统一日期与美元数值并生成 Audit Summary 页签；下方可直接上传本地 CSV 在线体验！" data-t-ar="دمج الملفات المتفرقة وإصلاح الترميز والعملات والتواريخ مع تجربة محلية مباشرة داخل الصفحة.">Consolidates dozens of split regional spreadsheets, fixes UTF-8 BOM &amp; mixed currency strings, standardizes ISO dates, removes duplicates, and includes the live interactive lab inside.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/excel-csv-merge-cleaner/preview.png" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/excel-csv-merge-cleaner/demo.gif" alt="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="Merging dozens of monthly CSVs crashes Excel while leading zeroes, mixed currency symbols ($1,200 vs USD 850), and duplicate rows break pivot tables." data-t-zh="几十万行分散报表合并让 Excel 卡死，各种货币写法与乱码符号还会毁掉透视表统计。" data-t-ar="دمج عشرات الملفات يسبب بطء Excel وتلف الأرقام والترميز عند اختلاف التنسيقات.">Merging dozens of monthly CSVs crashes Excel while leading zeroes, mixed currency symbols ($1,200 vs USD 850), and duplicate rows break pivot tables.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="Schema normalizer -&gt; whitespace/title-case cleaner -&gt; ISO date + currency parser -&gt; composite dedup -&gt; styled openpyxl workbook + Audit Summary." data-t-zh="全链路可开关 Pandas 规则流水线 + utf-8-sig 防乱码导出 + 自动审计汇总页签。" data-t-ar="معالجة قواعد التنظيف وإخراج Excel بترميز BOM وورقة تدقيق شاملة.">Schema normalizer -&gt; whitespace/title-case cleaner -&gt; ISO date + currency parser -&gt; composite dedup -&gt; styled openpyxl workbook + Audit Summary.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Cuts 4-hour manual Excel merges to ~12 seconds; upload a local CSV in the interactive diff workbench below to test live." data-t-zh="将 4 小时手工合表压缩至 12 秒内完成；下方工作台支持直接导入你的本地 CSV 查看 Diff 与自动生成 Pandas 代码。" data-t-ar="تقليص 4 ساعات عمل يدوي إلى 12 ثانية مع إمكانية اختبار ملف CSV محلياً أدناه.">Cuts 4-hour manual Excel merges to ~12 seconds; upload a local CSV in the interactive diff workbench below to test live.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>df[&quot;date&quot;] = df[&quot;date&quot;].apply(to_iso_date)
+df[&quot;amount_usd&quot;] = df[&quot;amount&quot;].astype(str).str.replace(r&quot;[^0-9.]&quot;, &quot;&quot;, regex=True).astype(float)
+df = df.drop_duplicates(subset=[&quot;email&quot;, &quot;date&quot;], keep=&quot;first&quot;)</code></pre>
+          </section>
+
+          <section><h2 style="margin-bottom:14px;" data-i18n="sec_lab">Interactive Browser Lab</h2><section class="section demo-section demo-excel-theme" id="demo-excel">
+      <div class="container">
+        <header class="demo-header reveal-item">
+          <div>
+            <span class="demo-tag demo-tag--excel">INTERACTIVE STUDIO 03 • SPREADSHEET DIFF LAB</span>
+            <h2>Excel / CSV Cleaning &amp; Merge Automation Lab</h2>
+            <p>Toggle Pandas cleaning rules on or off—or upload your own messy <code>.csv</code> file directly in your browser—and inspect the live diff, cleaned table, and auto-generated Python script.</p>
+          </div>
+          <div class="demo-meta-pill demo-meta-pill--excel">
+            <span>Repo: <a href="https://github.com/mrhusiling/excel-csv-merge-cleaner" target="_blank" rel="noopener noreferrer"><code>excel-csv-merge-cleaner</code> ↗</a></span>
+            <span>Style: Ledger Diff</span>
+          </div>
+        </header>
+
+        <div class="excel-lab">
+          <!-- Formula Bar -->
+          <div class="excel-formula-bar">
+            <span class="fx-badge" aria-hidden="true">fx</span>
+            <code class="fx-expression" id="excel-fx-text">df.pipe(trim_names).pipe(to_iso_date).pipe(parse_usd).drop_duplicates(subset=["email", "date"])</code>
+          </div>
+
+          <!-- Rule Toggles + Dataset Switcher + CSV Upload -->
+          <div class="excel-controls">
+            <div class="excel-dataset-row">
+              <div class="control-group">
+                <label for="excel-dataset-select" class="control-label">Messy Input Bundle</label>
+                <select id="excel-dataset-select" class="excel-select">
+                  <option value="sales">Merged Q1 Sales (Jan–Mar CSVs • 12 raw rows)</option>
+                  <option value="crm">Multi-Source CRM Leads (10 raw rows)</option>
+                </select>
+              </div>
+              <div class="excel-actions">
+                <label class="btn-excel-ghost file-upload-btn" for="excel-csv-upload">
+                  Upload Local .CSV
+                  <input type="file" id="excel-csv-upload" accept=".csv" class="visually-hidden">
+                </label>
+                <button type="button" class="btn-excel-toggle" id="excel-select-all-btn">Enable All Rules</button>
+                <button type="button" class="btn-excel-ghost" id="excel-clear-rules-btn">Raw Uncleaned</button>
+                <button type="button" class="btn-export btn-export--excel" id="excel-download-btn">Download Cleaned .CSV</button>
+              </div>
+            </div>
+
+            <fieldset class="excel-pipeline-rules">
+              <legend class="rules-legend">Active Pandas Transformation Rules (Toggle Live)</legend>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="trimCase" checked>
+                <span>Trim Whitespace &amp; Title-Case</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="isoDate" checked>
+                <span>Fix Dates → ISO YYYY-MM-DD</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="currency" checked>
+                <span>Normalize Currency → USD</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="dedupe" checked>
+                <span>Deduplicate Records</span>
+              </label>
+              <label class="pipeline-pill">
+                <input type="checkbox" data-excel-rule="dropEmpty" checked>
+                <span>Drop Empty / Corrupt Rows</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- Live Audit KPI Strip -->
+          <dl class="excel-metrics" aria-label="Cleaning audit summary">
+            <div class="metric-tile">
+              <dt>Input Rows</dt>
+              <dd id="metric-in">12</dd>
+            </div>
+            <div class="metric-tile">
+              <dt>Duplicates Removed</dt>
+              <dd id="metric-dupes" class="metric-warn">0</dd>
+            </div>
+            <div class="metric-tile">
+              <dt>Dates Standardized</dt>
+              <dd id="metric-dates" class="metric-good">0</dd>
+            </div>
+            <div class="metric-tile">
+              <dt>Currencies Fixed</dt>
+              <dd id="metric-currency" class="metric-good">0</dd>
+            </div>
+            <div class="metric-tile metric-tile--final">
+              <dt>Clean Rows Ready</dt>
+              <dd id="metric-out">0</dd>
+            </div>
+          </dl>
+
+          <!-- Tabbed Comparison Views (including Generated Python Script!) -->
+          <div class="excel-views">
+            <div class="output-header output-header--excel">
+              <div class="tabs-bar tabs-bar--excel" focusgroup="tablist nomemory" aria-label="Excel inspection view">
+                <button type="button" id="excel-tab-diff" class="tab-btn" aria-selected="true" focusgroupstart>Before / After Diff</button>
+                <button type="button" id="excel-tab-clean" class="tab-btn">Clean Output Table</button>
+                <button type="button" id="excel-tab-raw" class="tab-btn">Raw Messy Input</button>
+                <button type="button" id="excel-tab-python" class="tab-btn">Generated Python (Pandas)</button>
+              </div>
+              <div class="export-actions">
+                <button type="button" class="btn-export" id="excel-copy-py-btn">Copy Python</button>
+              </div>
+            </div>
+
+            <div class="tab-panels-grid">
+              <div role="tabpanel" aria-labelledby="excel-tab-diff" tabindex="0">
+                <div class="panel-inner panel-inner--excel">
+                  <div class="diff-grid" id="excel-diff-grid"></div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="excel-tab-clean" hidden="until-found">
+                <div class="panel-inner panel-inner--excel">
+                  <div tabindex="0" role="region" aria-labelledby="excel-clean-caption" class="table-wrapper">
+                    <table id="excel-clean-table" class="data-table data-table--excel">
+                      <caption id="excel-clean-caption">Cleaned &amp; Standardized Spreadsheet Output</caption>
+                      <thead id="excel-clean-thead"></thead>
+                      <tbody id="excel-clean-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div id="excel-table-status" class="visually-hidden" role="status"></div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="excel-tab-raw" hidden="until-found">
+                <div class="panel-inner panel-inner--excel">
+                  <div tabindex="0" role="region" aria-labelledby="excel-raw-caption" class="table-wrapper">
+                    <table id="excel-raw-table" class="data-table data-table--raw">
+                      <caption id="excel-raw-caption">Original Uncleaned Source Rows</caption>
+                      <thead id="excel-raw-thead"></thead>
+                      <tbody id="excel-raw-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="excel-tab-python" hidden="until-found">
+                <div class="panel-inner panel-inner--excel">
+                  <pre class="code-box code-box--dark" role="region" aria-label="Auto-generated Pandas Python script" tabindex="0"><code id="excel-python-code"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></section>
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
+      <h2 data-i18n="form_title_sample">Request a Free Sample Preview</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_sample"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_sample"></div>
+
+      <form id="inquiry-form" data-form-mode="free_sample" data-project-title="Multi-CSV/Excel Merger, Encoding Fixer &amp; Live Diff Workbench">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="Formatted Master Excel (.xlsx)">Formatted Master Excel (.xlsx)</option><option value="UTF-8-SIG Cleaned CSV + Audit Summary">UTF-8-SIG Cleaned CSV + Audit Summary</option><option value="Cleaned Data + Reusable Pandas Script">Cleaned Data + Reusable Pandas Script</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="Files Count / Total Rows" data-t-zh="待合并文件数 / 总行数" data-t-ar="عدد الملفات وإجمالي الصفوف">Files Count / Total Rows</span>
+            <input id="inq-volume" type="text" value="Free 20-row cleaned preview from 1–2 messy spreadsheets" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Attach Sample Spreadsheets &amp; Cleaning Rules in Email" data-t-zh="请随邮件附上 1–2 份脱敏表格样例并写明清洗规则" data-t-ar="أرفق 1-2 ملف عينة مع قواعد التنظيف المطلوبة">Attach Sample Spreadsheets &amp; Cleaning Rules in Email</span>
+          <textarea id="inq-specs" rows="3">Attach 1–2 sample CSV/XLSX files + required dedup keys, date format, currency normalization, and target columns.</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">excel-csv-merge-cleaner</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/excel-csv-merge-cleaner" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">pandas</span><span class="stack-tag">openpyxl</span><span class="stack-tag">UTF-8 BOM</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

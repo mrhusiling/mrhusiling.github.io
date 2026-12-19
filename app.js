@@ -195,6 +195,7 @@ function initNavbar() {
   const header = document.getElementById('site-header');
   const inner = document.getElementById('header-inner');
   const menu = document.getElementById('site-menu');
+  if (!header || !inner || !menu) return;
   const navLinks = [...menu.querySelectorAll('a[data-nav-link]')];
   let lastCollapsedWidth = 0;
 
@@ -259,6 +260,7 @@ function initNavbar() {
 function initCaseStudies({ onJumpPreset }) {
   const filterBtns = [...document.querySelectorAll('[data-case-filter]')];
   const cards = [...document.querySelectorAll('.case-card[data-case-cat]')];
+  if (!filterBtns.length && !cards.length) return;
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -444,6 +446,7 @@ function renderVisualPdfCards(container, records) {
 
 function initPdfStudio() {
   const presetSelect = document.getElementById('pdf-preset-select');
+  if (!presetSelect) return { selectPreset: () => {} };
   const ruleIso = document.getElementById('pdf-rule-iso');
   const ruleCurr = document.getElementById('pdf-rule-currency');
   const ruleFlag = document.getElementById('pdf-rule-flag');
@@ -824,6 +827,7 @@ async def crawl_jobs(pages: int = 4):
 
 function initScraperConsole() {
   const presetSel = document.getElementById('scraper-preset-select');
+  if (!presetSel) return { selectPreset: () => {} };
   const depthSel = document.getElementById('scraper-depth-select');
   const optDetail = document.getElementById('scraper-opt-detail');
   const optDedupe = document.getElementById('scraper-opt-dedupe');
@@ -1199,6 +1203,7 @@ function buildPandasScript(rules) {
 
 function initExcelLab() {
   const datasetSel = document.getElementById('excel-dataset-select');
+  if (!datasetSel) return { selectPreset: () => {} };
   const csvUpload = document.getElementById('excel-csv-upload');
   const ruleChecks = [...document.querySelectorAll('[data-excel-rule]')];
   const selectAllBtn = document.getElementById('excel-select-all-btn');
@@ -1467,6 +1472,7 @@ function initExcelLab() {
 
 function initEstimatorAndDialog() {
   const itemsInput = document.getElementById('roi-items');
+  if (!itemsInput) return;
   const minsInput = document.getElementById('roi-mins');
   const itemsOut = document.getElementById('roi-items-val');
   const minsOut = document.getElementById('roi-mins-val');

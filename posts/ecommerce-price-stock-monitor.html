@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor | Raymond Hu</title>
+  <meta name="description" content="Diffs daily catalog snapshots against yesterday&#x27;s baseline to highlight exact price drops, hikes, restocks, and stockouts in dual-tab Excel &amp; webhook JSON.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Cpath d='M16 46V18h14c6.5 0 10.5 3.4 10.5 8.8 0 4-2.2 6.8-5.8 8L42 46h-7.2l-6.2-10H22v10h-6zm6-15h7.2c3 0 4.8-1.4 4.8-3.9s-1.8-3.8-4.8-3.8H22V31z' fill='%2334D399'/%3E%3Ccircle cx='49' cy='43' r='5' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script defer src="../blog.js"></script>
+</head>
+<body>
+  <header class="site-header" id="blog-header">
+    <div class="blog-header-inner">
+      <a class="site-logo" href="../index.html" data-post-link aria-label="Raymond Hu home">
+        <span class="logo-mark" aria-hidden="true">RH</span>
+        <span class="logo-text">
+          <span class="logo-name">Raymond Hu</span>
+          <span class="logo-role">Python Automation &amp; Vision</span>
+        </span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary">
+        <a href="../index.html" class="nav-home-link" data-post-link data-i18n="nav_home">Home</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="email-trigger-btn" popovertarget="header-email-popover">
+          <span aria-hidden="true">✉</span>
+          <span>mr.husiling@gmail.com</span>
+        </button>
+
+        <div id="header-email-popover" popover="auto">
+          <div class="email-pop-stack">
+            <span class="email-pop-title" data-i18n="pop_title">Direct Contact — Raymond Hu</span>
+            <a class="email-pop-action email-pop-action--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mr.husiling@gmail.com&amp;su=Automation%20Project%20Inquiry" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="pop_gmail">Open in Gmail Web</span><span>↗</span>
+            </a>
+            <a class="email-pop-action" href="mailto:mr.husiling@gmail.com?subject=Automation%20Project%20Inquiry">
+              <span data-i18n="pop_mailto">Open Default Mail App</span><span>↗</span>
+            </a>
+            <button type="button" class="email-pop-action" id="pop-copy-email">
+              <span data-i18n="pop_copy">Copy Email Address</span><span>⧉</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="post-breadcrumb" href="../index.html" data-post-link data-i18n="back_home">← All Case Studies</a>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="post-article">
+          <div class="post-title-area">
+            <div class="card-badges">
+              <span class="badge-pill" style="background:#F1F5F9;color:#334155;" data-t-en="Price &amp; Stock" data-t-zh="价格库存监控" data-t-ar="مراقبة الأسعار">Price &amp; Stock</span>
+              <span class="badge-pill badge-sample" data-t-en="Free Sample Eligible" data-t-zh="支持免费试样" data-t-ar="متاح لعينة مجانية">Free Sample Eligible</span>
+            </div>
+            <h1 data-t-en="E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor" data-t-zh="跨境电商价格波动、缺货下架监控与差异告警管线" data-t-ar="مراقب تغيّر أسعار المتاجر ونفاد المخزون عبر مقارنة اللقطات">E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor</h1>
+            <p class="post-lead" data-t-en="Diffs daily catalog snapshots against yesterday&#x27;s baseline to highlight exact price drops, hikes, restocks, and stockouts in dual-tab Excel &amp; webhook JSON." data-t-zh="每日自动比对前后两期商品目录快照，精准捕获降价、涨价、补货与缺货 SKU，生成双页签差异报告与 Webhook 告警 JSON。" data-t-ar="مقارنة يومية للقطات الأسعار والمخزون مع تنبيهات فورية في Excel و Webhook JSON.">Diffs daily catalog snapshots against yesterday&#x27;s baseline to highlight exact price drops, hikes, restocks, and stockouts in dual-tab Excel &amp; webhook JSON.</p>
+          </div>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_visual">Scenario-Authentic Visual Walkthrough (NDA Masked **)</h2>
+            <div class="post-media-box">
+              <div class="media-tabs" role="group" aria-label="Visual media mode">
+                <button type="button" class="media-tab-btn" data-media-target="png" aria-pressed="true" data-i18n="tab_png">Interface Screenshot</button>
+                <button type="button" class="media-tab-btn" data-media-target="gif" aria-pressed="false" data-i18n="tab_gif">Animated Walkthrough</button>
+                
+              </div>
+              <div class="media-stage">
+                <div data-media-panel="png">
+                  <img src="../assets/repos/ecommerce-price-stock-monitor/preview.png" alt="E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor preview">
+                </div>
+                <div data-media-panel="gif" hidden>
+                  <img src="../assets/repos/ecommerce-price-stock-monitor/demo.gif" alt="E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor animation" loading="lazy">
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_pso">Architecture Breakdown</h2>
+            <div class="pso-grid">
+              <div class="pso-card">
+                <h3 data-i18n="lbl_challenge">Client Challenge</h3>
+                <p data-t-en="Merchandising managers miss supplier stockouts or competitor flash discounts buried inside 2,000-row exports." data-t-zh="几千条商品导出表里哪几个 SKU 突然断货或降价，肉眼很难第一时间发现。" data-t-ar="اكتشاف تغيرات الأسعار ونفاد المخزون وسط آلاف المنتجات يدوياً شبه مستحيل.">Merchandising managers miss supplier stockouts or competitor flash discounts buried inside 2,000-row exports.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_arch">Engineering Architecture</h3>
+                <p data-t-en="SKU-keyed baseline diff engine -&gt; % delta calculation -&gt; dual-sheet openpyxl (Alerts + Full Snapshot) + webhook JSON payload." data-t-zh="SKU 主键对比引擎 → 涨跌幅百分比计算 → Alerts 重点告警表与全量快照双页签输出。" data-t-ar="محرك مقارنة بالرمز SKU وحساب النسبة المئوية وتوليد تنبيهات مخصصة.">SKU-keyed baseline diff engine -&gt; % delta calculation -&gt; dual-sheet openpyxl (Alerts + Full Snapshot) + webhook JSON payload.</p>
+              </div>
+              <div class="pso-card">
+                <h3 data-i18n="lbl_result">Verified Outcome</h3>
+                <p data-t-en="Surfaces actionable price/stock deltas immediately without drowning teams in unchanged catalog noise." data-t-zh="直击有变动的商品告警，屏蔽 95% 未变动冗余数据。" data-t-ar="إبراز التغيرات المهمة فوراً وتقارير يومية جاهزة للربط.">Surfaces actionable price/stock deltas immediately without drowning teams in unchanged catalog noise.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="post-code-wrap">
+            <h2 style="font-size:1.1rem;margin-bottom:10px;" data-i18n="sec_code">Core Implementation Highlight</h2>
+            <pre><code>delta = round(curr_price - prev_price, 2)
+if prev_stock &gt; 0 and curr_stock == 0:
+    alert = &quot;STOCKOUT ALERT&quot;
+elif delta &lt; 0:
+    alert = f&quot;PRICE DROP ({delta:+.2f})&quot;</code></pre>
+          </section>
+
+          
+        </article>
+
+            <section class="bottom-inquiry-section bottom-inquiry-section--sample" id="inquiry-box">
+      <h2 data-i18n="form_title_sample">Request a Free Sample Preview</h2>
+      <p style="color:var(--ink-secondary);margin-top:6px;" data-i18n="form_sub_sample"></p>
+
+      <div class="attachment-notice" data-i18n="form_attach_sample"></div>
+
+      <form id="inquiry-form" data-form-mode="free_sample" data-project-title="E-Commerce Competitor Price Drop &amp; Stockout Snapshot Monitor">
+        <div class="inquiry-grid">
+          <label class="inquiry-field">
+            <span data-i18n="lbl_output">Preferred Deliverable Format</span>
+            <select id="inq-output"><option value="Dual-Tab Alert Excel (.xlsx)">Dual-Tab Alert Excel (.xlsx)</option><option value="Webhook JSON + Diff CSV">Webhook JSON + Diff CSV</option><option value="Scheduled Python Monitor Script">Scheduled Python Monitor Script</option></select>
+          </label>
+          <label class="inquiry-field">
+            <span data-t-en="Public Catalog SKUs / Cadence" data-t-zh="商品 SKU 数量 / 监控频率" data-t-ar="عدد المنتجات ومعدل الفحص">Public Catalog SKUs / Cadence</span>
+            <input id="inq-volume" type="text" value="Free 20-row public SKU snapshot + simulated diff preview" />
+          </label>
+          <label class="inquiry-field">
+            <span data-i18n="lbl_email">Your Reply Email (Optional)</span>
+            <input id="inq-reply" type="email" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <label class="inquiry-field" style="margin-bottom:14px;">
+          <span data-t-en="Public Catalog URLs &amp; Alert Rules (Attach in Email)" data-t-zh="请随邮件附上公开商品目录网址与告警阈值" data-t-ar="أرفق روابط المنتجات العامة وقواعد التنبيه">Public Catalog URLs &amp; Alert Rules (Attach in Email)</span>
+          <textarea id="inq-specs" rows="3">Public product category URLs + price/stock thresholds and alert output format (Excel / Slack / Webhook).</textarea>
+        </label>
+
+        <label class="inquiry-field">
+          <span data-i18n="lbl_preview">Ready-to-Send Email Body (To: mr.husiling@gmail.com)</span>
+          <textarea id="inq-preview" rows="6" readonly style="background:#F8FAFC;font-family:var(--font-mono);font-size:0.84rem;"></textarea>
+        </label>
+
+        <div class="inquiry-actions">
+          <a id="inq-gmail-btn" class="btn-gmail" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_gmail">Send via Gmail Web ↗</a>
+          <a id="inq-mailto-btn" class="btn-mailto" href="#" data-i18n="btn_mailto">Open Mail App (mailto:) ↗</a>
+          <button id="inq-copy-btn" type="button" class="btn-copy-brief" data-i18n="btn_copy">Copy Brief &amp; Email</button>
+        </div>
+        <p id="inq-status" style="margin-top:8px;font-size:0.85rem;font-weight:700;color:var(--brand-emerald);" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+      </div>
+
+      <aside class="post-sidebar" aria-label="Repository details and GitHub link">
+        <div class="sidebar-card sidebar-card--dark">
+          <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;font-weight:800;" data-i18n="side_github">Source Repository &amp; CI</p>
+          <h2 style="font-size:1.05rem;font-family:var(--font-mono);color:#FFFFFF;">ecommerce-price-stock-monitor</h2>
+          <p style="font-size:0.86rem;color:#34D399;font-weight:700;" data-i18n="side_ci">✓ GitHub Actions CI: Passing</p>
+          <a class="sidebar-repo-btn" href="https://github.com/mrhusiling/ecommerce-price-stock-monitor" target="_blank" rel="noopener noreferrer" data-i18n="side_view_gh">View Repository on GitHub ↗</a>
+          <a class="sidebar-jump-btn" href="#inquiry-box" data-i18n="side_jump_sample">Jump to Free Sample Brief ↓</a>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 style="font-size:0.9rem;">Tech Stack &amp; Standards</h3>
+          <div class="card-stack"><span class="stack-tag">Python 3.12</span><span class="stack-tag">Snapshot Diff</span><span class="stack-tag">Webhook JSON</span><span class="stack-tag">openpyxl</span></div>
+          <p style="font-size:0.85rem;color:var(--ink-secondary);margin-top:4px;">Direct Email: <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a></p>
+          <p style="font-size:0.82rem;color:var(--ink-muted);">NDA Masked (<code>**</code>) • Zero Hardcoded Credentials • English / 中文 / العربية Docs on GitHub</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-footer-inner">
+      <div><strong>Raymond Hu</strong> • Python Data Automation, Vision AI &amp; Web Engineering • NDA Masked (<code>**</code>)</div>
+      <div>
+        <a href="mailto:mr.husiling@gmail.com">mr.husiling@gmail.com</a> ·
+        <a href="https://github.com/mrhusiling" target="_blank" rel="noopener noreferrer">github.com/mrhusiling ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
