@@ -1691,6 +1691,42 @@ th[aria-sort="descending"] .sort-icon::before { content: "↓"; opacity: 1; }
 .resilience-grid h4 { font-size: 0.95rem; font-weight: 800; margin-block-end: 0.35rem; color: var(--brand-navy); }
 .resilience-grid p { font-size: 0.88rem; color: var(--ink-secondary); }
 
+.repo-index-strip {
+  margin-block-start: 1.35rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.repo-strip-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-inline-end: 0.35rem;
+}
+
+.repo-index-strip a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: var(--brand-navy);
+  text-decoration: none;
+}
+
+.repo-index-strip a:hover {
+  background: #ECFDF5;
+  border-color: #059669;
+  color: #047857;
+}
+
 /* ==========================================================================
    FAQ, Footer & Native Modal Dialog
    ========================================================================== */
